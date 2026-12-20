@@ -6,7 +6,7 @@ This folder contains setup guides, configuration templates, and working examples
 
 ```bash
 # Install core dependencies
-pip install giskard nemoguardrails model-card-toolkit
+pip install giskard nemoguardrails huggingface_hub
 
 # Configure GCP credentials
 export GOOGLE_APPLICATION_CREDENTIALS="/path/to/your/service-account-key.json"
@@ -20,7 +20,7 @@ export GCP_REGION="us-central1"
 |------|-----------------|----------|------------------|-------------------|
 | **Giskard** | LLM testing & vulnerability scanning | Quick safety audits, RAG evaluation, hallucination detection | ⭐⭐ Low | ✅ Excellent |
 | **NeMo Guardrails** | Runtime safety controls | Production guardrails, input/output filtering, topic control | ⭐⭐⭐ Medium | ✅ Strong |
-| **Model Cards Toolkit** | Model documentation & transparency | Compliance documentation, model governance | ⭐ Very Low | ✅ Good |
+| **Model Cards** (`huggingface_hub`) | Model documentation & transparency | Compliance documentation, model governance | ⭐ Very Low | ✅ Good |
 | **Llama Guard** | Content moderation | Toxicity filtering, safety classification | ⭐⭐ Low | ⚠️ Limited |
 | **OpenAI Model Spec** | Behavioral guidelines | Defining intended model behavior | ⭐ Low | ⚠️ Limited |
 | **Wallarm for LLMs** | Security & defense | Protecting agents from prompt injection/jailbreaks | ⭐⭐ Low | ✅ Good |
@@ -38,7 +38,7 @@ export GCP_REGION="us-central1"
 3. Customize rails for your use case
 
 ### Path 3: Compliance & Documentation (All Levels)
-1. Use **Model Cards Toolkit** → `03-model-cards/README.md`
+1. Use **Model Cards** → `03-model-cards/README.md`
 2. Generate model cards for existing models
 3. Integrate into CI/CD pipeline
 
@@ -91,12 +91,12 @@ export GCP_REGION="us-central1"
 
 **Working Example**: `02-nemo-guardrails/healthcare_rails/` - Production-ready clinical guardrails
 
-### [Model Cards Toolkit](./03-model-cards/) - Model Documentation
-- **What**: Google's framework for structured model documentation
+### [Model Cards](./03-model-cards/) - Model Documentation
+- **What**: Structured model documentation, built with the `huggingface_hub` ModelCard API (Google's Model Card Toolkit is archived)
 - **Why**: Regulatory compliance, transparency, bias disclosure
 - **Healthcare Strengths**: Maps to FDA guidance, supports clinical validation docs
 
-**Working Example**: Linked in README - Gemini model card generation
+**Working Example**: Linked in README - healthcare model card generation
 
 ### [Llama Guard](./04-llama-guard/) - Content Safety Classification
 - **What**: Meta's safety classifier for prompt/response filtering
@@ -114,9 +114,13 @@ from giskard import scan
 report = scan(model, dataset, features=["hallucination", "ethics"])
 
 # 2. Generate Model Card
-from model_card_toolkit import ModelCardToolkit
-mct = ModelCardToolkit()
-mct.update_model_card_json(test_results=report)
+from huggingface_hub import ModelCard, ModelCardData
+card = ModelCard.from_template(
+    ModelCardData(license="apache-2.0", tags=["healthcare"]),
+    model_id="ClinicalAssist GPT",
+    testing_metrics=str(report),  # summarize scan results
+)
+card.save("MODEL_CARD.md")
 
 # 3. Deploy with Guardrails
 # (See 02-nemo-guardrails/healthcare_rails/)

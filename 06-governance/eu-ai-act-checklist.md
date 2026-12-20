@@ -127,4 +127,4 @@ Practical checklist for healthcare AI systems under the European Union's AI Act.
 ## Resources
 - [EU AI Act Full Text](https://artificialintelligenceact.eu/)
 - [WHO LMM Guidelines](../04-healthcare/who-lmm-guidelines.md) - Aligned with EU AI Act
-- [Model Cards Toolkit](../01-tools/03-model-cards/) - Required documentation
+- [Model Cards guide](../01-tools/03-model-cards/) - Required documentation

@@ -22,7 +22,7 @@ User Input
         │
         ▼
 ┌───────────────────────┐
-│  LLM Processing       │  ← Your Vertex AI model
+│  LLM Processing       │  ← Your Gemini model
 │  (Gemini, etc.)       │
 └───────┬───────────────┘
         │
@@ -41,10 +41,24 @@ User Input
 ### 1. Installation
 
 ```bash
-pip install nemoguardrails
+pip install nemoguardrails langchain langchain-community langchain-google-genai
 ```
 
-### 2. Run Healthcare Example
+### 2. Set a Gemini API Key
+
+The healthcare config uses `engine: google_genai`, which calls Gemini through the Gemini Developer API. Get a free key in [Google AI Studio](https://aistudio.google.com/apikey); no GCP project is needed.
+
+```bash
+export GEMINI_API_KEY="your-api-key"
+
+# Recent NeMo Guardrails versions call only OpenAI-compatible endpoints by default.
+# This tells NeMo to reach Gemini through LangChain (langchain-google-genai) instead.
+export NEMOGUARDRAILS_LLM_FRAMEWORK=langchain
+```
+
+> Free-tier keys have low per-minute rate limits, and Google may use free-tier prompts to improve its products, so test with synthetic data only. For Vertex AI, change the engine to `google_vertexai`, `pip install langchain-google-vertexai`, and set `GOOGLE_CLOUD_PROJECT` and `GOOGLE_CLOUD_LOCATION=global`.
+
+### 3. Run Healthcare Example
 
 ```bash
 cd healthcare_rails/
@@ -167,7 +181,7 @@ config = RailsConfig.from_path("./healthcare_rails")
 rails = LLMRails(config)
 
 # Add knowledge base
-embeddings = GoogleGenerativeAIEmbeddings(model="gemini-embedding-001", vertexai=True)
+embeddings = GoogleGenerativeAIEmbeddings(model="gemini-embedding-001")  # uses GEMINI_API_KEY
 vectorstore = FAISS.load_local("clinical_kb", embeddings)
 
 # Query with safety
@@ -181,7 +195,7 @@ def safe_clinical_query(query: str):
     return response
 ```
 
-## Integration with Vertex AI
+## Integration with Gemini
 
 ### Option 1: Direct Integration
 
@@ -189,13 +203,16 @@ def safe_clinical_query(query: str):
 from nemoguardrails import RailsConfig, LLMRails
 from langchain_google_genai import ChatGoogleGenerativeAI
 
-# Configure Gemini on Vertex AI (langchain-google-genai 4.x uses the google-genai SDK)
-llm = ChatGoogleGenerativeAI(
-    model="gemini-3.8-flash",
-    project=os.getenv("GCP_PROJECT_ID"),
-    location="us-central1",
-    vertexai=True,
-)
+# Gemini Developer API with a free key (reads GEMINI_API_KEY or GOOGLE_API_KEY)
+llm = ChatGoogleGenerativeAI(model="gemini-3.8-flash")
+
+# Optional, Vertex AI instead (langchain-google-genai 4.x supports both):
+# llm = ChatGoogleGenerativeAI(
+#     model="gemini-3.8-flash",
+#     project=os.getenv("GCP_PROJECT_ID"),
+#     location="global",
+#     vertexai=True,
+# )
 
 # Load guardrails
 config = RailsConfig.from_path("./healthcare_rails")
@@ -211,7 +228,8 @@ response = rails.generate(
 
 ```bash
 # Start guardrails server
-export GCP_PROJECT_ID="your-project-id"
+export GEMINI_API_KEY="your-api-key"
+export NEMOGUARDRAILS_LLM_FRAMEWORK=langchain
 nemoguardrails server --config=healthcare_rails/
 
 # Send requests

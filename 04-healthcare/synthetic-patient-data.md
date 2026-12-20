@@ -137,7 +137,8 @@ BP: 145/88, HR: 78
 # pip install google-genai
 from google import genai
 
-client = genai.Client(vertexai=True, project="your-project-id", location="us-central1")
+client = genai.Client()  # reads GEMINI_API_KEY (free key: https://aistudio.google.com/apikey)
+# Vertex AI instead: genai.Client(vertexai=True, project="your-project-id", location="global")
 MODEL = "gemini-3.8-flash"
 
 def generate_clinical_note(patient_template):

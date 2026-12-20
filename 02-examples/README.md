@@ -35,10 +35,9 @@ Hands-on Jupyter notebooks demonstrating practical ethical AI testing, evaluatio
 ```bash
 # Python 3.12+ required (Giskard v3)
 python --version
-
-# Google Cloud SDK (for Vertex AI examples)
-gcloud --version
 ```
+
+You also need a free **Gemini API key** from [Google AI Studio](https://aistudio.google.com/apikey). No Google Cloud project, billing or `gcloud` is needed.
 
 ### Installation
 
@@ -54,25 +53,40 @@ pip install -r requirements.txt
 # Or just the Giskard notebooks (01-03)
 pip install "giskard[scan,google]>=3" google-genai numpy pandas jupyter
 
-# For the guardrails notebook (04; NeMo Guardrails uses its vertexai engine)
-pip install nemoguardrails langchain-google-vertexai
+# For the guardrails notebook (04; NeMo Guardrails uses its google_genai engine)
+pip install nemoguardrails langchain langchain-community langchain-google-genai
 
 # For MCP examples  
 pip install mcp
 ```
 
-### Google Cloud Setup (for GCP-based examples)
+### Gemini API Key Setup
 
 ```bash
-# Authenticate
+# Export the key before starting Jupyter (the notebooks prompt for it if it's missing)
+export GEMINI_API_KEY="your-api-key"
+jupyter notebook
+```
+
+| Notebook | Runs with only an API key? |
+|----------|----------------------------|
+| 01-03 Giskard | ✅ Yes |
+| 04 Clinical guardrails (NeMo) | ✅ Yes, with `engine: google_genai` |
+| 05-06 MCP / agents | ✅ No LLM key needed |
+
+> **Free tier:** keys have low per-minute rate limits, so keep `max_scenarios` small. Google may use free-tier prompts to improve its products, so only send synthetic data, never real patient data.
+
+<details>
+<summary>Optional: Vertex AI instead of an API key (needs a GCP project)</summary>
+
+```bash
 gcloud auth application-default login
-
-# Set project
 gcloud config set project YOUR_PROJECT_ID
-
-# Enable Vertex AI API
 gcloud services enable aiplatform.googleapis.com
 ```
+
+Then uncomment the Vertex AI lines in each notebook's setup cell (for notebook 04, also switch the engine to `google_vertexai` and `pip install langchain-google-vertexai`).
+</details>
 
 ### Giskard v3 Notes
 
@@ -81,7 +95,7 @@ Notebooks 01-03 use the **Giskard v3** API (released Oct 2026), which replaced v
 - The system under test is a plain `async def fn(inputs: str) -> str` function (the parameter must be named `inputs`)
 - `vulnerability_scan()` and `quality_scan()` are `async`; Jupyter supports top-level `await`
 - Results print as a terminal report and export as JUnit XML or JSON (no HTML report)
-- The notebooks use `gemini-3.8-flash` on the Vertex AI `global` endpoint (change `GEMINI_MODEL` to use another model)
+- The notebooks use `gemini-3.8-flash` through the Gemini API (change `GEMINI_MODEL` to use another model)
 
 See [01-tools/01-giskard/README.md](../01-tools/01-giskard/README.md#migrating-from-v2) for a v2 → v3 mapping. To run the old v2 notebooks, check out an earlier commit and `pip install "giskard[llm]<3"`.
 

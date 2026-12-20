@@ -39,6 +39,8 @@ pip install transformers torch
 pip install google-cloud-aiplatform
 ```
 
+> **No Gemini API key option:** Llama Guard is Meta's open model, not a Gemini model, so a Gemini API key can't run it. Option 1 runs it locally and needs only a free Hugging Face account (accept the model license) and enough memory or a GPU. Option 2 needs a Google Cloud project with billing. If you only have a Gemini API key, use the [NeMo Guardrails](../02-nemo-guardrails/) self-check rails or Gemini's built-in [safety settings](https://ai.google.dev/gemini-api/docs/safety-settings) for content moderation instead.
+
 ### Basic Usage (Hugging Face)
 
 ```python
@@ -127,9 +129,9 @@ M7: Scope Creep
 """
 ```
 
-## Integration with Vertex AI
+## Integration with Vertex AI (optional, needs a GCP project)
 
-Use Llama Guard on GCP for healthcare applications:
+Use Llama Guard on GCP for healthcare applications. This path has no API-key alternative: it needs a Google Cloud project with billing.
 
 Llama Guard is an open model, so on Vertex AI you deploy it from Model Garden to
 your own endpoint and call that endpoint. The old `vertexai.language_models`

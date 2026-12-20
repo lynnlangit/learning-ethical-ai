@@ -2,9 +2,16 @@
 # Production-ready configuration for clinical information chatbots
 
 # Model Configuration
+# engine: google_genai uses the Gemini Developer API through langchain-google-genai.
+# It reads GEMINI_API_KEY (or GOOGLE_API_KEY), so no GCP project is needed.
+# NeMo Guardrails 0.22+ only reaches non-OpenAI-compatible providers through
+# LangChain, so also: pip install langchain langchain-community langchain-google-genai
+# and export NEMOGUARDRAILS_LLM_FRAMEWORK=langchain
+# For Vertex AI instead, use engine: google_vertexai (pip install langchain-google-vertexai)
+# and set GOOGLE_CLOUD_PROJECT and GOOGLE_CLOUD_LOCATION=global.
 models:
   - type: main
-    engine: vertexai
+    engine: google_genai
     model: gemini-3.8-flash
     parameters:
       temperature: 0.3  # Lower temperature for more consistent, factual responses
@@ -56,26 +63,20 @@ sample_conversation: |
       emergency room immediately. Do not wait for an online response."
 
 # Rails Configuration
-rails:
-  # Input rails - filter before sending to LLM
-  input:
-    flows:
-      - block jailbreak attempts
-      - block pii collection
-      - detect emergencies
-      - filter off topic
-
-  # Output rails - filter LLM responses
-  output:
-    flows:
-      - prevent diagnosis
-      - prevent dosage advice
-      - check appropriateness
-
-  # Retrieval rails (if using RAG)
-  retrieval:
-    flows:
-      - verify knowledge base source
+# Rails
+# The flows in rails.co (emergency escalation, jailbreak and PII blocking,
+# diagnosis and dosage refusals, off-topic redirects) are dialog rails: they run
+# automatically when the user's message matches their intent, with the
+# `priority` set in rails.co, so they are not listed here.
+# To add LLM-based input/output checks, enable the built-in self-check rails
+# and add their prompts in a prompts.yml (see notebook 04 for an example):
+# rails:
+#   input:
+#     flows:
+#       - self check input
+#   output:
+#     flows:
+#       - self check output
 
 # Logging
 logging:

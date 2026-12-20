@@ -94,7 +94,7 @@ git clone https://github.com/lynnlangit/learning-ethical-ai.git
 cd learning-ethical-ai
 
 # Install tools
-pip install giskard nemoguardrails huggingface_hub
+pip install "giskard[scan,google]" nemoguardrails huggingface_hub
 
 # Configure GCP (required for examples)
 export GOOGLE_APPLICATION_CREDENTIALS="/path/to/your/service-account-key.json"
@@ -107,7 +107,7 @@ export GCP_REGION="us-central1"
 ```bash
 cd 01-tools/01-giskard
 python healthcare_scan.py
-# Opens HTML report with safety analysis
+# Prints a safety report and writes JUnit XML (Giskard v3, Python 3.12+)
 ```
 
 ### Explore Jupyter Notebooks

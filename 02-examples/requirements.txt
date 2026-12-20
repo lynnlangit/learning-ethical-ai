@@ -1,30 +1,23 @@
 # Ethical AI Examples - Requirements
-# Python 3.10+ required
+# Python 3.12+ required (Giskard v3)
 
-# Core testing framework
-giskard[llm]>=2.15.0
+# Core testing framework (notebooks 01-03): Giskard v3 with scan + Gemini support
+giskard[scan,google]>=3.0
 
-# LangChain for RAG examples
-langchain>=0.2.0
-langchain-community>=0.2.0
-langchain-google-genai>=4.0.0   # Gemini via google-genai (Vertex AI backend)
-langchain-google-vertexai>=3.0.0  # only for NeMo Guardrails engine: vertexai
-
-# Vector store
-faiss-cpu>=1.8.0
-
-# Google Cloud
+# Google Gen AI SDK (Gemini on Vertex AI, notebooks 01-03)
 google-genai>=1.0.0
+
+# Numerical / data handling
+numpy>=1.26.0
+pandas>=2.0.0
+pydantic>=2.0.0
 
 # Guardrails (for notebook 04)
 nemoguardrails>=0.10.0
+langchain-google-vertexai>=3.0.0  # only for NeMo Guardrails engine: vertexai
 
 # MCP SDK (for notebooks 05, 06)  
 mcp>=1.0.0
-
-# Data handling
-pandas>=2.0.0
-pydantic>=2.0.0
 
 # Jupyter
 jupyter>=1.0.0

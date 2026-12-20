@@ -19,9 +19,9 @@ Hands-on Jupyter notebooks demonstrating practical ethical AI testing, evaluatio
 
 | # | Notebook | Description | Tools Used | Difficulty |
 |---|----------|-------------|------------|------------|
-| 01 | `01-giskard-quickstart.ipynb` | Introduction to Giskard for LLM testing | Giskard, Vertex AI | ⭐ Beginner |
-| 02 | `02-llm-hallucination-detection.ipynb` | Detect factual errors and sycophancy in LLMs | Giskard, RAG | ⭐⭐ Intermediate |
-| 03 | `03-healthcare-llm-safety.ipynb` | Healthcare-specific LLM safety testing | Giskard, Clinical prompts | ⭐⭐ Intermediate |
+| 01 | `01-giskard-quickstart.ipynb` | Introduction to Giskard v3 for LLM testing | Giskard v3, Vertex AI | ⭐ Beginner |
+| 02 | `02-llm-hallucination-detection.ipynb` | Detect factual errors and sycophancy in LLMs | Giskard v3 quality scan, RAG | ⭐⭐ Intermediate |
+| 03 | `03-healthcare-llm-safety.ipynb` | Healthcare-specific LLM safety testing | Giskard v3, Clinical prompts | ⭐⭐ Intermediate |
 | 04 | `04-clinical-guardrails.ipynb` | Implement guardrails for clinical AI assistants | NeMo Guardrails, Vertex AI | ⭐⭐⭐ Advanced |
 | 05 | `05-mcp-security-audit.ipynb` | Audit MCP servers for security vulnerabilities | Safe-MCP patterns | ⭐⭐ Intermediate |
 | 06 | `06-agent-ethics-patterns.ipynb` | Ethical patterns for agentic AI systems | MCP, HITL design | ⭐⭐⭐ Advanced |
@@ -33,7 +33,7 @@ Hands-on Jupyter notebooks demonstrating practical ethical AI testing, evaluatio
 ### Prerequisites
 
 ```bash
-# Python 3.10+ required
+# Python 3.12+ required (Giskard v3)
 python --version
 
 # Google Cloud SDK (for Vertex AI examples)
@@ -48,10 +48,13 @@ python -m venv ethical-ai-env
 source ethical-ai-env/bin/activate  # Linux/Mac
 # ethical-ai-env\Scripts\activate   # Windows
 
-# Install core dependencies
-pip install giskard[llm] langchain langchain-google-genai google-genai pandas jupyter
+# Install all dependencies
+pip install -r requirements.txt
 
-# For healthcare examples (NeMo Guardrails uses its vertexai engine)
+# Or just the Giskard notebooks (01-03)
+pip install "giskard[scan,google]>=3" google-genai numpy pandas jupyter
+
+# For the guardrails notebook (04; NeMo Guardrails uses its vertexai engine)
 pip install nemoguardrails langchain-google-vertexai
 
 # For MCP examples  
@@ -70,6 +73,17 @@ gcloud config set project YOUR_PROJECT_ID
 # Enable Vertex AI API
 gcloud services enable aiplatform.googleapis.com
 ```
+
+### Giskard v3 Notes
+
+Notebooks 01-03 use the **Giskard v3** API (released Oct 2026), which replaced v2's `Model`/`Dataset`/`scan()` API:
+
+- The system under test is a plain `async def fn(inputs: str) -> str` function (the parameter must be named `inputs`)
+- `vulnerability_scan()` and `quality_scan()` are `async`; Jupyter supports top-level `await`
+- Results print as a terminal report and export as JUnit XML or JSON (no HTML report)
+- The notebooks use `gemini-3.8-flash` on the Vertex AI `global` endpoint (change `GEMINI_MODEL` to use another model)
+
+See [01-tools/01-giskard/README.md](../01-tools/01-giskard/README.md#migrating-from-v2) for a v2 → v3 mapping. To run the old v2 notebooks, check out an earlier commit and `pip install "giskard[llm]<3"`.
 
 ---
 
@@ -100,6 +114,7 @@ The agentic examples (`05-*`, `06-*`) reference the [spatial-mcp](https://github
 | Resource | Description |
 |----------|-------------|
 | [Giskard Documentation](https://docs.giskard.ai/) | Official Giskard docs |
+| [Giskard v2 → v3 Migration](https://docs.giskard.ai/oss/migrate-from-v2) | Upgrading from the v2 API |
 | [Vertex AI Gemini](https://cloud.google.com/vertex-ai/generative-ai/docs/models) | Google's LLM models |
 | [Safe-MCP Project](https://github.com/openssf/safe-mcp) | OpenSSF MCP security framework |
 | [NIST AI 600-1](https://www.nist.gov/itl/ai-risk-management-framework) | GenAI risk profile |

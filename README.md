@@ -1,6 +1,6 @@
 # Learning Ethical AI
 
-![Ethical AI Repository](images/ethical-ai-repo.jpeg)
+![Ethical AI Repository](images/ethical-ai-repo.svg)
 
 [![Last Updated](https://img.shields.io/badge/Last%20Updated-December%202026-blue)](https://github.com/lynnlangit/learning-ethical-ai)
 [![Python](https://img.shields.io/badge/Python-3.11+-green)](https://www.python.org/)

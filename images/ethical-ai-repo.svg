@@ -11,9 +11,9 @@
 <path d="M520,555.0 C581.0573524269713,555.0 581.0573524269713,517.9294645979103 642.1,517.9" fill="none" stroke="#8E5BC4" stroke-width="3" opacity="0.7"/>
 <circle cx="642.1" cy="517.9" r="6" fill="#8E5BC4"/>
 <circle cx="520" cy="555.0" r="6" fill="#8E5BC4"/>
-<path d="M520,730.0 C599.5445369408303,730.0 599.5445369408303,582.2744313956009 679.1,582.3" fill="none" stroke="#D2454B" stroke-width="3" opacity="0.7"/>
-<circle cx="679.1" cy="582.3" r="6" fill="#D2454B"/>
-<circle cx="520" cy="730.0" r="6" fill="#D2454B"/>
+<path d="M520,690 C585,690 590,585 663,585" fill="none" stroke="#D2454B" stroke-width="3" opacity="0.7"/>
+<circle cx="663" cy="585" r="6" fill="#D2454B"/>
+<circle cx="520" cy="690" r="6" fill="#D2454B"/>
 <path d="M1080,205.0 C999.919205484306,205.0 999.919205484306,356.5815039047066 919.8,356.6" fill="none" stroke="#1F9E94" stroke-width="3" opacity="0.7"/>
 <circle cx="919.8" cy="356.6" r="6" fill="#1F9E94"/>
 <circle cx="1080" cy="205.0" r="6" fill="#1F9E94"/>
@@ -23,9 +23,9 @@
 <path d="M1080,555.0 C1018.9426475730287,555.0 1018.9426475730287,517.9294645979103 957.9,517.9" fill="none" stroke="#3E9B4F" stroke-width="3" opacity="0.7"/>
 <circle cx="957.9" cy="517.9" r="6" fill="#3E9B4F"/>
 <circle cx="1080" cy="555.0" r="6" fill="#3E9B4F"/>
-<path d="M1080,730.0 C1000.4554630591697,730.0 1000.4554630591697,582.2744313956009 920.9,582.3" fill="none" stroke="#4B4FB8" stroke-width="3" opacity="0.7"/>
-<circle cx="920.9" cy="582.3" r="6" fill="#4B4FB8"/>
-<circle cx="1080" cy="730.0" r="6" fill="#4B4FB8"/>
+<path d="M1080,690 C1015,690 1010,585 937,585" fill="none" stroke="#4B4FB8" stroke-width="3" opacity="0.7"/>
+<circle cx="937" cy="585" r="6" fill="#4B4FB8"/>
+<circle cx="1080" cy="690" r="6" fill="#4B4FB8"/>
 <g filter="url(#sh)"><rect x="40" y="130" width="480" height="150" rx="18" fill="#FDF1E7" stroke="#E8833A" stroke-width="3"/></g>
 <path d="M40,148 a18,18 0 0 1 18,-18 h444 a18,18 0 0 1 18,18 v34 h-480 z" fill="#E8833A"/>
 <text x="64" y="167" font-size="25" font-weight="700" fill="#fff">01  Tools</text>
@@ -72,8 +72,15 @@
 <path d="M800,448 C770,426 774,396 800,410 C826,396 830,426 800,448 Z" fill="#E0474C"/>
 <text x="800" y="518" text-anchor="middle" font-size="38" font-weight="700" fill="#fff">Ethical AI</text>
 <text x="800" y="552" text-anchor="middle" font-size="19" fill="#CFE4F8">Generative &amp; Agentic Era</text>
-<g filter="url(#sh)"><rect x="620" y="665" width="360" height="50" rx="12" fill="#fff" stroke="#7FB3E6" stroke-width="2"/></g>
-<text x="800" y="697" text-anchor="middle" font-size="19" font-weight="600" fill="#1B2A41">From principles to safe, tested AI</text>
+<g filter="url(#sh)"><rect x="620" y="208" width="360" height="50" rx="12" fill="#fff" stroke="#7FB3E6" stroke-width="2"/></g>
+<text x="800" y="240" text-anchor="middle" font-size="19" font-weight="600" fill="#1B2A41">From principles to safe, tested AI</text>
+<path d="M800,649 L800,668" fill="none" stroke="#8B6B3D" stroke-width="3" opacity="0.7"/>
+<circle cx="800" cy="668" r="6" fill="#8B6B3D"/>
+<g filter="url(#sh)"><rect x="600" y="668" width="400" height="150" rx="18" fill="#F6F0E6" stroke="#8B6B3D" stroke-width="3"/></g>
+<path d="M600,686 a18,18 0 0 1 18,-18 h364 a18,18 0 0 1 18,18 v34 h-400 z" fill="#8B6B3D"/>
+<text x="624" y="705" font-size="25" font-weight="700" fill="#fff">09  Agriculture</text>
+<text x="624" y="758" font-size="23" fill="#1B2A41">Farm data ethics · Privacy</text>
+<text x="624" y="792" font-size="23" fill="#1B2A41">Precision Farm MCP example</text>
 <rect y="842" width="1600" height="58" fill="#1B2A41"/>
-<text x="800" y="879" text-anchor="middle" font-size="21" fill="#E6ECF4"><tspan font-weight="700">Source:</tspan> github.com/lynnlangit/learning-ethical-ai  |  Responsible AI with a healthcare focus</text>
+<text x="800" y="879" text-anchor="middle" font-size="21" fill="#E6ECF4"><tspan font-weight="700">Source:</tspan> github.com/lynnlangit/learning-ethical-ai  |  Responsible AI for healthcare and agriculture</text>
 </svg>

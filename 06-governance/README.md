@@ -2,9 +2,11 @@
 
 By 2026, AI ethics has transitioned from voluntary principles to enforceable law.
 
-## EU AI Act (Full Enforcement August 2026)
+## EU AI Act (Phased Through August 2028)
 
 The definitive global benchmark for risk-based AI regulation. It categorizes systems into Unacceptable, High, Limited, and Minimal risk.
+
+> **2026 update**: The Digital Omnibus on AI ([Regulation (EU) 2026/1744](https://eur-lex.europa.eu/eli/reg/2026/1744/oj)) postponed high-risk obligations to **2 Dec 2027** (Annex III, stand-alone) and **2 Aug 2028** (Annex I, product-embedded). Prohibitions have applied since 2 Feb 2025, GPAI obligations since 2 Aug 2025, and transparency rules since 2 Aug 2026. See the [checklist](eu-ai-act-checklist.md) for the full timeline.
 
 - **Official**: [EU AI Act Compliance Tracker](https://artificialintelligenceact.eu/)
 - **Implementation Guide**: [eu-ai-act-checklist.md](eu-ai-act-checklist.md)

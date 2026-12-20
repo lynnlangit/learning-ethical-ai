@@ -3,9 +3,9 @@
 ![Ethical AI Repository](images/ethical-ai-repo.svg)
 
 [![Last Updated](https://img.shields.io/badge/Last%20Updated-December%202026-blue)](https://github.com/lynnlangit/learning-ethical-ai)
-[![Python](https://img.shields.io/badge/Python-3.11+-green)](https://www.python.org/)
+[![Python](https://img.shields.io/badge/Python-3.12+-green)](https://www.python.org/)
 [![License](https://img.shields.io/badge/License-MIT-yellow)](LICENSE)
-[![GCP](https://img.shields.io/badge/Cloud-GCP%20Vertex%20AI-orange)](https://cloud.google.com/vertex-ai)
+[![Gemini API](https://img.shields.io/badge/LLM-Gemini%20API-orange)](https://ai.google.dev/gemini-api/docs)
 
 Study resources and working examples for developers building safe, responsible AI in the **generative and agentic era**, with a focus on healthcare. New here? Pick a role-based path in **[LEARNING_PATHS.md](LEARNING_PATHS.md)**.
 
@@ -29,13 +29,14 @@ git clone https://github.com/lynnlangit/learning-ethical-ai.git
 cd learning-ethical-ai/02-examples
 pip install -r requirements.txt
 
-# GCP Vertex AI is used by most examples
-export GOOGLE_APPLICATION_CREDENTIALS="/path/to/service-account-key.json"
-export GCP_PROJECT_ID="your-project-id"
-export GCP_REGION="us-central1"
+# The examples call Gemini with a free API key (no GCP project needed)
+# Get one at https://aistudio.google.com/apikey
+export GEMINI_API_KEY="your-api-key"
 
 jupyter notebook   # start with 01-giskard-quickstart.ipynb
 ```
+
+Have a Google Cloud project? Vertex AI still works as an option. See [01-tools](01-tools/README.md#quick-start-guide).
 
 ## ✅ Ethics-by-Design Checklist
 

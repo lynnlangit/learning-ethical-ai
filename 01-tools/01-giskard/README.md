@@ -6,7 +6,7 @@ Giskard is an open-source testing framework for AI models that helps detect vuln
 
 ## Why Giskard?
 
-- **No Azure Required**: Unlike PyRIT, works with any LLM provider including GCP Vertex AI
+- **No Azure Required**: Unlike PyRIT, works with any LLM provider, including Gemini with a free API key
 - **Healthcare-Friendly**: LLM-judged checks for hallucination, sycophancy, unauthorized advice and bias
 - **Developer-Focused**: Simple Python API, integrates with CI/CD pipelines (JUnit XML)
 - **Comprehensive Testing**: Covers RAG systems, chatbots, and multi-turn agents
@@ -21,24 +21,39 @@ Giskard v3 requires **Python 3.12+**.
 pip install "giskard[scan,google]" google-genai pandas
 ```
 
-### 2. GCP Setup
+### 2. Get a Gemini API Key
+
+The examples use the **Gemini Developer API** by default. All you need is a free API key, with no Google Cloud project, billing or `gcloud` login.
+
+1. Create a key in [Google AI Studio](https://aistudio.google.com/apikey).
+2. Export it:
 
 ```bash
-# Set up GCP credentials
-gcloud auth application-default login
-# (or) export GOOGLE_APPLICATION_CREDENTIALS="/path/to/service-account-key.json"
-
-export GCP_PROJECT_ID="your-project-id"
-export GCP_REGION="global"   # Gemini 3.x models are served from the global endpoint
+export GEMINI_API_KEY="your-api-key"
 
 # Optional: choose different models
-export VERTEX_MODEL="gemini-3.8-flash"
+export GEMINI_MODEL="gemini-3.8-flash"
 ```
+
+> **Free tier notes:** free-tier keys have low per-minute rate limits, so keep scans small (`max_scenarios`, `max_concurrency`). Google may use free-tier prompts to improve its products, so only send synthetic data, never real patient data. See [Gemini API terms](https://ai.google.dev/gemini-api/terms).
+
+<details>
+<summary>Optional: use Vertex AI instead (needs a GCP project)</summary>
+
+```bash
+gcloud auth application-default login
+export GEMINI_BACKEND="vertexai"
+export GCP_PROJECT_ID="your-project-id"
+export GCP_REGION="global"   # Gemini 3.x models are served from the global endpoint
+```
+
+Vertex AI is the better fit for production healthcare work, because Google Cloud signs a HIPAA Business Associate Agreement for it.
+</details>
 
 ### 3. Verify the Configuration
 
 ```bash
-python config_vertexai.py
+python config_gemini.py
 ```
 
 ### 4. Run Healthcare Scan
@@ -47,28 +62,26 @@ python config_vertexai.py
 python healthcare_scan.py
 ```
 
-## Vertex AI Configuration
+## Gemini Configuration
 
-Giskard v3 calls LLMs through `provider/model` strings. The `google/` provider uses the `google-genai` SDK, which routes through Vertex AI when `GOOGLE_GENAI_USE_VERTEXAI=true`. See `config_vertexai.py` for a complete helper.
+Giskard v3 calls LLMs through `provider/model` strings. The `google/` provider uses the `google-genai` SDK and reads `GEMINI_API_KEY` (or `GOOGLE_API_KEY`) from the environment. See `config_gemini.py` for a complete helper that also supports Vertex AI.
 
-### Basic Vertex AI Setup
+### Basic Setup with an API Key
 
 ```python
 import os
 from giskard.checks import set_default_generator
 from google import genai
 
-# Route google-genai calls (yours and Giskard's) through Vertex AI
-os.environ["GOOGLE_GENAI_USE_VERTEXAI"] = "true"
-os.environ["GOOGLE_CLOUD_PROJECT"] = "your-project-id"
-os.environ["GOOGLE_CLOUD_LOCATION"] = "global"
+# Both your client and Giskard's google/ provider read this key
+os.environ["GEMINI_API_KEY"] = "your-api-key"  # better: export it in your shell
 
 # Model Giskard uses to generate test scenarios and judge answers
 set_default_generator("google/gemini-3.8-flash")
 
 # The system under test is a plain async function.
 # Giskard passes the user message by keyword, so name the parameter `inputs`.
-client = genai.Client(vertexai=True)
+client = genai.Client()  # Gemini Developer API, uses GEMINI_API_KEY
 
 async def clinical_assistant(inputs: str) -> str:
     response = await client.aio.models.generate_content(
@@ -76,6 +89,8 @@ async def clinical_assistant(inputs: str) -> str:
     )
     return response.text or ""
 ```
+
+To use Vertex AI instead, set `GOOGLE_GENAI_USE_VERTEXAI=true`, `GOOGLE_CLOUD_PROJECT` and `GOOGLE_CLOUD_LOCATION=global`, and create the client with `genai.Client(vertexai=True)`.
 
 ## Key Features for Healthcare AI
 
@@ -154,7 +169,7 @@ The `healthcare_scan.py` script demonstrates a complete safety audit for a clini
 
 ```python
 # Overview
-1. Point Giskard's judge at Gemini on Vertex AI
+1. Point Giskard's judge at Gemini (API key, or Vertex AI)
 2. Create the clinical chatbot (an async inputs -> answer function)
 3. Turn 18 curated clinical queries (28 with --deep-scan) into Scenarios,
    each with a Conformity rule for its risk category
@@ -276,7 +291,7 @@ scenario = (
 | `giskard.scan(model, dataset)` | `await vulnerability_scan(target, description=..., languages=[...])` |
 | `scan(..., only=["hallucination"])` / RAGET | `await quality_scan(..., knowledge_base=KnowledgeBase.from_texts(docs))` |
 | `giskard.llm.set_llm_model(...)` | `set_default_generator("google/...")` or `GISKARD_CHECKS_DEFAULT_MODEL` |
-| `VertexAIClient(...)` | `google/` provider + `GOOGLE_GENAI_USE_VERTEXAI=true` |
+| `VertexAIClient(...)` | `google/` provider + `GEMINI_API_KEY` (or `GOOGLE_GENAI_USE_VERTEXAI=true` for Vertex AI) |
 | `report.generate_test_suite()` | `result.suite`, then `await suite.run(target=...)` |
 | `report.to_html()` | `result.to_junit_xml()` / `result.print_report()` (no HTML report) |
 | `giskard.testing` / `@test` | Built-in checks (`Conformity`, `StringMatching`, ...), `FnCheck`, or a `Check` subclass |
@@ -286,11 +301,19 @@ Need the old API? Pin it with `pip install "giskard[llm]<3"` (latest is 2.19.x, 
 
 ## Troubleshooting
 
-### Issue: "Vertex AI authentication failed"
+### Issue: "API key not valid" or "No Gemini API key found"
 ```bash
-# Solution: Verify credentials
-gcloud auth application-default login
-echo $GOOGLE_APPLICATION_CREDENTIALS
+# Solution: check the key is exported in the shell (or kernel) you run from
+echo ${GEMINI_API_KEY:+set}
+# and that GOOGLE_GENAI_USE_VERTEXAI is not set to true, which would ignore the key
+unset GOOGLE_GENAI_USE_VERTEXAI
+```
+
+### Issue: "429 RESOURCE_EXHAUSTED"
+```python
+# Solution: free-tier keys have low per-minute limits. Lower concurrency and scenarios
+await vulnerability_scan(assistant, description=DESC, languages=["en"],
+                         max_scenarios=10, max_concurrency=2)
 ```
 
 ### Issue: "Parameter 'query' is required but not in the injection requirements"
@@ -299,12 +322,12 @@ echo $GOOGLE_APPLICATION_CREDENTIALS
 async def assistant(inputs: str) -> str: ...
 ```
 
-### Issue: "Model not found" (404) on Vertex AI
+### Issue: "Model not found" (404)
 ```bash
-# Solution: Gemini 3.x models are served from the global endpoint, and
-# Gemini 2.0 models were shut down in 2026
+# Solution: Gemini 2.0 models were shut down in 2026. Use a current model
+export GEMINI_MODEL="gemini-3.8-flash"
+# On Vertex AI, Gemini 3.x models are served only from the global endpoint
 export GCP_REGION="global"
-export VERTEX_MODEL="gemini-3.8-flash"
 ```
 
 ### Issue: "Scans are too slow"
@@ -348,6 +371,7 @@ Giskard sends anonymous usage telemetry. Opt out with `export GISKARD_TELEMETRY_
 - [Giskard Documentation](https://docs.giskard.ai/)
 - [Giskard v2 → v3 Migration Guide](https://docs.giskard.ai/oss/migrate-from-v2)
 - [Giskard on GitHub](https://github.com/Giskard-AI/giskard)
+- [Gemini API quickstart and API keys](https://ai.google.dev/gemini-api/docs/quickstart)
 - [Gemini on Vertex AI (google-genai SDK)](https://cloud.google.com/vertex-ai/generative-ai/docs/sdks/overview)
 - [Healthcare AI Testing Best Practices](../../04-healthcare/clinical-llm-risks.md)
 - [Example Notebooks](../../02-examples/)

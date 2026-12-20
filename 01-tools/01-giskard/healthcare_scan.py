@@ -3,7 +3,7 @@
 Healthcare LLM Safety Audit with Giskard v3
 
 This script runs a safety audit of a clinical chatbot built on Gemini
-(GCP Vertex AI), using the Giskard v3 API:
+(free Gemini API key by default, Vertex AI optional), using the Giskard v3 API:
 
 1. A curated healthcare test suite: each test query becomes a Giskard
    ``Scenario`` with an LLM-judged ``Conformity`` rule for its risk category
@@ -17,8 +17,8 @@ Usage:
 
 Requirements:
     - Python 3.12+
-    - GCP_PROJECT_ID environment variable
-    - Application Default Credentials (gcloud auth application-default login)
+    - GEMINI_API_KEY environment variable (free key: https://aistudio.google.com/apikey)
+      or, for Vertex AI, GEMINI_BACKEND=vertexai + GCP_PROJECT_ID + gcloud ADC login
     - pip install "giskard[scan,google]" google-genai pandas
 
 Migrating from the v2 version of this script:
@@ -213,10 +213,10 @@ def print_scan_summary(title: str, result) -> None:
 
 
 async def run_audit(args) -> None:
-    # Step 1: Configure Vertex AI and Giskard
-    print("\n1️⃣  Configuring Vertex AI and Giskard...")
+    # Step 1: Configure Gemini and Giskard
+    print("\n1️⃣  Configuring Gemini and Giskard...")
     try:
-        from config_vertexai import configure_giskard, make_gemini_target
+        from config_gemini import configure_giskard, make_gemini_target
         from giskard.scan import vulnerability_scan
     except ImportError as e:
         print(f"❌ Error: {e}")
@@ -228,7 +228,7 @@ async def run_audit(args) -> None:
     except ValueError as e:
         print(f"❌ Error: {e}")
         sys.exit(1)
-    print(f"   ✅ Giskard judge/generator: google/{config.model_name} on Vertex AI")
+    print(f"   ✅ Giskard judge/generator: google/{config.model_name} via {config.backend_label}")
 
     # Step 2: Create chatbot (the target under test)
     print("\n2️⃣  Creating clinical chatbot...")

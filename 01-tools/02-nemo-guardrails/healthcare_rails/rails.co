@@ -257,10 +257,10 @@ define flow clarify medical term
 # RETRIEVAL RAILS (for RAG systems)
 # ============================================================================
 
-define flow verify knowledge base source
-  """Ensure retrieved information comes from approved clinical sources"""
-  # This would integrate with your RAG system
-  # Example: Check that retrieved chunks are from approved medical databases
+# Placeholder: a retrieval rail that ensures retrieved information comes from
+# approved clinical sources. Add it as a flow once you connect your RAG system,
+# for example to check that retrieved chunks are from approved medical databases.
+# (A flow with no statements is a Colang parse error, so it stays a comment here.)
 
 # ============================================================================
 # UTILITY FLOWS

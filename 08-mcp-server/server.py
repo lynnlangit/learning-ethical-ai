@@ -33,7 +33,7 @@ REMOTE_FILES = [
     "README.md",
     "01-tools/README.md",
     "01-tools/01-giskard/README.md",
-    "01-tools/01-giskard/config_vertexai.py",
+    "01-tools/01-giskard/config_gemini.py",
     "01-tools/01-giskard/healthcare_scan.py",
     "01-tools/02-nemo-guardrails/README.md",
     "01-tools/03-model-cards/README.md",

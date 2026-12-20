@@ -4,7 +4,7 @@
 # Core testing framework (notebooks 01-03): Giskard v3 with scan + Gemini support
 giskard[scan,google]>=3.0
 
-# Google Gen AI SDK (Gemini on Vertex AI, notebooks 01-03)
+# Google Gen AI SDK (Gemini API with GEMINI_API_KEY, or Vertex AI; notebooks 01-03)
 google-genai>=1.0.0
 
 # Numerical / data handling
@@ -14,7 +14,10 @@ pydantic>=2.0.0
 
 # Guardrails (for notebook 04)
 nemoguardrails>=0.10.0
-langchain-google-vertexai>=3.0.0  # only for NeMo Guardrails engine: vertexai
+langchain>=1.0.0                # NeMo Guardrails reaches Gemini through LangChain
+langchain-community>=0.4.0      # (set NEMOGUARDRAILS_LLM_FRAMEWORK=langchain)
+langchain-google-genai>=4.0.0  # NeMo Guardrails engine: google_genai (Gemini API key)
+# langchain-google-vertexai>=3.0.0  # only if you switch NeMo to engine: google_vertexai
 
 # MCP SDK (for notebooks 05, 06)  
 mcp>=1.0.0

@@ -61,7 +61,7 @@ Choose the path that matches your role and goals.
 
 1. **Foundation**: Complete Path 3 (Agentic AI Security)
 2. **Multi-Agent**: `02-examples/06-agent-ethics-patterns.ipynb` - Multi-agent patterns
-3. **Tool Poisoning**: `05-agentic-safety/tool-poisoning-defense.md` - Supply chain security
+3. **Tool Poisoning**: `05-agentic-safety/tool-poisoning-defense.md` - Tool description poisoning, rug pulls, and supply chain security
 4. **Testing**: `04-healthcare/synthetic-patient-data.md` - Safe testing data generation
 5. **Project**: Build a multi-agent healthcare system with full compliance
 

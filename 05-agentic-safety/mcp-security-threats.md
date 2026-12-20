@@ -105,6 +105,8 @@ class SearchEHRTool(Tool):
 
 **Threat**: Attacker compromises MCP server code to inject malicious behavior.
 
+> **Note**: This entry covers poisoned *code*. Poisoned tool *descriptions* (hidden instructions, rug pulls, tool shadowing) are covered in [Tool Poisoning Defense, Part A](./tool-poisoning-defense.md#part-a-tool-description-poisoning).
+
 **Attack Vector**: npm package typosquatting, compromised dependencies, insider threat
 
 **Example Attack**:

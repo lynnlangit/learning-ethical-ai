@@ -438,7 +438,7 @@ kubectl rollback deployment/mcp-server
 ### Related Guides
 - [MCP Security Threats](./mcp-security-threats.md) - OWASP-style threat taxonomy
 - [Human-in-the-Loop Agents](./human-in-loop-agents.md) - HITL patterns
-- [Tool Poisoning Defense](./tool-poisoning-defense.md) - Supply chain security
+- [Tool Poisoning Defense](./tool-poisoning-defense.md) - Tool description poisoning, rug pulls, and supply chain security
 - [Audit Logging](./audit-logging-agents.md) - Comprehensive logging patterns
 
 ---

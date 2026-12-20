@@ -156,4 +156,4 @@ Applies since **2 February 2025** (the last two items since **2 December 2026**)
 - [AI Act Service Desk timeline](https://ai-act-service-desk.ec.europa.eu/en/ai-act/timeline/timeline-implementation-eu-ai-act)
 - [EU AI Act Explorer](https://artificialintelligenceact.eu/)
 - [WHO LMM Guidelines](../04-healthcare/who-lmm-guidelines.md) - Aligned with EU AI Act
-- [Model Cards Toolkit](../01-tools/03-model-cards/) - Required documentation
+- [Model Cards guide](../01-tools/03-model-cards/) - Required documentation

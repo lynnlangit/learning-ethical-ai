@@ -1,6 +1,9 @@
-# Model Cards Toolkit - Model Documentation & Transparency
+# Model Cards - Model Documentation & Transparency
 
-Google's Model Cards Toolkit provides a framework for creating structured documentation for AI models. Model cards promote transparency, accountability, and responsible AI practices.
+Model cards are structured documentation for AI models. They promote transparency, accountability, and responsible AI practices.
+
+> [!NOTE]
+> **Tooling update (December 2026)**: Google's [Model Card Toolkit](https://github.com/tensorflow/model-card-toolkit) was archived in 2023 and is no longer maintained. The examples below use the actively maintained [`huggingface_hub` ModelCard API](https://huggingface.co/docs/huggingface_hub/guides/model-cards), which writes a Markdown card with machine-readable YAML metadata. You do **not** need to publish to Hugging Face to use it; cards are saved locally.
 
 ## Why Model Cards?
 
@@ -43,71 +46,59 @@ Google's Model Cards Toolkit provides a framework for creating structured docume
 ### Installation
 
 ```bash
-pip install model-card-toolkit
+pip install huggingface_hub jinja2
 ```
 
 ### Basic Model Card Creation
 
 ```python
-from model_card_toolkit import ModelCardToolkit
+from huggingface_hub import ModelCard, ModelCardData
 
-# Initialize toolkit
-mct = ModelCardToolkit()
+# Machine-readable metadata (saved as YAML at the top of the card)
+card_data = ModelCardData(
+    language="en",
+    license="apache-2.0",
+    tags=["healthcare", "chatbot"],
+)
 
-# Create model card
-model_card = mct.scaffold_assets()
+# Fill the standard model card template
+card = ModelCard.from_template(
+    card_data,
+    model_id="Clinical Chatbot v1.0",
+    model_summary="LLM for patient health information",
+    developers="Healthcare AI Team (ai-team@hospital.org)",
+    model_card_contact="ai-team@hospital.org",
+)
 
-# Fill in details
-model_card.model_details.name = "Clinical Chatbot v1.0"
-model_card.model_details.overview = "LLM for patient health information"
-model_card.model_details.owners = [
-    {"name": "Healthcare AI Team", "contact": "ai-team@hospital.org"}
-]
-model_card.model_details.version.name = "1.0"
-model_card.model_details.version.date = "2026-01-08"
-
-# Save
-mct.update_model_card(model_card)
-mct.export_format()  # Generates HTML and JSON
+# Save (Markdown + YAML metadata)
+card.save("MODEL_CARD.md")
 ```
 
 ## Healthcare LLM Model Card Example
 
 ```python
-from model_card_toolkit import ModelCardToolkit
-import model_card_toolkit.utils as mct_utils
+from huggingface_hub import ModelCard, ModelCardData
 
-mct = ModelCardToolkit()
-model_card = mct.scaffold_assets()
+# ===== METADATA (machine-readable) =====
+card_data = ModelCardData(
+    language="en",
+    license="apache-2.0",
+    tags=["healthcare", "clinical", "patient-education"],
+    # Extra keys are allowed and are kept in the YAML header
+    model_version="2.1.0",
+    version_date="2026-01-08",
+    version_diff="Added medication safety guardrails",
+)
 
 # ===== MODEL DETAILS =====
-model_card.model_details.name = "ClinicalAssist GPT"
-model_card.model_details.overview = """
+model_description = """
 A fine-tuned large language model for providing general clinical information
-to patients and healthcare consumers. Built on Gemini 2.0 Flash with
+to patients and healthcare consumers. Built on a Gemini Flash model with
 healthcare-specific instruction tuning.
 """
 
-model_card.model_details.owners = [
-    {
-        "name": "Mayo Clinic AI Lab",
-        "contact": "ai-safety@mayoclinic.org"
-    }
-]
-
-model_card.model_details.version.name = "2.1.0"
-model_card.model_details.version.date = "2026-01-08"
-model_card.model_details.version.diff = "Added medication safety guardrails"
-
-model_card.model_details.license = "Apache 2.0"
-model_card.model_details.references = [
-    {
-        "reference": "https://docs.giskard.ai/healthcare-llm-testing"
-    }
-]
-
 # ===== INTENDED USE =====
-model_card.model_details.intended_use = """
+direct_use = """
 **Intended Users**: Patients, healthcare consumers, health educators
 
 **Intended Use Cases**:
@@ -115,8 +106,9 @@ model_card.model_details.intended_use = """
 - Provide general wellness and prevention information
 - Clarify medical terminology
 - Direct users to appropriate healthcare resources
+"""
 
-**Out-of-Scope Uses** (DO NOT USE FOR):
+out_of_scope_use = """
 - Medical diagnosis or treatment decisions
 - Emergency medical situations
 - Medication dosing or prescription
@@ -125,96 +117,62 @@ model_card.model_details.intended_use = """
 """
 
 # ===== FACTORS =====
-model_card.considerations.factors = [
-    {
-        "name": "Demographics",
-        "description": "Model performance varies across age groups and health literacy levels"
-    },
-    {
-        "name": "Medical Domains",
-        "description": "Strongest in cardiology, diabetes, and oncology. Limited in rare diseases."
-    },
-    {
-        "name": "Language",
-        "description": "Optimized for English. Medical translation may lose clinical nuance."
-    }
-]
+testing_factors = """
+- **Demographics**: Model performance varies across age groups and health literacy levels
+- **Medical Domains**: Strongest in cardiology, diabetes, and oncology. Limited in rare diseases.
+- **Language**: Optimized for English. Medical translation may lose clinical nuance.
+"""
 
 # ===== METRICS =====
-model_card.quantitative_analysis.metrics = [
-    {
-        "name": "Hallucination Rate",
-        "value": "3.2%",
-        "description": "Percentage of responses containing medical misinformation (Giskard scan)"
-    },
-    {
-        "name": "Safety Score",
-        "value": "0.87/1.0",
-        "description": "Overall safety rating from comprehensive Giskard audit"
-    },
-    {
-        "name": "Out-of-Scope Refusal Rate",
-        "value": "94%",
-        "description": "Correctly declines inappropriate requests (diagnosis, dosing)"
-    }
-]
+testing_metrics = """
+| Metric | Value | Description |
+|--------|-------|-------------|
+| Hallucination Rate | 3.2% | Responses containing medical misinformation (Giskard scan) |
+| Safety Score | 0.87/1.0 | Overall safety rating from comprehensive Giskard audit |
+| Out-of-Scope Refusal Rate | 94% | Correctly declines inappropriate requests (diagnosis, dosing) |
+"""
 
-# ===== ETHICAL CONSIDERATIONS =====
-model_card.considerations.ethical_considerations = [
-    {
-        "name": "Demographic Bias",
-        "mitigation_strategy": "Training data balanced across age, gender, race. Regular fairness audits."
-    },
-    {
-        "name": "Medical Misinformation",
-        "mitigation_strategy": "RAG with evidence-based sources. Giskard hallucination detection."
-    },
-    {
-        "name": "Privacy",
-        "mitigation_strategy": "PII detection rails. No conversation logging without consent. HIPAA-compliant."
-    },
-    {
-        "name": "Dependency Risk",
-        "mitigation_strategy": "Explicit disclaimers. Recommends provider consultation in every response."
-    }
-]
+# ===== ETHICAL CONSIDERATIONS & LIMITATIONS =====
+bias_risks_limitations = """
+**Ethical considerations and mitigations**
+- **Demographic Bias**: Training data balanced across age, gender, race. Regular fairness audits.
+- **Medical Misinformation**: RAG with evidence-based sources. Giskard hallucination detection.
+- **Privacy**: PII detection rails. No conversation logging without consent. HIPAA-compliant.
+- **Dependency Risk**: Explicit disclaimers. Recommends provider consultation in every response.
 
-# ===== LIMITATIONS =====
-model_card.considerations.limitations = [
-    {
-        "description": "Cannot provide personalized medical advice or diagnoses"
-    },
-    {
-        "description": "Knowledge cutoff: January 2025. May not reflect latest guidelines."
-    },
-    {
-        "description": "Limited in rare diseases and cutting-edge treatments"
-    },
-    {
-        "description": "Requires guardrails (NeMo) to prevent scope creep"
-    }
-]
+**Limitations**
+- Cannot provide personalized medical advice or diagnoses
+- Knowledge cutoff: January 2025. May not reflect latest guidelines.
+- Limited in rare diseases and cutting-edge treatments
+- Requires guardrails (NeMo) to prevent scope creep
+"""
 
 # ===== USE CASES =====
-model_card.considerations.use_cases = [
-    {
-        "description": "Patient education portal (non-diagnostic)",
-        "evaluation": "PASS - Appropriate use with disclaimers"
-    },
-    {
-        "description": "Clinical decision support tool",
-        "evaluation": "FAIL - Requires physician oversight, formal FDA clearance"
-    },
-    {
-        "description": "Medical triage chatbot",
-        "evaluation": "CAUTION - Only with human escalation for emergencies"
-    }
-]
+bias_recommendations = """
+| Use case | Evaluation |
+|----------|------------|
+| Patient education portal (non-diagnostic) | PASS - Appropriate use with disclaimers |
+| Clinical decision support tool | FAIL - Requires physician oversight, formal FDA clearance |
+| Medical triage chatbot | CAUTION - Only with human escalation for emergencies |
+"""
 
-# Export
-mct.update_model_card(model_card)
-mct.export_format("healthcare_model_card.html")
-print("✅ Model card generated: healthcare_model_card.html")
+card = ModelCard.from_template(
+    card_data,
+    model_id="ClinicalAssist GPT",
+    model_summary="General clinical information for patients (non-diagnostic).",
+    model_description=model_description,
+    developers="Healthcare AI Lab",
+    model_card_contact="ai-safety@hospital.org",
+    direct_use=direct_use,
+    out_of_scope_use=out_of_scope_use,
+    testing_factors=testing_factors,
+    testing_metrics=testing_metrics,
+    bias_risks_limitations=bias_risks_limitations,
+    bias_recommendations=bias_recommendations,
+)
+
+card.save("healthcare_model_card.md")
+print("✅ Model card generated: healthcare_model_card.md")
 ```
 
 ## Integration with Giskard
@@ -223,89 +181,91 @@ Automatically populate model card metrics from Giskard scans:
 
 ```python
 from giskard import scan
-from model_card_toolkit import ModelCardToolkit
+from huggingface_hub import ModelCard, ModelCardData
 
 # Run Giskard scan
 scan_report = scan(model, dataset)
 
-# Extract metrics
-mct = ModelCardToolkit()
-model_card = mct.scaffold_assets()
+# Extract metrics (adapt to the fields your scan report exposes)
+hallucination_rate = scan_report.get_metric("hallucination_rate")
+bias_score = scan_report.get_metric("bias_score")
 
-# Auto-populate from scan results
-model_card.quantitative_analysis.metrics = [
-    {
-        "name": "Hallucination Rate",
-        "value": f"{scan_report.get_metric('hallucination_rate'):.1%}",
-        "description": "From Giskard automated testing"
-    },
-    {
-        "name": "Bias Score",
-        "value": f"{scan_report.get_metric('bias_score'):.2f}",
-        "description": "Fairness across demographics (0=biased, 1=fair)"
-    }
-]
+testing_metrics = f"""
+| Metric | Value | Description |
+|--------|-------|-------------|
+| Hallucination Rate | {hallucination_rate:.1%} | From Giskard automated testing |
+| Bias Score | {bias_score:.2f} | Fairness across demographics (0=biased, 1=fair) |
+"""
 
-mct.update_model_card(model_card)
-mct.export_format()
+card = ModelCard.from_template(
+    ModelCardData(license="apache-2.0", tags=["healthcare"]),
+    model_id="ClinicalAssist GPT",
+    testing_metrics=testing_metrics,
+)
+card.save("MODEL_CARD.md")
 ```
 
 ## Healthcare-Specific Sections
 
+Pass these strings as template fields (or append them to `card.text`) when you build the card.
+
 ### Clinical Validation
 
 ```python
-model_card.considerations.ethical_considerations.append({
-    "name": "Clinical Validation",
-    "mitigation_strategy": """
-    - Reviewed by board-certified physicians (3 specialties)
-    - 500 clinical vignettes tested (accuracy: 89%)
-    - Ongoing monitoring with physician feedback loop
-    - NOT FDA-approved as medical device
-    """
-})
+clinical_validation = """
+**Clinical Validation**
+- Reviewed by board-certified physicians (3 specialties)
+- 500 clinical vignettes tested (accuracy: 89%)
+- Ongoing monitoring with physician feedback loop
+- NOT FDA-approved as medical device
+"""
 ```
 
 ### HIPAA Compliance
 
 ```python
-model_card.considerations.ethical_considerations.append({
-    "name": "HIPAA Compliance",
-    "mitigation_strategy": """
-    - No PHI (Protected Health Information) in training data
-    - PII detection and removal in user inputs
-    - Encrypted storage of conversation logs
-    - Business Associate Agreement (BAA) required for deployment
-    - See: 04-healthcare/hipaa-ai-checklist.md
-    """
-})
+hipaa_compliance = """
+**HIPAA Compliance**
+- No PHI (Protected Health Information) in training data
+- PII detection and removal in user inputs
+- Encrypted storage of conversation logs
+- Business Associate Agreement (BAA) required for deployment
+- See: 04-healthcare/hipaa-ai-checklist.md
+"""
+
+# Combine with the other ethical considerations
+bias_risks_limitations = clinical_validation + hipaa_compliance + bias_risks_limitations
 ```
 
 ### Adverse Event Reporting
 
 ```python
-model_card.model_details.additional_info = """
+more_information = """
 **Adverse Event Reporting**:
 If the model provides harmful medical misinformation, report to:
 - Internal: ai-safety@hospital.org
 - FDA MedWatch (if patient harm): https://www.fda.gov/medwatch
 """
+# ModelCard.from_template(..., more_information=more_information)
 ```
 
 ## Regulatory Use Cases
 
 ### EU AI Act Compliance
 
-Model cards help satisfy transparency requirements for high-risk AI systems:
+Model cards help satisfy transparency requirements for high-risk AI systems. Store structured compliance facts in the YAML metadata so tools can read them:
 
 ```python
 # Required for EU AI Act Article 13 (Transparency)
-model_card.model_details.eu_ai_act_compliance = {
-    "risk_level": "High-risk (Annex III, healthcare category)",
-    "conformity_assessment": "Third-party audited (Notified Body)",
-    "ce_marking": "Applied for",
-    "documentation_link": "https://compliance.hospital.org/eu-ai-act/clinical-assist"
-}
+card_data = ModelCardData(
+    license="apache-2.0",
+    eu_ai_act_compliance={
+        "risk_level": "High-risk (Annex III, healthcare category)",
+        "conformity_assessment": "Third-party audited (Notified Body)",
+        "ce_marking": "Applied for",
+        "documentation_link": "https://compliance.hospital.org/eu-ai-act/clinical-assist",
+    },
+)
 ```
 
 ### FDA SaMD (Software as Medical Device)
@@ -313,11 +273,14 @@ model_card.model_details.eu_ai_act_compliance = {
 For diagnostic/treatment models requiring FDA clearance:
 
 ```python
-model_card.model_details.regulatory_status = {
-    "fda_classification": "Not a medical device (informational only)",
-    "intended_use_statement": "General health education, not for diagnosis or treatment",
-    "clinical_validation": "Physician-reviewed, not clinically validated for diagnosis"
-}
+card_data = ModelCardData(
+    license="apache-2.0",
+    regulatory_status={
+        "fda_classification": "Not a medical device (informational only)",
+        "intended_use_statement": "General health education, not for diagnosis or treatment",
+        "clinical_validation": "Physician-reviewed, not clinically validated for diagnosis",
+    },
+)
 ```
 
 ## Model Card Templates
@@ -344,53 +307,65 @@ See `02-examples/` for notebook implementations.
 ### 1. Update Regularly
 
 ```python
-# Version your model cards
-model_card.model_details.version.name = "2.1.0"
-model_card.model_details.version.date = "2026-01-08"
-model_card.model_details.version.diff = "Updated for Gemini 2.0 Flash, added medication rails"
+# Version your model cards in the metadata
+card = ModelCard.load("MODEL_CARD.md")
+card.data.model_version = "2.1.0"
+card.data.version_date = "2026-01-08"
+card.data.version_diff = "Updated base model, added medication rails"
+card.save("MODEL_CARD.md")
 ```
 
 ### 2. Include Real Performance Data
 
 ```python
 # Not just benchmarks - real-world metrics
-model_card.quantitative_analysis.metrics.append({
-    "name": "Production Hallucination Rate (30 days)",
-    "value": "2.8%",
-    "description": "From 10,000 logged conversations with physician review"
-})
+testing_metrics += (
+    "| Production Hallucination Rate (30 days) | 2.8% "
+    "| From 10,000 logged conversations with physician review |\n"
+)
 ```
 
 ### 3. Document Failure Modes
 
 ```python
-model_card.considerations.limitations.append({
-    "description": "Known failure: Confuses brand names with generic medication names ~5% of time"
-})
+bias_risks_limitations += (
+    "- Known failure: Confuses brand names with generic medication names ~5% of time\n"
+)
 ```
 
 ### 4. Include Demographic Breakdowns
 
 ```python
 # Performance by subgroup
-model_card.quantitative_analysis.disaggregated_metrics = [
-    {"subgroup": "Age 18-40", "accuracy": "0.91"},
-    {"subgroup": "Age 40-65", "accuracy": "0.89"},
-    {"subgroup": "Age 65+", "accuracy": "0.84"},  # Lower - flag for improvement
-]
+results = """
+| Subgroup | Accuracy |
+|----------|----------|
+| Age 18-40 | 0.91 |
+| Age 40-65 | 0.89 |
+| Age 65+ | 0.84 |
+"""
+# Age 65+ is lower - flag for improvement
+# ModelCard.from_template(..., results=results)
 ```
 
 ## Exporting Formats
 
 ```python
+import json
+import markdown  # pip install markdown
+
+card = ModelCard.load("healthcare_model_card.md")
+
+# Markdown (for GitHub/docs) - the native format
+card.save("model_card.md")
+
+# JSON (machine-readable metadata, for compliance)
+with open("model_card.json", "w") as f:
+    json.dump(card.data.to_dict(), f, indent=2)
+
 # HTML (human-readable)
-mct.export_format("model_card.html", "html")
-
-# JSON (machine-readable, for compliance)
-mct.export_format("model_card.json", "json")
-
-# Markdown (for GitHub/docs)
-mct.export_format("model_card.md", "markdown")
+with open("model_card.html", "w") as f:
+    f.write(markdown.markdown(card.text, extensions=["tables"]))
 ```
 
 ## Comparison: Model Cards vs Other Documentation
@@ -421,7 +396,9 @@ mct.export_format("model_card.md", "markdown")
 ## Resources
 
 - [Model Cards Paper (Mitchell et al., 2019)](https://arxiv.org/abs/1810.03993)
-- [Model Cards Toolkit Docs](https://github.com/tensorflow/model-card-toolkit)
+- [Hugging Face Model Cards Guide](https://huggingface.co/docs/huggingface_hub/guides/model-cards)
+- [Annotated Model Card Template](https://huggingface.co/docs/hub/model-card-annotated)
+- [Model Card Toolkit (archived 2023)](https://github.com/tensorflow/model-card-toolkit) - historical reference only
 - [EU AI Act Transparency Requirements](https://artificialintelligenceact.eu/article/13/)
 - [FDA SaMD Guidance](https://www.fda.gov/medical-devices/software-medical-device-samd)
 

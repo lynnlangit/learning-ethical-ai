@@ -2,7 +2,7 @@
 
 ![Ethical AI Repository](https://github.com/lynnlangit/learning-ethical-ai/blob/main/images/ethical-ai-repo.jpeg)
 
-[![Last Updated](https://img.shields.io/badge/Last%20Updated-February%202026-blue)](https://github.com/lynnlangit/learning-ethical-ai)
+[![Last Updated](https://img.shields.io/badge/Last%20Updated-December%202026-blue)](https://github.com/lynnlangit/learning-ethical-ai)
 [![Python](https://img.shields.io/badge/Python-3.11+-green)](https://www.python.org/)
 [![License](https://img.shields.io/badge/License-MIT-yellow)](LICENSE)
 [![GCP](https://img.shields.io/badge/Cloud-GCP%20Vertex%20AI-orange)](https://cloud.google.com/vertex-ai)
@@ -30,7 +30,7 @@ learning-ethical-ai/
 │   ├── 02-nemo-guardrails/          # Runtime safety controls
 │   │   ├── README.md
 │   │   └── healthcare_rails/      # Production-ready clinical guardrails
-│   ├── 03-model-cards/              # Model documentation & transparency
+│   ├── 03-model-cards/              # Model documentation & transparency (huggingface_hub)
 │   │   └── README.md
 │   └── 04-llama-guard/              # Content safety classification
 │       └── README.md
@@ -44,6 +44,10 @@ learning-ethical-ai/
 │   ├── 04-clinical-guardrails.ipynb
 │   ├── 05-mcp-security-audit.ipynb
 │   └── 06-agent-ethics-patterns.ipynb
+│
+├── 03-papers/                   # Curated research papers
+│   ├── README.md
+│   └── archive/
 │
 ├── 04-healthcare/               # Healthcare-specific AI ethics
 │   ├── clinical-llm-risks.md      # EHR integration risks, hallucinations
@@ -64,6 +68,17 @@ learning-ethical-ai/
 │   ├── nist-ai-600-1-summary.md   # GenAI risk profile summary
 │   └── risk-tiering-template.md   # AI system risk classification
 │
+├── 07-visualizations/           # Interactive visualizations
+│   ├── README.md
+│   └── mcp-threat-sim.html        # MCP threat simulation
+│
+├── 08-mcp-server/               # MCP server exposing this repo to AI assistants
+│   ├── README.md
+│   ├── server.py                  # FastMCP server (stdio + Streamable HTTP)
+│   ├── requirements.txt
+│   ├── Dockerfile                 # GCP Cloud Run image
+│   └── mcp-client-quickstart.ipynb
+│
 └── README.md                    # This file
 ```
 
@@ -79,7 +94,7 @@ git clone https://github.com/lynnlangit/learning-ethical-ai.git
 cd learning-ethical-ai
 
 # Install tools
-pip install giskard nemoguardrails model-card-toolkit
+pip install giskard nemoguardrails huggingface_hub
 
 # Configure GCP (required for examples)
 export GOOGLE_APPLICATION_CREDENTIALS="/path/to/your/service-account-key.json"
@@ -90,7 +105,7 @@ export GCP_REGION="us-central1"
 ### Run Your First Safety Scan
 
 ```bash
-cd 01-tools/giskard
+cd 01-tools/01-giskard
 python healthcare_scan.py
 # Opens HTML report with safety analysis
 ```
@@ -149,7 +164,7 @@ Before deploying your AI system:
 - [Giskard](https://github.com/Giskard-AI/giskard) - LLM testing
 - [NeMo Guardrails](https://docs.nvidia.com/nemo-guardrails/) - Runtime safety
 - [OpenSSF Safe-MCP](https://github.com/openssf/safe-mcp) - MCP security
-- [Model Cards Toolkit](https://github.com/tensorflow/model-card-toolkit)
+- [Hugging Face Model Cards](https://huggingface.co/docs/huggingface_hub/guides/model-cards) - Model documentation
 
 ---
 
@@ -196,5 +211,5 @@ For major changes, please open an issue first to discuss proposed changes.
 
 ---
 
-**Last Updated**: January 2026
+**Last Updated**: December 2026
 **Status**: Active development - Repository reflects current 2026 standards for ethical AI

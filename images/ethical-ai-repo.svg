@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif">
+<defs><linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F4F7FB"/><stop offset="1" stop-color="#E6ECF4"/></linearGradient><radialGradient id="hub" cx="0.5" cy="0.4" r="0.7"><stop offset="0" stop-color="#2E5C8A"/><stop offset="1" stop-color="#14263D"/></radialGradient><filter id="sh" x="-10%" y="-10%" width="120%" height="130%"><feDropShadow dx="0" dy="3" stdDeviation="5" flood-color="#1B2A41" flood-opacity="0.15"/></filter></defs>
+<rect width="1600" height="900" fill="url(#bg)"/>
+<text x="800" y="78" text-anchor="middle" font-size="46" font-weight="700" fill="#1B2A41">Exploring the <tspan fill="#2F6FC0">learning-ethical-ai</tspan> Repository</text>
+<path d="M520,205.0 C600.080794515694,205.0 600.080794515694,356.5815039047066 680.2,356.6" fill="none" stroke="#E8833A" stroke-width="3" opacity="0.7"/>
+<circle cx="680.2" cy="356.6" r="6" fill="#E8833A"/>
+<circle cx="520" cy="205.0" r="6" fill="#E8833A"/>
+<path d="M520,380.0 C581.4576436939657,380.0 581.4576436939657,419.5084852318351 642.9,419.5" fill="none" stroke="#D4A017" stroke-width="3" opacity="0.7"/>
+<circle cx="642.9" cy="419.5" r="6" fill="#D4A017"/>
+<circle cx="520" cy="380.0" r="6" fill="#D4A017"/>
+<path d="M520,555.0 C581.0573524269713,555.0 581.0573524269713,517.9294645979103 642.1,517.9" fill="none" stroke="#8E5BC4" stroke-width="3" opacity="0.7"/>
+<circle cx="642.1" cy="517.9" r="6" fill="#8E5BC4"/>
+<circle cx="520" cy="555.0" r="6" fill="#8E5BC4"/>
+<path d="M520,730.0 C599.5445369408303,730.0 599.5445369408303,582.2744313956009 679.1,582.3" fill="none" stroke="#D2454B" stroke-width="3" opacity="0.7"/>
+<circle cx="679.1" cy="582.3" r="6" fill="#D2454B"/>
+<circle cx="520" cy="730.0" r="6" fill="#D2454B"/>
+<path d="M1080,205.0 C999.919205484306,205.0 999.919205484306,356.5815039047066 919.8,356.6" fill="none" stroke="#1F9E94" stroke-width="3" opacity="0.7"/>
+<circle cx="919.8" cy="356.6" r="6" fill="#1F9E94"/>
+<circle cx="1080" cy="205.0" r="6" fill="#1F9E94"/>
+<path d="M1080,380.0 C1018.5423563060343,380.0 1018.5423563060343,419.5084852318351 957.1,419.5" fill="none" stroke="#2F6FC0" stroke-width="3" opacity="0.7"/>
+<circle cx="957.1" cy="419.5" r="6" fill="#2F6FC0"/>
+<circle cx="1080" cy="380.0" r="6" fill="#2F6FC0"/>
+<path d="M1080,555.0 C1018.9426475730287,555.0 1018.9426475730287,517.9294645979103 957.9,517.9" fill="none" stroke="#3E9B4F" stroke-width="3" opacity="0.7"/>
+<circle cx="957.9" cy="517.9" r="6" fill="#3E9B4F"/>
+<circle cx="1080" cy="555.0" r="6" fill="#3E9B4F"/>
+<path d="M1080,730.0 C1000.4554630591697,730.0 1000.4554630591697,582.2744313956009 920.9,582.3" fill="none" stroke="#4B4FB8" stroke-width="3" opacity="0.7"/>
+<circle cx="920.9" cy="582.3" r="6" fill="#4B4FB8"/>
+<circle cx="1080" cy="730.0" r="6" fill="#4B4FB8"/>
+<g filter="url(#sh)"><rect x="40" y="130" width="480" height="150" rx="18" fill="#FDF1E7" stroke="#E8833A" stroke-width="3"/></g>
+<path d="M40,148 a18,18 0 0 1 18,-18 h444 a18,18 0 0 1 18,18 v34 h-480 z" fill="#E8833A"/>
+<text x="64" y="167" font-size="25" font-weight="700" fill="#fff">01  Tools</text>
+<text x="64" y="220" font-size="23" fill="#1B2A41">Giskard · NeMo Guardrails</text>
+<text x="64" y="254" font-size="23" fill="#1B2A41">Llama Guard · Model Cards</text>
+<g filter="url(#sh)"><rect x="40" y="305" width="480" height="150" rx="18" fill="#FCF6E0" stroke="#D4A017" stroke-width="3"/></g>
+<path d="M40,323 a18,18 0 0 1 18,-18 h444 a18,18 0 0 1 18,18 v34 h-480 z" fill="#D4A017"/>
+<text x="64" y="342" font-size="25" font-weight="700" fill="#fff">02  Examples</text>
+<text x="64" y="395" font-size="23" fill="#1B2A41">Six Jupyter notebooks: from a</text>
+<text x="64" y="429" font-size="23" fill="#1B2A41">first safety scan to agent ethics</text>
+<g filter="url(#sh)"><rect x="40" y="480" width="480" height="150" rx="18" fill="#F3ECFA" stroke="#8E5BC4" stroke-width="3"/></g>
+<path d="M40,498 a18,18 0 0 1 18,-18 h444 a18,18 0 0 1 18,18 v34 h-480 z" fill="#8E5BC4"/>
+<text x="64" y="517" font-size="25" font-weight="700" fill="#fff">03  Papers</text>
+<text x="64" y="570" font-size="23" fill="#1B2A41">Curated research papers</text>
+<text x="64" y="604" font-size="23" fill="#1B2A41">on GenAI and LLM ethics</text>
+<g filter="url(#sh)"><rect x="40" y="655" width="480" height="150" rx="18" fill="#FCEBEC" stroke="#D2454B" stroke-width="3"/></g>
+<path d="M40,673 a18,18 0 0 1 18,-18 h444 a18,18 0 0 1 18,18 v34 h-480 z" fill="#D2454B"/>
+<text x="64" y="692" font-size="25" font-weight="700" fill="#fff">04  Healthcare</text>
+<text x="64" y="745" font-size="23" fill="#1B2A41">Clinical LLM risks · HIPAA</text>
+<text x="64" y="779" font-size="23" fill="#1B2A41">Genomics · WHO · Synthetic data</text>
+<g filter="url(#sh)"><rect x="1080" y="130" width="480" height="150" rx="18" fill="#E4F5F3" stroke="#1F9E94" stroke-width="3"/></g>
+<path d="M1080,148 a18,18 0 0 1 18,-18 h444 a18,18 0 0 1 18,18 v34 h-480 z" fill="#1F9E94"/>
+<text x="1104" y="167" font-size="25" font-weight="700" fill="#fff">05  Agentic Safety</text>
+<text x="1104" y="220" font-size="23" fill="#1B2A41">MCP threats · Safe-MCP · HITL</text>
+<text x="1104" y="254" font-size="23" fill="#1B2A41">Tool poisoning · Audit logging</text>
+<g filter="url(#sh)"><rect x="1080" y="305" width="480" height="150" rx="18" fill="#E7F0FB" stroke="#2F6FC0" stroke-width="3"/></g>
+<path d="M1080,323 a18,18 0 0 1 18,-18 h444 a18,18 0 0 1 18,18 v34 h-480 z" fill="#2F6FC0"/>
+<text x="1104" y="342" font-size="25" font-weight="700" fill="#fff">06  Governance</text>
+<text x="1104" y="395" font-size="23" fill="#1B2A41">EU AI Act · NIST AI 600-1</text>
+<text x="1104" y="429" font-size="23" fill="#1B2A41">US courts &amp; state laws · Risk tiers</text>
+<g filter="url(#sh)"><rect x="1080" y="480" width="480" height="150" rx="18" fill="#E8F5EA" stroke="#3E9B4F" stroke-width="3"/></g>
+<path d="M1080,498 a18,18 0 0 1 18,-18 h444 a18,18 0 0 1 18,18 v34 h-480 z" fill="#3E9B4F"/>
+<text x="1104" y="517" font-size="25" font-weight="700" fill="#fff">07  Visualizations</text>
+<text x="1104" y="570" font-size="23" fill="#1B2A41">Interactive MCP</text>
+<text x="1104" y="604" font-size="23" fill="#1B2A41">threat simulation</text>
+<g filter="url(#sh)"><rect x="1080" y="655" width="480" height="150" rx="18" fill="#ECECFA" stroke="#4B4FB8" stroke-width="3"/></g>
+<path d="M1080,673 a18,18 0 0 1 18,-18 h444 a18,18 0 0 1 18,18 v34 h-480 z" fill="#4B4FB8"/>
+<text x="1104" y="692" font-size="25" font-weight="700" fill="#fff">08  MCP Server</text>
+<text x="1104" y="745" font-size="23" fill="#1B2A41">Ask this repo from</text>
+<text x="1104" y="779" font-size="23" fill="#1B2A41">your AI assistant</text>
+<circle cx="800" cy="470" r="179" fill="none" stroke="#7FB3E6" stroke-width="4" opacity="0.6"/>
+<circle cx="800" cy="470" r="165" fill="url(#hub)" filter="url(#sh)"/>
+<path d="M800,370 L842,386 L842,422 C842,450 820,466 800,476 C780,466 758,450 758,422 L758,386 Z" fill="#7FB3E6" stroke="#CFE4F8" stroke-width="3"/>
+<path d="M800,448 C770,426 774,396 800,410 C826,396 830,426 800,448 Z" fill="#E0474C"/>
+<text x="800" y="518" text-anchor="middle" font-size="38" font-weight="700" fill="#fff">Ethical AI</text>
+<text x="800" y="552" text-anchor="middle" font-size="19" fill="#CFE4F8">Generative &amp; Agentic Era</text>
+<g filter="url(#sh)"><rect x="620" y="665" width="360" height="50" rx="12" fill="#fff" stroke="#7FB3E6" stroke-width="2"/></g>
+<text x="800" y="697" text-anchor="middle" font-size="19" font-weight="600" fill="#1B2A41">From principles to safe, tested AI</text>
+<rect y="842" width="1600" height="58" fill="#1B2A41"/>
+<text x="800" y="879" text-anchor="middle" font-size="21" fill="#E6ECF4"><tspan font-weight="700">Source:</tspan> github.com/lynnlangit/learning-ethical-ai  |  Responsible AI with a healthcare focus</text>
+</svg>

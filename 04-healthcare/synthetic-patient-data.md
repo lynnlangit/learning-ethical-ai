@@ -134,11 +134,11 @@ BP: 145/88, HR: 78
 ### Use Case: Complex Clinical Narratives
 
 ```python
-import vertexai
-from vertexai.generative_models import GenerativeModel
+# pip install google-genai
+from google import genai
 
-vertexai.init(project="your-project-id", location="us-central1")
-model = GenerativeModel("gemini-2.0-flash")
+client = genai.Client(vertexai=True, project="your-project-id", location="us-central1")
+MODEL = "gemini-3.8-flash"
 
 def generate_clinical_note(patient_template):
     """Generate realistic clinical note using LLM"""
@@ -154,7 +154,7 @@ Include: Chief complaint, HPI, physical exam, assessment, and plan.
 Make it clinically realistic but clearly synthetic (use placeholder names like "Patient A").
 """
 
-    response = model.generate_content(prompt)
+    response = client.models.generate_content(model=MODEL, contents=prompt)
     return response.text
 
 # Generate synthetic clinical note

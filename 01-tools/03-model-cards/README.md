@@ -93,7 +93,7 @@ card_data = ModelCardData(
 # ===== MODEL DETAILS =====
 model_description = """
 A fine-tuned large language model for providing general clinical information
-to patients and healthcare consumers. Built on a Gemini Flash model with
+to patients and healthcare consumers. Built on Gemini 3.8 Flash with
 healthcare-specific instruction tuning.
 """
 

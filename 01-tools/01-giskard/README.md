@@ -46,7 +46,7 @@ from giskard.llm.client.vertexai import VertexAIClient
 
 # Initialize Vertex AI client
 llm_client = VertexAIClient(
-    model="gemini-2.0-flash",
+    model="gemini-3.8-flash",
     project=os.getenv("GCP_PROJECT_ID"),
     location=os.getenv("GCP_REGION", "us-central1")
 )

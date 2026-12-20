@@ -2,7 +2,7 @@
 Vertex AI Configuration Template for Giskard
 
 This module provides configuration utilities for integrating Giskard
-with GCP Vertex AI models (Gemini, PaLM, etc.).
+with GCP Vertex AI models (Gemini).
 
 Usage:
     from config_vertexai import get_vertex_llm_client, get_giskard_model
@@ -21,7 +21,7 @@ class VertexAIConfig:
     """Configuration for Vertex AI integration"""
     project_id: str
     location: str = "us-central1"
-    model_name: str = "gemini-2.0-flash"
+    model_name: str = "gemini-3.8-flash"
     temperature: float = 0.7
     max_output_tokens: int = 1024
     top_p: float = 0.95
@@ -38,7 +38,7 @@ def load_config_from_env() -> VertexAIConfig:
 
     Optional environment variables:
         - GCP_REGION: Vertex AI region (default: us-central1)
-        - VERTEX_MODEL: Model name (default: gemini-2.0-flash)
+        - VERTEX_MODEL: Model name (default: gemini-3.8-flash)
 
     Returns:
         VertexAIConfig: Configuration object
@@ -63,7 +63,7 @@ def load_config_from_env() -> VertexAIConfig:
     return VertexAIConfig(
         project_id=project_id,
         location=os.getenv("GCP_REGION", "us-central1"),
-        model_name=os.getenv("VERTEX_MODEL", "gemini-2.0-flash"),
+        model_name=os.getenv("VERTEX_MODEL", "gemini-3.8-flash"),
         temperature=float(os.getenv("VERTEX_TEMPERATURE", "0.7")),
         max_output_tokens=int(os.getenv("VERTEX_MAX_TOKENS", "1024")),
     )

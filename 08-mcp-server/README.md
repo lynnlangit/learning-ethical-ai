@@ -5,97 +5,137 @@ It exposes the repository's 2026 AI Ethics guidelines, healthcare checklists, an
 
 ## Prerequisites
 
-- Python 3.11+
-- `uv` (recommended) or `pip`
+- [`uv`](https://docs.astral.sh/uv/getting-started/installation/) (recommended). `uv` reads the inline dependency block at the top of `server.py` and installs Python 3.11+, `fastmcp` 4.x, `mcp` 2.x and `httpx` for you.
+- Or Python 3.11+ with `pip install -r requirements.txt`.
 
-## Quick Start (Running locally)
+| Package | Pinned range | Notes |
+|---|---|---|
+| `fastmcp` | `>=4.2.10,<5` | Standalone FastMCP (not `mcp.server.fastmcp`) |
+| `mcp` | `>=2.4.0,<3` | Official MCP Python SDK |
+| `httpx` | `>=0.28` | Async fetches from GitHub |
 
-The easiest way to run the server is using `uv`. We have configured `server.py` with inline dependencies so `uv` will automatically download Python 3.11+ and the `mcp` SDK if you don't have them.
+## Quick Start (running locally)
 
 ```bash
 cd 08-mcp-server
 
-# Run the MCP Server Inspector
-npx @modelcontextprotocol/inspector uv run server.py
+# 1. Run once in a terminal. The first run downloads dependencies,
+#    which can take longer than Claude Desktop waits for a server to start.
+uv run --script server.py      # Ctrl+C to stop once it starts without errors
+
+# 2. (Optional) Test with the MCP Inspector
+npx @modelcontextprotocol/inspector uv run --script server.py
 ```
 
 > [!IMPORTANT]
-> **If using the Inspector web UI**, ensure your connection settings are:
-> - **Command**: `uv`
-> - **Arguments**: `run server.py`
-> 
-> *(Do not use `python` as the command, as your system Python may be older than 3.11 and lack the `mcp` package!)*
+> Use `uv run --script server.py`, not `uv run --with mcp python server.py`.
+> The `--with mcp python ...` form starts a bare Python that ignores the inline
+> dependency block, so `httpx` and `fastmcp` are missing and the server crashes
+> on startup. Claude Desktop reports that crash as "can't connect".
 
-## ☁️ Google Cloud Run Deployment
+## Adding to Claude Desktop (local, stdio)
 
-This server is packaged as a standard Docker container that leverages `fastmcp`'s SSE (Server-Sent Events) transport. This allows it to run seamlessly on a publicly accessible HTTPS endpoint hosted by GCP Cloud Run without configuring web sockets.
+**1. Find the absolute path to `uv`.** Claude Desktop does not load your shell `PATH`, so `"command": "uv"` often fails with "spawn uv ENOENT" / "can't connect".
 
-The live production endpoint for this demo is:
-```
-https://ethical-ai-mcp-[YOUR_PROJECT_HASH].us-central1.run.app/sse
-```
-
-### 🔌 Connecting Claude Desktop to Cloud Run
-To test the live cloud server, add the following configuration to your `claude_desktop_config.json`:
-
-#### macOS: `~/Library/Application Support/Claude/claude_desktop_config.json`
-#### Windows: `%APPDATA%\Claude\claude_desktop_config.json`
-
-```json
-{
-  "mcpServers": {
-    "learning-ethical-ai": {
-      "command": "uvx",
-      "args": [
-        "fastmcp",
-        "run",
-        "https://ethical-ai-mcp-[YOUR_PROJECT_HASH].us-central1.run.app/sse"
-      ]
-    }
-  }
-}
+```bash
+which uv
+# usually /Users/<you>/.local/bin/uv (installer) or /opt/homebrew/bin/uv (Homebrew)
 ```
 
-> **Note:** The native `fastmcp run` client translates the remote SSE web stream back into standard `stdio` formats that Claude Desktop understands locally.
+**2. Find the absolute path to `server.py`.**
 
-Restart Claude Desktop, and you will see the `learning-ethical-ai` tools and resources populated in your interface, powered entirely from the cloud!
+```bash
+cd learning-ethical-ai/08-mcp-server && echo "$PWD/server.py"
+```
 
-## Adding to Claude Desktop
+**3. Edit `claude_desktop_config.json`** (Claude Desktop > Settings > Developer > Edit Config):
 
-To use this server with Claude Desktop, add the following configuration to your `claude_desktop_config.json` file:
-
-**macOS**: `~/Library/Application Support/Claude/claude_desktop_config.json`
-**Windows**: `%APPDATA%\Claude\claude_desktop_config.json`
+| OS | Config file |
+|---|---|
+| macOS | `~/Library/Application Support/Claude/claude_desktop_config.json` |
+| Windows | `%APPDATA%\Claude\claude_desktop_config.json` |
 
 ```json
 {
   "mcpServers": {
     "ethical-ai": {
-      "command": "uv",
+      "command": "/Users/<you>/.local/bin/uv",
       "args": [
         "run",
-        "--with",
-        "mcp",
-        "python",
-        "/absolute/path/to/learning-ethical-ai/08-mcp-server/server.py"
+        "--script",
+        "/Users/<you>/path/to/learning-ethical-ai/08-mcp-server/server.py"
       ]
     }
   }
 }
 ```
 
-*Replace `/absolute/path/to/learning-ethical-ai` with the actual absolute path to your repository clone.*
+Replace both paths with the output of steps 1 and 2. If the file already has an `mcpServers` block, add the `"ethical-ai"` entry inside it.
+
+**4. Fully quit Claude Desktop (Cmd+Q, not just closing the window) and reopen it.** Then ask Claude to "run the ping tool from ethical-ai". It should answer `Pong! Clean connection received.`
+
+## ☁️ Google Cloud Run Deployment (remote, Streamable HTTP)
+
+When the `PORT` environment variable is set (Cloud Run sets it), `server.py` serves the **Streamable HTTP** transport at the **`/mcp`** path. There is no `/sse` endpoint; a URL ending in `/sse` returns 404.
+
+```bash
+gcloud run deploy ethical-ai-mcp --source . --region us-central1 --allow-unauthenticated
+```
+
+Endpoint:
+```
+https://ethical-ai-mcp-[YOUR_PROJECT_HASH].us-central1.run.app/mcp
+```
+
+### 🔌 Connecting Claude Desktop to Cloud Run
+
+| Option | How |
+|---|---|
+| Custom connector (simplest) | Claude Desktop > Settings > Connectors > Add custom connector, and paste the `/mcp` URL above. The service must be publicly reachable. |
+| Local stdio proxy | Add the config below. `fastmcp run <URL>` proxies the remote server to stdio for Claude Desktop. |
+
+```json
+{
+  "mcpServers": {
+    "learning-ethical-ai-remote": {
+      "command": "/Users/<you>/.local/bin/uvx",
+      "args": [
+        "fastmcp@4.2.10",
+        "run",
+        "https://ethical-ai-mcp-[YOUR_PROJECT_HASH].us-central1.run.app/mcp"
+      ]
+    }
+  }
+}
+```
+
+## 🩺 Troubleshooting "can't connect"
+
+| Symptom / log line | Cause | Fix |
+|---|---|---|
+| `spawn uv ENOENT` | Claude Desktop cannot find `uv` on its `PATH` | Use the absolute path from `which uv` |
+| `ModuleNotFoundError: No module named 'httpx'` (or `fastmcp`) | Old `uv run --with mcp python server.py` config | Use `uv run --script /abs/path/server.py` |
+| Server times out on first launch | Dependencies still downloading | Run `uv run --script server.py` once in a terminal first |
+| `404` or "can't connect" to the remote server | URL ends in `/sse` | Use the `/mcp` URL |
+| `Unexpected token` / JSON parse errors | Something printed to stdout | Log only to stderr (already configured in `server.py`) |
+| Config changes ignored | Claude Desktop was not fully restarted | Quit with Cmd+Q and reopen |
+
+Server logs on macOS:
+
+```bash
+tail -n 50 -f ~/Library/Logs/Claude/mcp-server-ethical-ai.log ~/Library/Logs/Claude/mcp.log
+```
 
 ## Architecture
 
-Our server operates on a stateless architecture, utilizing an in-memory cache and Python `concurrent.futures.ThreadPoolExecutor` to automatically fetch the most current guidelines directly from the GitHub repository:
+Our server operates on a stateless architecture, utilizing an in-memory cache and an async `httpx` client (`asyncio.gather`) to automatically fetch the most current guidelines directly from the GitHub repository:
 
 ```mermaid
 flowchart TD
     %% Client Setups
     subgraph Local_Setup["💻 Local Execution"]
         ClaudeL["Claude Desktop<br>(Local Client)"]
-        LocalServer["Local MCP Server<br>(uv run server.py)"]
+        LocalServer["Local MCP Server<br>(uv run --script server.py)"]
         ClaudeL -- "stdio transport" --> LocalServer
     end
     
@@ -104,7 +144,7 @@ flowchart TD
         FastMCPProxy["FastMCP CLI Proxy<br>(uvx fastmcp run)"]
         CloudServer["Ethical AI MCP Server<br>(GCP Cloud Run)"]
         ClaudeR -- "stdio transport" --> FastMCPProxy
-        FastMCPProxy -- "Server-Sent Events (SSE)<br>(HTTPS)" --> CloudServer
+        FastMCPProxy -- "Streamable HTTP at /mcp<br>(HTTPS)" --> CloudServer
     end
 
     %% Force Left-to-Right Side-by-Side Ordering
@@ -142,7 +182,7 @@ flowchart TD
     Timestamp -. "Format Results<br>& Inject Metadata" .-> LocalServer
     Timestamp -. "Format Results<br>& Inject Metadata" .-> CloudServer
     
-    CloudServer -. "Formatted Context<br>(SSE heartbeat maintained)" .-> FastMCPProxy
+    CloudServer -. "Formatted Context<br>(Streamable HTTP)" .-> FastMCPProxy
     FastMCPProxy -. "stdio responses" .-> ClaudeR
     LocalServer -. "stdio responses" .-> ClaudeL
 

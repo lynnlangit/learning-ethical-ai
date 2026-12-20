@@ -37,3 +37,8 @@ Deploying the SSE transport to Google Cloud Run introduced severe network termin
    Our initial GitHub fetching logic used synchronous `urllib.request` threads. When downloading 24 markdown files simultaneously, the Python event loop was completely blocked for up to 10 seconds. This block prevented the FastMCP web server from sending SSE "heartbeats", causing Claude Desktop to abruptly terminate the connection. **Fix:** We rewrote the fetching layer and all tool definitions to be fully asynchronous using `httpx.AsyncClient` and `asyncio`.
 3. **Claude Desktop Proxy Translation:**
    We originally configured Claude Desktop to connect using the third-party `mcp-proxy` tool to translate SSE to `stdio`. This tool failed to parse the heavy payload efficiently. **Fix:** We replaced it with FastMCP's native proxy command (`uvx fastmcp run [URL]`), which securely wraps the remote URL directly for Claude.
+
+## Phase 4: Dependency Refresh and Connection Fixes (Dec 2026)
+*   **Dependencies:** Moved from `fastmcp==2.13.0` to `fastmcp>=4.2.10,<5` and `mcp>=2.4.0,<3`. The server code ran unchanged on the new versions over stdio and Streamable HTTP.
+*   **Transport:** The server already used Streamable HTTP (`transport="http"`) at `/mcp`, but the docs still pointed Claude Desktop at an `/sse` URL, which returns 404. The docs now use `/mcp`.
+*   **Local config:** The documented `uv run --with mcp python server.py` command ignored the inline dependency block, so the server crashed with `ModuleNotFoundError: httpx`. The config now uses `uv run --script` with absolute paths to `uv` and `server.py`, since Claude Desktop does not inherit the shell `PATH`.

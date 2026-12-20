@@ -1,14 +1,16 @@
 # Use official Python lightweight image
-FROM python:3.11-slim
+FROM python:3.12-slim
 
-# Set working directory
 WORKDIR /app
 
-# Install uv for fast, reliable python package management. Also install dependencies globally.
-RUN pip install uv "fastmcp==2.13.0" mcp httpx
+# Install pinned dependencies (same pins as the inline metadata in server.py)
+COPY requirements.txt .
+RUN pip install --no-cache-dir -r requirements.txt
 
-# Copy the server script
 COPY server.py .
 
-# Run the server directly using python
+# Cloud Run sets PORT; when PORT is set, server.py serves Streamable HTTP at /mcp
+ENV PORT=8080
+EXPOSE 8080
+
 CMD ["python", "server.py"]

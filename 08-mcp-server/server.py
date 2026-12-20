@@ -1,9 +1,9 @@
 # /// script
 # requires-python = ">=3.11"
 # dependencies = [
-#     "fastmcp==2.13.0",
-#     "httpx",
-#     "mcp",
+#     "fastmcp>=4.2.10,<5",
+#     "mcp>=2.4.0,<3",
+#     "httpx>=0.28",
 # ]
 # ///
 
@@ -267,10 +267,12 @@ def main() -> None:
     port = os.environ.get("PORT")
 
     if port:
-        # Run the server with Streamable HTTP transport for GCP Cloud Run (SSE is deprecated in FastMCP 2.x)
-        mcp.run(transport="http", port=int(port), host="0.0.0.0")
+        # Streamable HTTP transport for GCP Cloud Run. The MCP endpoint is served at
+        # /mcp (not /sse). SSE is a legacy transport and is not used here.
+        mcp.run(transport="http", host="0.0.0.0", port=int(port), path="/mcp")
     else:
-        # Default local terminal transport
+        # Default local transport used by Claude Desktop. stdout carries the MCP
+        # protocol, so all logging must go to stderr (configured above).
         mcp.run(transport="stdio")
 
 if __name__ == "__main__":

@@ -84,7 +84,7 @@ model_card = mct.scaffold_assets()
 model_card.model_details.name = "ClinicalAssist GPT"
 model_card.model_details.overview = """
 A fine-tuned large language model for providing general clinical information
-to patients and healthcare consumers. Built on Gemini 2.0 Flash with
+to patients and healthcare consumers. Built on Gemini 3.8 Flash with
 healthcare-specific instruction tuning.
 """
 
@@ -347,7 +347,7 @@ See `02-examples/` for notebook implementations.
 # Version your model cards
 model_card.model_details.version.name = "2.1.0"
 model_card.model_details.version.date = "2026-01-08"
-model_card.model_details.version.diff = "Updated for Gemini 2.0 Flash, added medication rails"
+model_card.model_details.version.diff = "Updated for Gemini 3.8 Flash, added medication rails"
 ```
 
 ### 2. Include Real Performance Data

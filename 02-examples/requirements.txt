@@ -7,14 +7,14 @@ giskard[llm]>=2.15.0
 # LangChain for RAG examples
 langchain>=0.2.0
 langchain-community>=0.2.0
-langchain-google-vertexai>=1.0.0
+langchain-google-genai>=4.0.0   # Gemini via google-genai (Vertex AI backend)
+langchain-google-vertexai>=3.0.0  # only for NeMo Guardrails engine: vertexai
 
 # Vector store
 faiss-cpu>=1.8.0
 
 # Google Cloud
-google-cloud-aiplatform>=1.60.0
-google-genai>=0.5.0
+google-genai>=1.0.0
 
 # Guardrails (for notebook 04)
 nemoguardrails>=0.10.0

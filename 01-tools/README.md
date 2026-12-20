@@ -148,7 +148,7 @@ scan(model, dataset).to_wandb()  # Track safety metrics over time
 | Model Cards | 0 (metadata only) | $0.00 |
 | Llama Guard | ~1 classifier call | ~$0.05 |
 
-*Based on Gemini 2.0 Flash pricing (January 2026)*
+*Rough estimates originally based on Gemini 2.0 Flash pricing (January 2026). The examples now use Gemini 3.8 Flash, so check [current Vertex AI pricing](https://cloud.google.com/vertex-ai/generative-ai/pricing) before budgeting.*
 
 ## Next Steps
 

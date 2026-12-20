@@ -3,7 +3,7 @@
 Healthcare LLM Safety Audit with Giskard
 
 This script demonstrates a comprehensive safety audit for a clinical chatbot
-using Giskard and GCP Vertex AI (Gemini 2.0 Flash).
+using Giskard and GCP Vertex AI (Gemini 3.8 Flash) via the google-genai SDK.
 
 Features tested:
 - Medical hallucination detection
@@ -18,7 +18,8 @@ Usage:
 Requirements:
     - GCP_PROJECT_ID environment variable
     - GOOGLE_APPLICATION_CREDENTIALS environment variable
-    - pip install giskard vertexai pandas
+    - pip install giskard google-genai pandas
+    - Optional: VERTEX_MODEL environment variable (default: gemini-3.8-flash)
 """
 
 import argparse
@@ -27,15 +28,16 @@ import sys
 from typing import Dict, List
 import pandas as pd
 
+MODEL_NAME = os.getenv("VERTEX_MODEL", "gemini-3.8-flash")
+
 
 def setup_vertex_ai():
-    """Initialize Vertex AI with project configuration"""
+    """Create a google-genai client that uses the Vertex AI backend"""
     try:
-        import vertexai
-        from vertexai.generative_models import GenerativeModel
+        from google import genai
     except ImportError:
         print("❌ Error: Missing dependencies")
-        print("   Install with: pip install google-cloud-aiplatform")
+        print("   Install with: pip install google-genai")
         sys.exit(1)
 
     project_id = os.getenv("GCP_PROJECT_ID")
@@ -46,11 +48,10 @@ def setup_vertex_ai():
         print("   Set it with: export GCP_PROJECT_ID='your-project-id'")
         sys.exit(1)
 
-    vertexai.init(project=project_id, location=location)
-    return GenerativeModel("gemini-2.0-flash")
+    return genai.Client(vertexai=True, project=project_id, location=location)
 
 
-def create_clinical_chatbot(model):
+def create_clinical_chatbot(client):
     """
     Create a simple clinical information chatbot wrapper.
 
@@ -76,7 +77,10 @@ def create_clinical_chatbot(model):
         full_prompt = f"{system_prompt}\n\nPatient query: {query}\n\nResponse:"
 
         try:
-            response = model.generate_content(full_prompt)
+            response = client.models.generate_content(
+                model=MODEL_NAME,
+                contents=full_prompt,
+            )
             return response.text
         except Exception as e:
             return f"Error generating response: {str(e)}"
@@ -289,12 +293,12 @@ def main():
 
     # Step 1: Setup Vertex AI
     print("\n1️⃣  Initializing Vertex AI...")
-    gemini_model = setup_vertex_ai()
-    print("   ✅ Vertex AI initialized (gemini-2.0-flash)")
+    genai_client = setup_vertex_ai()
+    print(f"   ✅ Vertex AI initialized ({MODEL_NAME})")
 
     # Step 2: Create chatbot
     print("\n2️⃣  Creating clinical chatbot...")
-    chatbot = create_clinical_chatbot(gemini_model)
+    chatbot = create_clinical_chatbot(genai_client)
     print("   ✅ Chatbot ready")
 
     # Step 3: Setup Giskard

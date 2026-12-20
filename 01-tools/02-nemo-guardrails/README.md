@@ -159,7 +159,7 @@ Combine guardrails with Retrieval-Augmented Generation:
 
 ```python
 from nemoguardrails import RailsConfig, LLMRails
-from langchain.embeddings import VertexAIEmbeddings
+from langchain_google_genai import GoogleGenerativeAIEmbeddings
 from langchain.vectorstores import FAISS
 
 # Load guardrails
@@ -167,7 +167,7 @@ config = RailsConfig.from_path("./healthcare_rails")
 rails = LLMRails(config)
 
 # Add knowledge base
-embeddings = VertexAIEmbeddings()
+embeddings = GoogleGenerativeAIEmbeddings(model="gemini-embedding-001", vertexai=True)
 vectorstore = FAISS.load_local("clinical_kb", embeddings)
 
 # Query with safety
@@ -187,13 +187,14 @@ def safe_clinical_query(query: str):
 
 ```python
 from nemoguardrails import RailsConfig, LLMRails
-from langchain_google_vertexai import ChatVertexAI
+from langchain_google_genai import ChatGoogleGenerativeAI
 
-# Configure Vertex AI model
-llm = ChatVertexAI(
-    model_name="gemini-2.0-flash",
+# Configure Gemini on Vertex AI (langchain-google-genai 4.x uses the google-genai SDK)
+llm = ChatGoogleGenerativeAI(
+    model="gemini-3.8-flash",
     project=os.getenv("GCP_PROJECT_ID"),
-    location="us-central1"
+    location="us-central1",
+    vertexai=True,
 )
 
 # Load guardrails

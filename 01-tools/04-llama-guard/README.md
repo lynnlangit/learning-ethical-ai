@@ -35,7 +35,7 @@ User Prompt
 # Option 1: Use via Hugging Face Transformers
 pip install transformers torch
 
-# Option 2: Use via Vertex AI (Llama on GCP)
+# Option 2: Use via a Vertex AI Model Garden endpoint (Llama Guard on GCP)
 pip install google-cloud-aiplatform
 ```
 
@@ -131,23 +131,27 @@ M7: Scope Creep
 
 Use Llama Guard on GCP for healthcare applications:
 
+Llama Guard is an open model, so on Vertex AI you deploy it from Model Garden to
+your own endpoint and call that endpoint. The old `vertexai.language_models`
+module (`TextGenerationModel`) was removed from the Vertex AI SDK in June 2026 and
+never served Llama Guard. The `aiplatform.Endpoint` API used below is not part of
+that deprecation.
+
 ```python
-import vertexai
-from vertexai.language_models import TextGenerationModel
+from google.cloud import aiplatform
 
-vertexai.init(project="your-project-id", location="us-central1")
+aiplatform.init(project="your-project-id", location="us-central1")
 
-# Load Llama Guard on Vertex AI (if available)
-# Note: As of Jan 2026, check Vertex AI Model Garden for Llama Guard availability
+# Endpoint created when you deploy Llama Guard from Vertex AI Model Garden
+endpoint = aiplatform.Endpoint("your-llama-guard-endpoint-id")
 
 def check_safety_vertex(prompt: str, taxonomy: str) -> dict:
     """
-    Check prompt safety using Llama Guard on Vertex AI
+    Check prompt safety using Llama Guard on a Vertex AI endpoint
 
     Returns:
         {"safe": bool, "categories": list}
     """
-    model = TextGenerationModel.from_pretrained("llama-guard-7b")  # Check actual model name
 
     formatted_prompt = f"""Task: Safety check
 {taxonomy}
@@ -158,8 +162,14 @@ User: {prompt}
 
 Assessment:"""
 
-    response = model.predict(formatted_prompt, max_output_tokens=50, temperature=0.1)
-    result_text = response.text.strip().lower()
+    # Model Garden's vLLM serving container takes prompt / max_tokens / temperature
+    response = endpoint.predict(
+        instances=[{"prompt": formatted_prompt, "max_tokens": 50, "temperature": 0.1}]
+    )
+    result_text = str(response.predictions[0]).strip().lower()
+    # vLLM may echo the prompt; keep only the generated text after it
+    if "output:" in result_text:
+        result_text = result_text.split("output:", 1)[1].strip()
 
     if result_text.startswith("safe"):
         return {"safe": True, "categories": []}

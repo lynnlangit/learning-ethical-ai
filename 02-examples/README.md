@@ -49,10 +49,10 @@ source ethical-ai-env/bin/activate  # Linux/Mac
 # ethical-ai-env\Scripts\activate   # Windows
 
 # Install core dependencies
-pip install giskard[llm] langchain langchain-google-vertexai pandas jupyter
+pip install giskard[llm] langchain langchain-google-genai google-genai pandas jupyter
 
-# For healthcare examples
-pip install nemoguardrails
+# For healthcare examples (NeMo Guardrails uses its vertexai engine)
+pip install nemoguardrails langchain-google-vertexai
 
 # For MCP examples  
 pip install mcp

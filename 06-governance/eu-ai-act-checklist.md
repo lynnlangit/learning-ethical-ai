@@ -4,16 +4,37 @@ Practical checklist for healthcare AI systems under the European Union's AI Act.
 
 ## Overview
 
-**Status**: Entered into force August 2024, phased implementation through 2027
+**Status**: Entered into force 1 August 2024. Phased application through 2 August 2028, as amended by the Digital Omnibus on AI ([Regulation (EU) 2026/1744](https://eur-lex.europa.eu/eli/reg/2026/1744/oj))
 **Scope**: AI systems placed on EU market or affecting EU persons
 
-## 📅 Key Dates (2025-2026)
-- **August 2025**: Obligations for General Purpose AI (GPAI) Models apply.
-- **February 2026**: Prohibitions on specific AI practices fully enforceable.
+## 📅 Key Dates
+
+| Date | What applies |
+|------|--------------|
+| 1 Aug 2024 | AI Act ([Regulation (EU) 2024/1689](https://eur-lex.europa.eu/eli/reg/2024/1689/oj)) enters into force |
+| 2 Feb 2025 | Prohibited AI practices (Article 5) and AI literacy obligations apply |
+| 2 Aug 2025 | General Purpose AI (GPAI) model obligations apply; national authorities and penalty rules in place |
+| 2 Aug 2026 | Most remaining rules apply, incl. Article 50 transparency; enforcement starts for GPAI, prohibitions, transparency, AI literacy |
+| 2 Dec 2026 | New prohibitions on AI-generated non-consensual intimate imagery and CSAM; end of grace period for Article 50(2) content marking for systems already on the market before 2 Aug 2026 |
+| 2 Aug 2027 | GPAI models placed on the market before 2 Aug 2025 must comply |
+| **2 Dec 2027** | **High-risk rules apply to stand-alone (Annex III) systems** (was 2 Aug 2026) |
+| **2 Aug 2028** | **High-risk rules apply to AI embedded in regulated products (Annex I, e.g. medical devices under MDR/IVDR)** (was 2 Aug 2027) |
+
+Source: [European Commission AI Act Service Desk timeline](https://ai-act-service-desk.ec.europa.eu/en/ai-act/timeline/timeline-implementation-eu-ai-act)
+
+## 🆕 2026 Changes: Digital Omnibus on AI
+
+The Digital Omnibus on AI, [Regulation (EU) 2026/1744](https://eur-lex.europa.eu/eli/reg/2026/1744/oj), was adopted on 8 July 2026, published in the Official Journal on 24 July 2026, and entered into force on 27 July 2026. Key changes for this checklist:
+
+- **High-risk deadlines postponed**: Annex III (stand-alone) systems move to 2 December 2027; Annex I (product-embedded) systems move to 2 August 2028 (Recital 40).
+- **Two new prohibitions** added to Article 5(1), applying from 2 December 2026: (ba) AI that generates non-consensual intimate or sexually explicit imagery of identifiable people, and (bb) AI that generates child sexual abuse material.
+- **Transparency grace period**: Article 50 duties still apply from 2 August 2026, but providers whose generative systems were already on the market get until 2 December 2026 to meet the content-marking requirement in Article 50(2).
+
+> **Healthcare note**: Most diagnostic and imaging AI is a medical device (or a safety component of one), so it is high-risk through **Annex I** (MDR/IVDR) and the new date is **2 August 2028**. Use cases listed directly in **Annex III**, such as emergency triage and access to essential public services, follow the **2 December 2027** date. GPAI, prohibitions and transparency dates are unchanged by the high-risk postponement.
 
 ## AI Risk Classification
 
-### High-Risk AI Systems (Annex III: Healthcare)
+### High-Risk AI Systems (Healthcare: Annex I via MDR/IVDR, or Annex III)
 
 **Your AI is HIGH-RISK if it**:
 - ✅ Used for diagnosis, treatment decisions, or triage
@@ -70,7 +91,6 @@ Practical checklist for healthcare AI systems under the European Union's AI Act.
 - [ ] CE marking obtained
 - [ ] EU Declaration of Conformity signed
 - [ ] Registered in EU AI database
-- [ ] Registered in EU AI database
 
 #### 9. General Purpose AI (GPAI) Models (Aug 2025)
 **If you provide a GPAI model (e.g., LLM base model):**
@@ -83,11 +103,15 @@ Practical checklist for healthcare AI systems under the European Union's AI Act.
 
 ## Prohibited AI Practices (Article 5)
 
+Applies since **2 February 2025** (the last two items since **2 December 2026**).
+
 **DO NOT** deploy AI that:
 - ❌ Manipulates behavior causing psychological/physical harm
 - ❌ Exploits vulnerable groups (children, disabled)
 - ❌ Social scoring by public authorities
 - ❌ Real-time biometric identification in public spaces (with exceptions)
+- ❌ Generates non-consensual intimate or sexually explicit imagery of identifiable people (Art. 5(1)(ba), from 2 Dec 2026)
+- ❌ Generates child sexual abuse material (Art. 5(1)(bb), from 2 Dec 2026)
 
 ## Limited-Risk AI (Transparency Only)
 
@@ -116,6 +140,8 @@ Practical checklist for healthcare AI systems under the European Union's AI Act.
 
 ## Quick Start: Minimum Viable Compliance
 
+*Deadline: 2 Dec 2027 (Annex III) or 2 Aug 2028 (Annex I medical devices).*
+
 **For Healthcare High-Risk AI**:
 1. Conduct risk assessment
 2. Test for bias across demographics
@@ -125,6 +151,9 @@ Practical checklist for healthcare AI systems under the European Union's AI Act.
 6. Schedule third-party audit
 
 ## Resources
-- [EU AI Act Full Text](https://artificialintelligenceact.eu/)
+- [EU AI Act Full Text (EUR-Lex)](https://eur-lex.europa.eu/eli/reg/2024/1689/oj)
+- [Digital Omnibus on AI, Regulation (EU) 2026/1744 (EUR-Lex)](https://eur-lex.europa.eu/eli/reg/2026/1744/oj)
+- [AI Act Service Desk timeline](https://ai-act-service-desk.ec.europa.eu/en/ai-act/timeline/timeline-implementation-eu-ai-act)
+- [EU AI Act Explorer](https://artificialintelligenceact.eu/)
 - [WHO LMM Guidelines](../04-healthcare/who-lmm-guidelines.md) - Aligned with EU AI Act
 - [Model Cards Toolkit](../01-tools/03-model-cards/) - Required documentation

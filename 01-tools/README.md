@@ -6,7 +6,7 @@ This folder contains setup guides, configuration templates, and working examples
 
 ```bash
 # Install core dependencies
-pip install giskard nemoguardrails huggingface_hub
+pip install "giskard[scan,google]" nemoguardrails huggingface_hub
 
 # Configure GCP credentials
 export GOOGLE_APPLICATION_CREDENTIALS="/path/to/your/service-account-key.json"
@@ -79,7 +79,7 @@ export GCP_REGION="us-central1"
 - **What**: Automated testing framework for LLMs and ML models
 - **Why**: Detect hallucinations, biases, and safety vulnerabilities before deployment
 - **Healthcare Strengths**: Clinical context understanding, HIPAA-aware testing scenarios
-- **GCP Integration**: Native Vertex AI support via `giskard.llm.VertexAIClient`
+- **GCP Integration**: Gemini on Vertex AI via Giskard v3's `google/` provider (`google-genai` SDK)
 
 **Working Example**: `01-giskard/healthcare_scan.py` - Complete healthcare LLM safety audit
 
@@ -109,9 +109,9 @@ export GCP_REGION="us-central1"
 
 ### Pattern 1: Pre-Deployment Testing Pipeline
 ```python
-# 1. Test with Giskard
-from giskard import scan
-report = scan(model, dataset, features=["hallucination", "ethics"])
+# 1. Test with Giskard (v3, async)
+from giskard.scan import vulnerability_scan
+report = await vulnerability_scan(assistant, description=DESC, languages=["en"])
 
 # 2. Generate Model Card
 from huggingface_hub import ModelCard, ModelCardData
@@ -137,10 +137,10 @@ response = rails.generate(user_input)  # Auto-filtered
 
 ### Pattern 3: Continuous Monitoring
 ```python
-# Log all interactions for periodic Giskard re-scanning
-import giskard
-dataset = giskard.Dataset.from_production_logs("logs/")
-scan(model, dataset).to_wandb()  # Track safety metrics over time
+# Re-run the same Giskard scenarios on a schedule and track pass rates over time
+suite = report.suite                      # scenarios from an earlier scan
+result = await suite.run(target=assistant)
+result.to_junit_xml("safety-results.xml")  # feed into your CI/test dashboard
 ```
 
 ## Cloud Cost Considerations

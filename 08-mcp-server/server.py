@@ -55,6 +55,7 @@ REMOTE_FILES = [
 ]
 
 CACHE_TTL = 300  # 5 minutes
+MAX_SEARCH_RESULTS = 5  # full snippets returned; other matching files are listed by name
 
 
 @dataclass
@@ -147,25 +148,48 @@ async def search_guidelines(
 ) -> str:
     """Searches across all markdown documents in the repository for specific concepts."""
     logger.info(f"Executing search_guidelines tool for query: '{query}'")
-    results = []
+    q = query.lower().strip()
+    q_slug = q.replace(" ", "-")
+    matches = []  # (score, rel_path, snippet)
 
     docs = await _get_or_refresh_documents()
     for rel_path, content in docs.items():
-        content_str = str(content)
         if not rel_path.endswith(".md"):
             continue
-        if query.lower() in content_str.lower():
-            idx = content_str.lower().find(query.lower())
-            start = max(0, idx - 1000)
-            end = min(len(content_str), idx + 1000)
-            snippet = content_str[start:end].replace("\n", " ")
-            results.append(f"Match found in {rel_path}:\n...{snippet}...\n")
+        content_str = str(content)
+        lower = content_str.lower()
+        count = lower.count(q)
+        if count == 0:
+            continue
+        # Rank files that are *about* the query first: a filename or title match
+        # outweighs a passing mention, then more mentions rank higher.
+        score = count
+        if q_slug in rel_path.lower():
+            score += 100
+        first_line = lower.lstrip().split("\n", 1)[0]
+        if first_line.startswith("#") and q in first_line:
+            score += 50
+        idx = lower.find(q)
+        start = max(0, idx - 1000)
+        end = min(len(content_str), idx + 1000)
+        snippet = content_str[start:end].replace("\n", " ")
+        matches.append((score, rel_path, count, snippet))
 
-    if not results:
+    if not matches:
         return f"No results found for '{query}'."
 
-    meta = f"--- SERVER METADATA ---\nCache last refreshed: {_get_central_time_str(_cache.last_check)}\n-----------------------\n\n"
-    return meta + "\n".join(results[:5])  # Limit to top 5 results
+    matches.sort(key=lambda m: (-m[0], m[1]))
+    top, rest = matches[:MAX_SEARCH_RESULTS], matches[MAX_SEARCH_RESULTS:]
+    results = [
+        f"Match found in {path} ({count} mention{'s' if count != 1 else ''}):\n...{snippet}...\n"
+        for _, path, count, snippet in top
+    ]
+    summary = f"Showing {len(top)} of {len(matches)} matching files, most relevant first."
+    if rest:
+        summary += " Other matches: " + ", ".join(path for _, path, _, _ in rest)
+
+    meta = f"--- SERVER METADATA ---\nCache last refreshed: {_get_central_time_str(_cache.last_check)}\n{summary}\n-----------------------\n\n"
+    return meta + "\n".join(results)
 
 @mcp.tool()
 async def get_learning_path(role: str) -> str:

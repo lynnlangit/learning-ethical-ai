@@ -51,7 +51,13 @@ REMOTE_FILES = [
     "05-agentic-safety/audit-logging-agents.md",
     "06-governance/eu-ai-act-checklist.md",
     "06-governance/nist-ai-600-1-summary.md",
-    "06-governance/risk-tiering-template.md"
+    "06-governance/risk-tiering-template.md",
+    "09-agriculture/README.md",
+    "09-agriculture/ag-data-principles.md",
+    "09-agriculture/farm-llm-risks.md",
+    "09-agriculture/farm-data-privacy-checklist.md",
+    "09-agriculture/field-records-ethics.md",
+    "09-agriculture/synthetic-farm-data.md"
 ]
 
 CACHE_TTL = 300  # 5 minutes
@@ -196,7 +202,7 @@ async def get_learning_path(role: str) -> str:
     """Gets the specific learning path from LEARNING_PATHS.md based on the user's role.
 
     Args:
-        role: A role keyword such as 'Beginner', 'Healthcare', 'Security', 'Compliance', or 'Advanced'.
+        role: A role keyword such as 'Beginner', 'Healthcare', 'Security', 'Compliance', 'Advanced', or 'Agriculture'.
               Partial matches are supported (e.g. 'security' matches the Agentic Security path).
     """
     try:

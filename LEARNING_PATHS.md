@@ -66,3 +66,17 @@ Choose the path that matches your role and goals.
 5. **Project**: Build a multi-agent healthcare system with full compliance
 
 **Time**: 20+ hours | **Prerequisites**: All previous paths
+
+---
+
+## Path 6: Agricultural AI Developer (Farm Data Focus)
+**Goal**: Build farm AI that answers from a grower's own records without guessing
+
+1. **Principles**: `09-agriculture/ag-data-principles.md` - Who owns farm data
+2. **Risks**: `09-agriculture/farm-llm-risks.md` - Wrong numbers, invented causes, prompt injection
+3. **Privacy**: `09-agriculture/farm-data-privacy-checklist.md` - Local-first checklist
+4. **Records**: `09-agriculture/field-records-ethics.md` - Human confirmation at ingest
+5. **Testing**: `09-agriculture/synthetic-farm-data.md` - Synthetic farms with an answer key
+6. **Reference**: [precision-farm-mcp](https://github.com/lynnlangit/precision-farm-mcp) - The working example
+
+**Time**: 6-8 hours | **Prerequisites**: Python, basic farm records familiarity

@@ -206,7 +206,7 @@ flowchart TD
 
 - **Resources**: Instantly loads `eu-ai-act-checklist.md`, `hipaa-ai-checklist.md`, and `mcp-security-threats.md` directly into the AI's context.
 - **Tools**:
-  - `search_guidelines`: Searches all markdown docs in the repo.
+  - `search_guidelines`: Searches all markdown docs in the repo. Files whose name or title match rank first; the top 5 come with snippets and the rest are listed by name.
   - `get_learning_path`: Fetches role-specific advice.
   - `get_tool_configuration`: Digs up Python configurations for tools like `giskard`.
 - **Prompts**: One-click actions to Audit Agent Security and Review Healthcare Compliance based on the repo's guidelines.

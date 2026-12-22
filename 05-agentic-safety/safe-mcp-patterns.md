@@ -5,11 +5,11 @@ Security patterns and best practices for building safe Model Context Protocol (M
 ## Reference: OpenSSF Safe-MCP Initiative
 
 The OpenSSF Safe-MCP project provides security guidelines for MCP server development:
-- **GitHub**: [github.com/openssf/safe-mcp](https://github.com/openssf/safe-mcp)
+- **GitHub**: [github.com/secure-agentic-framework/saf-mcp](https://github.com/secure-agentic-framework/saf-mcp)
 - **Goal**: Establish security baseline for agentic AI tool integration
-- **Status**: Active development (as of January 2026)
+- **Status**: Active development (as of December 2026)
 
-**Related Example**: See [spatial-mcp](https://github.com/lynnlangit/spatial-mcp) for bioinformatics MCP servers that use these patterns.
+**Related Example**: See [precision-medicine-mcp](https://github.com/lynnlangit/precision-medicine-mcp) for a set of bioinformatics MCP servers.
 
 ## Core Safe-MCP Principles
 
@@ -416,11 +416,11 @@ kubectl rollout undo deployment/mcp-server
 ## Resources
 
 ### OpenSSF Safe-MCP
-- [Safe-MCP GitHub](https://github.com/openssf/safe-mcp) - Official guidelines
+- [SAFE-MCP GitHub](https://github.com/secure-agentic-framework/saf-mcp) - Official guidelines
 - [OpenSSF Best Practices](https://bestpractices.coreinfrastructure.org/)
 
 ### Reference Implementations
-- [spatial-mcp](https://github.com/lynnlangit/spatial-mcp) - Bioinformatics MCP servers
+- [precision-medicine-mcp](https://github.com/lynnlangit/precision-medicine-mcp) - Bioinformatics MCP servers
 - [MCP Security Audit Notebook](https://colab.research.google.com/github/lynnlangit/learning-ethical-ai/blob/main/02-examples/05-mcp-security-audit.ipynb)
 
 ### Related Guides

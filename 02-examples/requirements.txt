@@ -2,7 +2,7 @@
 # Python 3.12+ required (Giskard v3)
 
 # Core testing framework (notebooks 01-03): Giskard v3 with scan + Gemini support
-giskard[scan,google]>=3.0
+giskard[scan,google]>=3,<4
 
 # Google Gen AI SDK (Gemini API with GEMINI_API_KEY; notebooks 01-03)
 google-genai>=1.0.0
@@ -13,13 +13,10 @@ pandas>=2.0.0
 pydantic>=2.0.0
 
 # Guardrails (for notebook 04)
-nemoguardrails>=0.10.0
-langchain>=1.0.0                # NeMo Guardrails reaches Gemini through LangChain
-langchain-community>=0.4.0      # (set NEMOGUARDRAILS_LLM_FRAMEWORK=langchain)
-langchain-google-genai>=4.0.0  # NeMo Guardrails engine: google_genai (Gemini API key)
+nemoguardrails>=0.25,<0.27
 
-# MCP SDK (for notebooks 05, 06)  
-mcp>=1.0.0
+# MCP SDK (for the MCP client notebook in 08-mcp-server)
+mcp>=2.4.0,<3
 
 # Jupyter (only to run the notebooks on your own computer; Colab has it already)
 jupyter>=1.0.0

@@ -204,13 +204,16 @@ Use Llama Guard as a detector within NeMo Guardrails:
 # config.yml: NeMo's built-in Llama Guard rails, with Llama Guard served by vLLM
 models:
   - type: main
-    engine: google_genai
+    engine: openai  # Gemini through its OpenAI-compatible endpoint
     model: gemini-3.5-flash-lite
-  - type: llama_guard
-    engine: vllm_openai
+    api_key_env_var: GEMINI_API_KEY
     parameters:
-      openai_api_base: "http://localhost:5000/v1"
-      model_name: "meta-llama/LlamaGuard-7b"
+      base_url: https://generativelanguage.googleapis.com/v1beta/openai
+  - type: llama_guard
+    engine: openai  # vLLM serves the same API format
+    model: meta-llama/LlamaGuard-7b
+    parameters:
+      base_url: http://localhost:5000/v1
 
 rails:
   input:

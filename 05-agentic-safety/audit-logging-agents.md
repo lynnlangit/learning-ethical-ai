@@ -104,9 +104,12 @@ audit_log.write(tracer.get_trace())
 ## Logging Pattern 2: HIPAA-Compliant Audit Logs
 
 ```python
-import logging
+import hashlib
+import hmac
 import json
-from typing import Any
+import logging
+import os
+from datetime import datetime, timezone
 
 class HIPAACompliantLogger:
     """HIPAA-compliant audit logging for healthcare AI"""
@@ -143,13 +146,19 @@ class HIPAACompliantLogger:
 
         self.logger.info(json.dumps(log_entry))
 
-        # HIPAA requires 6-year retention
+        # HIPAA requires keeping required documentation for 6 years; many
+        # organizations apply the same period to audit logs
         # Implement log retention policy separately
 
     @staticmethod
     def hash_identifier(identifier: str) -> str:
-        """Hash patient ID for privacy (can still match across logs)"""
-        return hashlib.sha256(identifier.encode()).hexdigest()
+        """Keyed hash of a patient ID (can still match across logs).
+
+        A plain SHA-256 is not enough: IDs are short, so anyone could hash
+        every possible ID and look up the match. Keep the key out of the logs.
+        """
+        key = os.environ["AUDIT_LOG_KEY"].encode()
+        return hmac.new(key, identifier.encode(), hashlib.sha256).hexdigest()
 
 # Usage
 hipaa_logger = HIPAACompliantLogger()

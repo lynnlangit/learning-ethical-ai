@@ -17,7 +17,7 @@ export GEMINI_API_KEY="your-api-key"
 | Tool | API key only? | Notes |
 |------|---------------|-------|
 | Giskard | ✅ Yes | `google/` provider reads `GEMINI_API_KEY` |
-| NeMo Guardrails | ✅ Yes | `engine: google_genai` (needs `langchain-google-genai`) |
+| NeMo Guardrails | ✅ Yes | Uses Gemini's OpenAI-compatible endpoint with `GEMINI_API_KEY` |
 | Model Cards | ✅ No LLM needed | Metadata only |
 | Llama Guard | ❌ No Gemini key option | Llama Guard is a Meta model, not Gemini. Run it from Hugging Face on a GPU |
 

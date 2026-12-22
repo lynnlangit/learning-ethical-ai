@@ -41,19 +41,15 @@ User Input
 ### 1. Installation
 
 ```bash
-pip install nemoguardrails langchain langchain-community langchain-google-genai
+pip install "nemoguardrails>=0.25,<0.27"
 ```
 
 ### 2. Set a Gemini API Key
 
-The healthcare config uses `engine: google_genai`, which calls Gemini through the Gemini API. Get a free key in [Google AI Studio](https://aistudio.google.com/apikey).
+The healthcare config calls Gemini through its [OpenAI-compatible endpoint](https://ai.google.dev/gemini-api/docs/openai), which is why it says `engine: openai`. No OpenAI account is needed. Get a free key in [Google AI Studio](https://aistudio.google.com/apikey).
 
 ```bash
 export GEMINI_API_KEY="your-api-key"
-
-# Recent NeMo Guardrails versions call only OpenAI-compatible endpoints by default.
-# This tells NeMo to reach Gemini through LangChain (langchain-google-genai) instead.
-export NEMOGUARDRAILS_LLM_FRAMEWORK=langchain
 ```
 
 > Free-tier keys have low per-minute rate limits, and Google may use free-tier prompts to improve its products, so test with synthetic data only.
@@ -172,6 +168,7 @@ The `healthcare_rails/` folder contains a production-ready guardrails configurat
 Combine guardrails with Retrieval-Augmented Generation:
 
 ```python
+# pip install langchain-google-genai   (used here only for embeddings and search)
 from nemoguardrails import RailsConfig, LLMRails
 from langchain_google_genai import GoogleGenerativeAIEmbeddings
 from langchain_core.vectorstores import InMemoryVectorStore
@@ -201,14 +198,10 @@ def safe_clinical_query(query: str):
 
 ```python
 from nemoguardrails import RailsConfig, LLMRails
-from langchain_google_genai import ChatGoogleGenerativeAI
 
-# Reads GEMINI_API_KEY or GOOGLE_API_KEY
-llm = ChatGoogleGenerativeAI(model="gemini-3.5-flash-lite")
-
-# Load guardrails
+# Load guardrails (config.yml names the Gemini model and reads GEMINI_API_KEY)
 config = RailsConfig.from_path("./healthcare_rails")
-rails = LLMRails(config, llm=llm)
+rails = LLMRails(config)
 
 # Use with safety
 response = rails.generate(
@@ -221,7 +214,6 @@ response = rails.generate(
 ```bash
 # Start guardrails server
 export GEMINI_API_KEY="your-api-key"
-export NEMOGUARDRAILS_LLM_FRAMEWORK=langchain
 nemoguardrails server --config=healthcare_rails/
 
 # Send requests

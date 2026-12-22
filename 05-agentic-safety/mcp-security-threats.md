@@ -9,7 +9,7 @@ The **Model Context Protocol (MCP)** is an open protocol developed by Anthropic 
 - **Tools**: Functions the AI can invoke (search, calculations, data manipulation)
 - **Prompts**: Pre-configured instructions for specific tasks
 
-**Reference Implementation**: See [spatial-mcp](https://github.com/lynnlangit/spatial-mcp) for a bioinformatics MCP server example.
+**Reference Implementation**: See [precision-medicine-mcp](https://github.com/lynnlangit/precision-medicine-mcp) for a bioinformatics MCP server example.
 
 ## MCP Security Threat Model
 
@@ -159,7 +159,7 @@ def get_weather(location: str):
 - **Code signing**: Verify MCP server code integrity
 - **Dependency pinning**: Lock dependency versions with hash verification
 - **Network policies**: Restrict outbound connections to approved domains
-- **Sandboxing**: Run MCP servers in isolated containers (see spatial-mcp example)
+- **Sandboxing**: Run MCP servers in isolated containers
 - **Regular audits**: Review MCP server code for suspicious changes
 
 ### MCP-03: Excessive Data Exfiltration
@@ -690,7 +690,7 @@ Before deploying an MCP server in production:
 ### MCP Security
 - [Safe-MCP Principles (OpenSSF)](./safe-mcp-patterns.md)
 - [MCP Security Audit Example](https://colab.research.google.com/github/lynnlangit/learning-ethical-ai/blob/main/02-examples/05-mcp-security-audit.ipynb)
-- [spatial-mcp Reference Implementation](https://github.com/lynnlangit/spatial-mcp)
+- [precision-medicine-mcp reference implementation](https://github.com/lynnlangit/precision-medicine-mcp)
 
 ### Agentic AI Security
 - [Human-in-the-Loop Patterns](./human-in-loop-agents.md)

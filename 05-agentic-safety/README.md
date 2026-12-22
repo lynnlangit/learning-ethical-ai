@@ -6,7 +6,7 @@ With the rise of the **Model Context Protocol (MCP)** and multi-agent systems, "
 
 - **Threat Taxonomy**: [mcp-security-threats.md](mcp-security-threats.md) - OWASP-style threat model (11 threats)
 - **Secure Patterns**: [safe-mcp-patterns.md](safe-mcp-patterns.md) - OpenSSF guidelines
-- **Reference Implementation**: [spatial-mcp](https://github.com/lynnlangit/spatial-mcp) - Bioinformatics MCP servers
+- **Reference Implementation**: [precision-medicine-mcp](https://github.com/lynnlangit/precision-medicine-mcp) - Bioinformatics MCP servers
 - **Security Audit**: [05-mcp-security-audit.ipynb](https://colab.research.google.com/github/lynnlangit/learning-ethical-ai/blob/main/02-examples/05-mcp-security-audit.ipynb)
 
 ## 🎮 Interactive Learning
@@ -15,6 +15,6 @@ With the rise of the **Model Context Protocol (MCP)** and multi-agent systems, "
 ## Human-in-the-Loop Best Practices
 
 - **HITL Patterns**: [human-in-loop-agents.md](human-in-loop-agents.md)
-- **OECD AI Principles**: [2024/2025 Update](https://oecd.ai/en/dashboards/ai-principles/P7)
+- **OECD AI Principles**: [Transparency and explainability](https://oecd.ai/en/dashboards/ai-principles/P7)
 - **Tool Poisoning**: [tool-poisoning-defense.md](tool-poisoning-defense.md)
 - **Audit Logging**: [audit-logging-agents.md](audit-logging-agents.md)

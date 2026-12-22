@@ -65,6 +65,8 @@ async def prescribe_medication(patient_id: str, medication: str, dosage: str):
 
 ## HITL Pattern 2: Confidence Thresholds
 
+> ⚠️ Use auto-approval only for low-risk, reversible actions. A clinical decision always goes to a clinician, however confident the model is.
+
 ```python
 class ConfidenceGate:
     def __init__(self, auto_approve_threshold=0.95):

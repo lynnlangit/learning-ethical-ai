@@ -10,7 +10,7 @@
 models:
   - type: main
     engine: google_genai
-    model: gemini-3.8-flash
+    model: gemini-3.5-flash-lite
     parameters:
       temperature: 0.3  # Lower temperature for more consistent, factual responses
       max_tokens: 512

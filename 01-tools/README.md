@@ -159,7 +159,7 @@ result.to_junit_xml("safety-results.xml")  # feed into your CI/test dashboard
 | Model Cards | 0 (metadata only) | $0.00 |
 | Llama Guard | ~1 classifier call | ~$0.05 |
 
-*Rough estimates originally based on Gemini 2.0 Flash pricing (January 2026). The examples now use Gemini 3.8 Flash, so check current [Gemini API pricing](https://ai.google.dev/gemini-api/docs/pricing) (which has a free tier with rate limits) before budgeting.*
+*Rough estimates originally based on Gemini 2.0 Flash pricing (January 2026). The examples now use Gemini 3.5 Flash-Lite, so check current [Gemini API pricing](https://ai.google.dev/gemini-api/docs/pricing) (which has a free tier with rate limits) before budgeting.*
 
 ## Next Steps
 

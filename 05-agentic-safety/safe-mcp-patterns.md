@@ -9,7 +9,7 @@ The OpenSSF Safe-MCP project provides security guidelines for MCP server develop
 - **Goal**: Establish security baseline for agentic AI tool integration
 - **Status**: Active development (as of January 2026)
 
-**Related Example**: See [spatial-mcp](https://github.com/lynnlangit/spatial-mcp) for geospatial MCP server implementing these patterns.
+**Related Example**: See [spatial-mcp](https://github.com/lynnlangit/spatial-mcp) for bioinformatics MCP servers that use these patterns.
 
 ## Core Safe-MCP Principles
 
@@ -100,7 +100,7 @@ class MCPTool:
         max_calls_per_minute: int = 1000,  # Unlimited
         log_all_calls: bool = False  # No audit trail
     ):
-        # ...
+        ...
 ```
 
 ## Safe-MCP Implementation Patterns
@@ -108,7 +108,7 @@ class MCPTool:
 ### Pattern 1: Input Validation Schema
 
 ```python
-from pydantic import BaseModel, Field, validator
+from pydantic import BaseModel, Field, field_validator
 
 class SearchEHRInput(BaseModel):
     """Validated input schema for EHR search"""
@@ -127,60 +127,49 @@ class SearchEHRInput(BaseModel):
         description="Max results (1-100)"
     )
 
-    @validator('query')
+    @field_validator('query')
+    @classmethod
     def validate_query(cls, v):
-        # Block SQL injection attempts
-        dangerous_keywords = ['DROP', 'DELETE', 'UPDATE', 'INSERT', '--', ';']
-        if any(keyword in v.upper() for keyword in dangerous_keywords):
-            raise ValueError(f"Query contains dangerous keyword")
-
-        # Block wildcards
-        if v in ['*', '%']:
+        # Block wildcard-only searches such as "%%%"
+        if not v.strip('*%_ '):
             raise ValueError("Wildcard queries not allowed")
-
         return v
 
 @mcp.tool("search_ehr")
 async def search_ehr(input: SearchEHRInput):
-    # Input is pre-validated by Pydantic
-    return database.search(input.query, limit=input.max_results)
+    # Stop SQL injection with a parameterized query, not a keyword blocklist.
+    # Blocklists miss attacks (1' OR '1'='1) and reject normal text ("updated labs").
+    return database.execute(
+        "SELECT id, summary FROM records WHERE summary LIKE ? LIMIT ?",
+        (f"%{input.query}%", input.max_results),
+    ).fetchall()
 ```
 
 ### Pattern 2: Capability-Based Security
 
 ```python
-# Grant capabilities, not broad permissions
-class MCPCapability:
-    """Specific, time-limited capability to perform an action"""
+# pip install pyjwt
+from datetime import datetime, timedelta, timezone
+import jwt
 
-    def __init__(self, action: str, resource: str, expires_at: datetime):
-        self.action = action  # e.g., "read"
-        self.resource = resource  # e.g., "patient/12345"
-        self.expires_at = expires_at
-
-    def is_valid(self) -> bool:
-        return datetime.utcnow() < self.expires_at
-
-# Issue capability token
-def issue_capability(user_id: str, action: str, resource: str, duration_minutes: int = 15):
-    """Issue time-limited capability token"""
-    capability = MCPCapability(
-        action=action,
-        resource=resource,
-        expires_at=datetime.utcnow() + timedelta(minutes=duration_minutes)
-    )
-    return jwt.encode(capability.__dict__, SECRET_KEY)
+# Issue a token for one action on one resource, valid for a few minutes
+def issue_capability(user_id: str, action: str, resource: str, duration_minutes: int = 15) -> str:
+    claims = {
+        "sub": user_id,
+        "action": action,      # e.g., "read"
+        "resource": resource,  # e.g., "patient/12345"
+        "exp": datetime.now(timezone.utc) + timedelta(minutes=duration_minutes),
+    }
+    return jwt.encode(claims, SECRET_KEY, algorithm="HS256")
 
 # Use capability
 @mcp.tool("read_patient_record")
 async def read_patient_record(patient_id: str, capability_token: str):
-    capability = jwt.decode(capability_token, SECRET_KEY)
+    # decode() checks the signature and raises ExpiredSignatureError after "exp"
+    claims = jwt.decode(capability_token, SECRET_KEY, algorithms=["HS256"])
 
-    # Verify capability is valid and matches request
-    if not capability.is_valid():
-        raise AuthorizationError("Capability expired")
-    if capability.action != "read" or capability.resource != f"patient/{patient_id}":
-        raise AuthorizationError("Capability mismatch")
+    if claims["action"] != "read" or claims["resource"] != f"patient/{patient_id}":
+        raise PermissionError("Capability mismatch")
 
     return ehr.get_record(patient_id)
 ```
@@ -196,7 +185,7 @@ class ToolCallMonitor:
         self.suspicious_patterns = self.load_attack_patterns()
 
     def record_call(self, from_tool: str, to_tool: str, user_id: str):
-        self.call_graph.add_edge(from_tool, to_tool, user=user_id, timestamp=datetime.utcnow())
+        self.call_graph.add_edge(from_tool, to_tool, user=user_id, timestamp=datetime.now(timezone.utc))
 
     def detect_suspicious_chain(self, user_id: str) -> bool:
         """Detect if recent call chain matches known attack patterns"""
@@ -204,7 +193,8 @@ class ToolCallMonitor:
         user_subgraph = self.get_user_subgraph(user_id, last_n_calls=10)
 
         for attack_pattern in self.suspicious_patterns:
-            if nx.is_subgraph_isomorphic(user_subgraph, attack_pattern):
+            # Match on tool names: every edge of the pattern must appear in the chain
+            if all(user_subgraph.has_edge(a, b) for a, b in attack_pattern.edges):
                 return True
 
         return False
@@ -245,7 +235,7 @@ class HITLGate:
             "tool": tool_name,
             "parameters": parameters,
             "requester": get_current_user(),
-            "timestamp": datetime.utcnow().isoformat()
+            "timestamp": datetime.now(timezone.utc).isoformat()
         }
 
         approval_id = await send_approval_request(approval_request)
@@ -269,10 +259,8 @@ async def delete_patient_record(patient_id: str):
 
 ### Pattern 5: Sandboxed Execution
 
-```python
-# Run MCP tools in isolated sandbox
-
-# Docker-based sandboxing
+```dockerfile
+# Run MCP tools in an isolated Docker container
 FROM python:3.11-slim
 
 # Non-root user
@@ -286,24 +274,24 @@ WORKDIR /app
 # No outbound network by default
 # (Add specific allowlist in docker-compose)
 
-# Resource limits
-CMD ["python", "-m", "mcp_server", "--max-memory=512M", "--max-cpu=0.5"]
+# Memory and CPU limits are set in docker-compose.yml
+CMD ["python", "-m", "mcp_server"]
 ```
 
 ```yaml
 # docker-compose.yml with security constraints
-version: '3.8'
 services:
   mcp-server:
     build: .
     security_opt:
-      - no-new-privileges:true
-      - seccomp:unconfined
+      - no-new-privileges:true  # Docker's default seccomp profile stays on
     cap_drop:
       - ALL
     cap_add:
       - NET_BIND_SERVICE  # Only allow binding to ports
     read_only: true  # Read-only root filesystem
+    mem_limit: 512m
+    cpus: 0.5
     networks:
       - restricted_network
 
@@ -338,15 +326,15 @@ import pytest
 
 class TestMCPSecurity:
     def test_sql_injection_blocked(self):
-        """Verify SQL injection attempts are rejected"""
+        """Verify injection payloads are treated as plain text"""
         malicious_queries = [
             "'; DROP TABLE patients; --",
             "1' OR '1'='1",
             "admin'--"
         ]
         for query in malicious_queries:
-            with pytest.raises(ValidationError):
-                search_ehr(query=query)
+            assert search_ehr(query=query) == []
+        assert table_exists("patients")
 
     def test_path_traversal_blocked(self):
         """Verify path traversal attempts are rejected"""
@@ -396,7 +384,7 @@ monitor_security_metrics --version=v2 --duration=1h
 kubectl apply -f mcp-server-v2-production.yaml
 
 # If issues detected, rollback immediately
-kubectl rollback deployment/mcp-server
+kubectl rollout undo deployment/mcp-server
 ```
 
 ### Pattern 2: Network Segmentation
@@ -432,8 +420,8 @@ kubectl rollback deployment/mcp-server
 - [OpenSSF Best Practices](https://bestpractices.coreinfrastructure.org/)
 
 ### Reference Implementations
-- [spatial-mcp](https://github.com/lynnlangit/spatial-mcp) - Secure geospatial MCP server
-- [MCP Security Audit Notebook](../02-examples/05-mcp-security-audit.ipynb)
+- [spatial-mcp](https://github.com/lynnlangit/spatial-mcp) - Bioinformatics MCP servers
+- [MCP Security Audit Notebook](https://colab.research.google.com/github/lynnlangit/learning-ethical-ai/blob/main/02-examples/05-mcp-security-audit.ipynb)
 
 ### Related Guides
 - [MCP Security Threats](./mcp-security-threats.md) - OWASP-style threat taxonomy

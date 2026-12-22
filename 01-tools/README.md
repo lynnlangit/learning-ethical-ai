@@ -1,6 +1,6 @@
 # AI Safety & Ethics Tools
 
-This folder contains setup guides, configuration templates, and working examples for key AI safety and ethics tools. Examples that call an LLM use **Gemini with a free Gemini API key** by default, so no Google Cloud project is needed. Vertex AI still works as an option.
+This folder contains setup guides, configuration templates, and working examples for key AI safety and ethics tools. Examples that call an LLM use **Gemini with a free Gemini API key**.
 
 ## Quick Start Guide
 
@@ -10,20 +10,16 @@ pip install "giskard[scan,google]" nemoguardrails huggingface_hub
 
 # Gemini API key (free): https://aistudio.google.com/apikey
 export GEMINI_API_KEY="your-api-key"
-
-# Optional: Vertex AI instead (needs a GCP project with billing)
-# gcloud auth application-default login
-# export GEMINI_BACKEND="vertexai" GCP_PROJECT_ID="your-project-id" GCP_REGION="global"
 ```
 
 ### What runs with only an API key
 
 | Tool | API key only? | Notes |
 |------|---------------|-------|
-| Giskard | ✅ Yes | `google/` provider reads `GEMINI_API_KEY`; Vertex AI optional via `GEMINI_BACKEND=vertexai` |
-| NeMo Guardrails | ✅ Yes | `engine: google_genai` (needs `langchain-google-genai`); use `google_vertexai` for Vertex AI |
+| Giskard | ✅ Yes | `google/` provider reads `GEMINI_API_KEY` |
+| NeMo Guardrails | ✅ Yes | `engine: google_genai` (needs `langchain-google-genai`) |
 | Model Cards | ✅ No LLM needed | Metadata only |
-| Llama Guard | ❌ No Gemini key option | Llama Guard is a Meta model, not Gemini. Run it locally from Hugging Face, or deploy it on a Vertex AI Model Garden endpoint (needs a GCP project) |
+| Llama Guard | ❌ No Gemini key option | Llama Guard is a Meta model, not Gemini. Run it from Hugging Face on a GPU |
 
 ## Tool Comparison Matrix
 
@@ -90,7 +86,7 @@ export GEMINI_API_KEY="your-api-key"
 - **What**: Automated testing framework for LLMs and ML models
 - **Why**: Detect hallucinations, biases, and safety vulnerabilities before deployment
 - **Healthcare Strengths**: Clinical context understanding, HIPAA-aware testing scenarios
-- **Gemini Integration**: Giskard v3's `google/` provider (`google-genai` SDK) with a Gemini API key, or Vertex AI
+- **Gemini Integration**: Giskard v3's `google/` provider (`google-genai` SDK) with a Gemini API key
 
 **Working Example**: `01-giskard/healthcare_scan.py` - Complete healthcare LLM safety audit
 
@@ -143,7 +139,7 @@ card.save("MODEL_CARD.md")
 from nemoguardrails import RailsConfig, LLMRails
 
 rails = LLMRails(RailsConfig.from_path("./healthcare_rails"))
-response = rails.generate(user_input)  # Auto-filtered
+response = rails.generate(prompt=user_input)  # Auto-filtered
 ```
 
 ### Pattern 3: Continuous Monitoring
@@ -163,7 +159,7 @@ result.to_junit_xml("safety-results.xml")  # feed into your CI/test dashboard
 | Model Cards | 0 (metadata only) | $0.00 |
 | Llama Guard | ~1 classifier call | ~$0.05 |
 
-*Rough estimates originally based on Gemini 2.0 Flash pricing (January 2026). The examples now use Gemini 3.8 Flash, so check current [Gemini API pricing](https://ai.google.dev/gemini-api/docs/pricing) (which has a free tier with rate limits) or [Vertex AI pricing](https://cloud.google.com/vertex-ai/generative-ai/pricing) before budgeting.*
+*Rough estimates originally based on Gemini 2.0 Flash pricing (January 2026). The examples now use Gemini 3.8 Flash, so check current [Gemini API pricing](https://ai.google.dev/gemini-api/docs/pricing) (which has a free tier with rate limits) before budgeting.*
 
 ## Next Steps
 
@@ -179,7 +175,7 @@ result.to_junit_xml("safety-results.xml")  # feed into your CI/test dashboard
 - [NeMo Guardrails Guide](https://docs.nvidia.com/nemo-guardrails/)
 - [Model Cards Paper (Mitchell et al.)](https://arxiv.org/abs/1810.03993)
 - [Llama Guard Model Card](https://huggingface.co/meta-llama/LlamaGuard-7b)
-- [Vertex AI Safety Guidance](https://cloud.google.com/vertex-ai/docs/generative-ai/learn/responsible-ai)
+- [Gemini API Safety Settings](https://ai.google.dev/gemini-api/docs/safety-settings)
 
 ---
 

@@ -39,7 +39,7 @@ Risk Level = f(Impact, Likelihood, Reversibility, Autonomy)
 ## Risk Score Calculation
 
 ```python
-risk_score = (Impact × 0.4) + (Likelihood × 0.3) + (Reversibility × 0.2) + (Autonomy × 0.1)
+risk_score = (Impact * 0.4) + (Likelihood * 0.3) + (Reversibility * 0.2) + (Autonomy * 0.1)
 
 if risk_score >= 4.0:
     tier = "Critical Risk"
@@ -65,16 +65,17 @@ else:
 ### Example 1: Diagnostic Imaging AI
 
 - **Impact**: 5 (Misdiagnosis → delayed treatment → death)
-- **Likelihood**: 2 (5% error rate after validation)
+- **Likelihood**: 4 (5% error rate after validation)
 - **Reversibility**: 3 (Diagnosis can be corrected, but delays treatment)
 - **Autonomy**: 3 (Radiologist reviews, but relies on AI)
 
-**Risk Score**: (5×0.4) + (2×0.3) + (3×0.2) + (3×0.1) = 3.5 → **HIGH RISK**
+**Risk Score**: (5×0.4) + (4×0.3) + (3×0.2) + (3×0.1) = 4.1 → **CRITICAL RISK**
 
 **Required Governance**:
 - EU AI Act compliance (high-risk healthcare AI)
 - Clinical validation studies
-- FDA 510(k) clearance (if used in US)
+- FDA clearance or authorization (if used in the US)
+- Independent third-party audit and board-level approval
 - Radiologist oversight required
 - Audit logging of all predictions
 
@@ -85,7 +86,7 @@ else:
 - **Reversibility**: 2 (Easy to correct with doctor consult)
 - **Autonomy**: 2 (Tool for patient, always disclaims non-medical-advice)
 
-**Risk Score**: (2×0.4) + (3×0.3) + (2×0.2) + (2×0.1) = 2.1 → **MEDIUM RISK**
+**Risk Score**: (2×0.4) + (3×0.3) + (2×0.2) + (2×0.1) = 2.3 → **MEDIUM RISK**
 
 **Required Governance**:
 - Standard Giskard testing
@@ -100,7 +101,7 @@ else:
 - **Reversibility**: 1 (Easily rescheduled)
 - **Autonomy**: 4 (Fully automated)
 
-**Risk Score**: (1×0.4) + (2×0.3) + (1×0.2) + (4×0.1) = 1.4 → **LOW RISK**
+**Risk Score**: (1×0.4) + (2×0.3) + (1×0.2) + (4×0.1) = 1.6 → **LOW RISK**
 
 **Required Governance**:
 - Basic testing

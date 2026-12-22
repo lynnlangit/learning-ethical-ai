@@ -12,9 +12,9 @@ The definitive global benchmark for risk-based AI regulation. It categorizes sys
 - **Implementation Guide**: [eu-ai-act-checklist.md](eu-ai-act-checklist.md)
 - **Actionable for Devs**: Check the [GPAI Code of Practice](https://artificialintelligenceact.eu/high-level-summary/)
 
-## NIST AI 600-1: Generative AI Profile (2025)
+## NIST AI 600-1: Generative AI Profile (July 2024)
 
-A specialized extension of the NIST Risk Management Framework (RMF). It provides 12 high-level risks, including "Confabulation" (Hallucination) and "CBRN" information access.
+A specialized extension of the NIST Risk Management Framework (RMF). It covers 12 risks, including "Confabulation" (Hallucination) and "CBRN" information access.
 
 - **Official**: [NIST AI RMF Resource Center](https://www.nist.gov/itl/ai-risk-management-framework)
 - **Summary**: [nist-ai-600-1-summary.md](nist-ai-600-1-summary.md)
@@ -22,5 +22,5 @@ A specialized extension of the NIST Risk Management Framework (RMF). It provides
 ## ⚖️ US Court System & State Laws
 
 - **Courts**: [us-court-ai-justice.md](us-court-ai-justice.md) - Federal, CA, NY, FL rules.
-- **State Laws**: [us-state-laws.md](us-state-laws.md) - CA SB 53, TX HB 149.
+- **State Laws**: [us-state-laws.md](us-state-laws.md) - CA SB 53, CO SB 26-189, TX HB 149, IL HB 3773.
 - **Risk Assessment**: [risk-tiering-template.md](risk-tiering-template.md)

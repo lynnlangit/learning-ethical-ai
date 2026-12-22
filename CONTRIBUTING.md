@@ -2,7 +2,7 @@
 
 Thank you for your interest in contributing! As we navigate the **Generative & Agentic Era**, your contributions help ensure that AI systems remain safe, transparent, and aligned with human values.
 
-By contributing to this project, you agree to abide by our [Code of Conduct](https://www.google.com/search?q=CODE_OF_CONDUCT.md) and the following guidelines.
+By contributing to this project, you agree to follow the [Contributor Covenant](https://www.contributor-covenant.org/version/2/1/code_of_conduct/) code of conduct and the following guidelines.
 
 ---
 
@@ -57,5 +57,5 @@ Given the repository's focus on projects like `precision-medicine-mcp`, all cont
 
 ## 🎓 Recognition
 
-All contributors will be featured in our `CONTRIBUTORS.md` file. For significant research contributions, we are happy to provide citations in a Digital Object Identifier (DOI) format for your academic portfolio.
+All contributors appear on the [contributors page](https://github.com/lynnlangit/learning-ethical-ai/graphs/contributors). For significant research contributions, we are happy to provide citations in a Digital Object Identifier (DOI) format for your academic portfolio.
 

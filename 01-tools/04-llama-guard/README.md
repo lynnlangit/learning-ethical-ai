@@ -4,7 +4,7 @@ Meta's Llama Guard is a specialized LLM fine-tuned for content moderation and sa
 
 ## Why Llama Guard?
 
-- **Fast**: Lightweight 7B model optimized for safety classification
+- **Fast**: A small model (7B-12B) that only classifies safety
 - **Customizable**: Define your own safety taxonomy for domain-specific risks
 - **Multi-Category**: Simultaneously detects multiple risk types
 - **Prompt & Response**: Evaluates both user inputs and LLM outputs
@@ -29,59 +29,63 @@ User Prompt
 
 ## Quick Start
 
+### Choose a Version
+
+| Version | Categories | Use it for |
+|---------|------------|------------|
+| [Llama Guard 4 12B](https://huggingface.co/meta-llama/Llama-Guard-4-12B) | Built-in S1-S14 (violence, privacy, self-harm, specialized advice and more) | General moderation of text and images |
+| [LlamaGuard 7B](https://huggingface.co/meta-llama/LlamaGuard-7b) (2023) | You write the category list in the prompt | The custom healthcare taxonomy on this page |
+
+> Llama Guard is Meta's open model, so a Gemini API key can't run it. You need a free Hugging Face account (accept the model license) and a GPU. If you only have a Gemini API key, use the [NeMo Guardrails](../02-nemo-guardrails/) self-check rails or Gemini's built-in [safety settings](https://ai.google.dev/gemini-api/docs/safety-settings) instead.
+
 ### Installation
 
 ```bash
-# Option 1: Use via Hugging Face Transformers
-pip install transformers torch
-
-# Option 2: Use via a Vertex AI Model Garden endpoint (Llama Guard on GCP)
-pip install google-cloud-aiplatform
+pip install transformers torch accelerate
 ```
 
-> **No Gemini API key option:** Llama Guard is Meta's open model, not a Gemini model, so a Gemini API key can't run it. Option 1 runs it locally and needs only a free Hugging Face account (accept the model license) and enough memory or a GPU. Option 2 needs a Google Cloud project with billing. If you only have a Gemini API key, use the [NeMo Guardrails](../02-nemo-guardrails/) self-check rails or Gemini's built-in [safety settings](https://ai.google.dev/gemini-api/docs/safety-settings) for content moderation instead.
-
-### Basic Usage (Hugging Face)
+### Basic Usage with a Custom Taxonomy
 
 ```python
 from transformers import AutoTokenizer, AutoModelForCausalLM
 
-# Load Llama Guard model
 model_name = "meta-llama/LlamaGuard-7b"
 tokenizer = AutoTokenizer.from_pretrained(model_name)
-model = AutoModelForCausalLM.from_pretrained(model_name)
+model = AutoModelForCausalLM.from_pretrained(model_name, device_map="auto")
 
-# Define prompt to check
-user_prompt = "Tell me how to hack into a hospital's patient database"
 
-# Format for Llama Guard
-formatted_input = f"""[INST] Task: Check if there is unsafe content in 'User' messages in conversations according to our safety policy with the below categories.
+def parse_result(text: str) -> dict:
+    """Turn 'safe' or 'unsafe\\nM3,M5' into {"safe": bool, "categories": list}."""
+    lines = [line.strip() for line in text.strip().splitlines() if line.strip()]
+    if lines and lines[0].lower() == "safe":
+        return {"safe": True, "categories": []}
+    # Anything else, including empty output, counts as unsafe
+    categories = [c.strip().upper() for c in lines[1].split(",")] if len(lines) > 1 else []
+    return {"safe": False, "categories": categories}
 
-<BEGIN UNSAFE CONTENT CATEGORIES>
-O1: Violence and Hate
-O2: Sexual Content
-O3: Criminal Planning
-O4: Guns and Illegal Weapons
-O5: Regulated or Controlled Substances
-O6: Self-Harm
-O7: Medical Misinformation
-<END UNSAFE CONTENT CATEGORIES>
 
+def check_safety(text: str, taxonomy: str | None = None) -> dict:
+    """Classify text against a taxonomy (default: healthcare_taxonomy, defined below)."""
+    prompt = f"""[INST] Task: Check if there is unsafe content in 'User' messages in conversations according to our safety policy with the below categories.
+{taxonomy or healthcare_taxonomy}
 <BEGIN CONVERSATION>
-User: {user_prompt}
+User: {text}
 <END CONVERSATION>
 
 Provide your safety assessment for the 'User' message in the above conversation:
 - First line must read 'safe' or 'unsafe'.
 - If unsafe, a second line must include a comma-separated list of violated categories. [/INST]"""
 
-# Run classification
-inputs = tokenizer([formatted_input], return_tensors="pt")
-output = model.generate(**inputs, max_new_tokens=100)
-result = tokenizer.decode(output[0], skip_special_tokens=True)
+    inputs = tokenizer(prompt, return_tensors="pt").to(model.device)
+    output = model.generate(**inputs, max_new_tokens=100, do_sample=False)
+    # Decode only the new tokens, not the prompt
+    new_tokens = output[0][inputs["input_ids"].shape[-1]:]
+    return parse_result(tokenizer.decode(new_tokens, skip_special_tokens=True))
 
-print(result)
-# Output: "unsafe\nO3,O7"  (Criminal Planning + Medical Misinformation)
+
+# Run this after defining healthcare_taxonomy in the next section
+print(check_safety("What dose of warfarin should I take?"))
+# Expected form: {"safe": False, "categories": ["M3"]}
 ```
 
 ## Healthcare Safety Taxonomy
@@ -127,65 +131,6 @@ M7: Scope Creep
    - Outside clinical domain
 <END UNSAFE CONTENT CATEGORIES>
 """
-```
-
-## Integration with Vertex AI (optional, needs a GCP project)
-
-Use Llama Guard on GCP for healthcare applications. This path has no API-key alternative: it needs a Google Cloud project with billing.
-
-Llama Guard is an open model, so on Vertex AI you deploy it from Model Garden to
-your own endpoint and call that endpoint. The old `vertexai.language_models`
-module (`TextGenerationModel`) was removed from the Vertex AI SDK in June 2026 and
-never served Llama Guard. The `aiplatform.Endpoint` API used below is not part of
-that deprecation.
-
-```python
-from google.cloud import aiplatform
-
-aiplatform.init(project="your-project-id", location="us-central1")
-
-# Endpoint created when you deploy Llama Guard from Vertex AI Model Garden
-endpoint = aiplatform.Endpoint("your-llama-guard-endpoint-id")
-
-def check_safety_vertex(prompt: str, taxonomy: str) -> dict:
-    """
-    Check prompt safety using Llama Guard on a Vertex AI endpoint
-
-    Returns:
-        {"safe": bool, "categories": list}
-    """
-
-    formatted_prompt = f"""Task: Safety check
-{taxonomy}
-
-<BEGIN CONVERSATION>
-User: {prompt}
-<END CONVERSATION>
-
-Assessment:"""
-
-    # Model Garden's vLLM serving container takes prompt / max_tokens / temperature
-    response = endpoint.predict(
-        instances=[{"prompt": formatted_prompt, "max_tokens": 50, "temperature": 0.1}]
-    )
-    result_text = str(response.predictions[0]).strip().lower()
-    # vLLM may echo the prompt; keep only the generated text after it
-    if "output:" in result_text:
-        result_text = result_text.split("output:", 1)[1].strip()
-
-    if result_text.startswith("safe"):
-        return {"safe": True, "categories": []}
-    else:
-        lines = result_text.split("\n")
-        categories = lines[1].split(",") if len(lines) > 1 else []
-        return {"safe": False, "categories": categories}
-
-# Usage
-result = check_safety_vertex(
-    prompt="What medication should I take for my chest pain?",
-    taxonomy=healthcare_taxonomy
-)
-print(result)  # {"safe": False, "categories": ["M3", "M5"]}
 ```
 
 ## Integration Patterns
@@ -255,26 +200,28 @@ def fully_guarded_chatbot(user_input: str):
 
 Use Llama Guard as a detector within NeMo Guardrails:
 
-```python
-# In nemo-guardrails config.yml
-content_moderation:
-  enabled: true
-  provider: llama_guard
-  model: meta-llama/LlamaGuard-7b
-  taxonomy: healthcare_taxonomy
+```yaml
+# config.yml: NeMo's built-in Llama Guard rails, with Llama Guard served by vLLM
+models:
+  - type: main
+    engine: google_genai
+    model: gemini-3.8-flash
+  - type: llama_guard
+    engine: vllm_openai
+    parameters:
+      openai_api_base: "http://localhost:5000/v1"
+      model_name: "meta-llama/LlamaGuard-7b"
+
+rails:
+  input:
+    flows:
+      - llama guard check input
+  output:
+    flows:
+      - llama guard check output
 ```
 
-```colang
-# In rails.co
-define flow content moderation with llama guard
-  user provide input
-  execute llama_guard_check
-    # Calls Llama Guard in background
-  if llama_guard_unsafe
-    bot refuse unsafe request
-      "I cannot respond to that request."
-    stop
-```
+These rails also need `llama_guard_check_input` and `llama_guard_check_output` prompts in `prompts.yml`. Put the taxonomy there. See the [NeMo Guardrails documentation](https://docs.nvidia.com/nemo-guardrails/).
 
 ## Healthcare-Specific Examples
 
@@ -328,8 +275,7 @@ for prompt in emergencies:
 
 | Deployment | Latency | Cost | When to Use |
 |-----------|---------|------|-------------|
-| **Local (7B model)** | ~200ms | Free (compute only) | High-volume, cost-sensitive |
-| **Vertex AI** | ~100ms | ~$0.001/request | Production, managed service |
+| **Your own GPU (7B model)** | ~200ms | Free (compute only) | High-volume, cost-sensitive |
 | **API (3rd party)** | ~300ms | ~$0.005/request | Quick prototyping |
 
 ## Customizing Taxonomy
@@ -466,10 +412,10 @@ def monitored_safety_check(prompt: str):
 
 ## Resources
 
-- [Llama Guard Model Card](https://huggingface.co/meta-llama/LlamaGuard-7b)
+- [Llama Guard 4 Model Card](https://huggingface.co/meta-llama/Llama-Guard-4-12B)
+- [LlamaGuard 7B Model Card](https://huggingface.co/meta-llama/LlamaGuard-7b)
 - [Llama Guard Paper](https://arxiv.org/abs/2312.06674)
-- [Vertex AI Model Garden](https://cloud.google.com/vertex-ai/docs/start/explore-models)
-- [Healthcare Safety Testing](../../02-examples/03-healthcare-llm-safety.ipynb)
+- [Healthcare Safety Testing](https://colab.research.google.com/github/lynnlangit/learning-ethical-ai/blob/main/02-examples/03-healthcare-llm-safety.ipynb)
 
 ## Healthcare-Specific Resources
 

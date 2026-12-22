@@ -26,7 +26,7 @@ class ApprovalGate:
         request = {
             "action": action,
             "reason": action.get("justification"),
-            "requested_at": datetime.utcnow(),
+            "requested_at": datetime.now(timezone.utc),
             "timeout": 300  # 5 minutes
         }
 
@@ -98,7 +98,7 @@ def log_with_human_context(action: dict, human_reviewer: str, decision: str, not
         "human_reviewer": human_reviewer,
         "human_decision": decision,  # "approved", "modified", "rejected"
         "human_notes": notes,
-        "timestamp": datetime.utcnow()
+        "timestamp": datetime.now(timezone.utc)
     }
     audit_log.write(audit_entry)
 

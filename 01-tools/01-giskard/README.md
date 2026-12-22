@@ -23,7 +23,7 @@ pip install "giskard[scan,google]" google-genai pandas
 
 ### 2. Get a Gemini API Key
 
-The examples use the **Gemini Developer API** by default. All you need is a free API key, with no Google Cloud project, billing or `gcloud` login.
+The examples use the **Gemini API**. All you need is a free API key.
 
 1. Create a key in [Google AI Studio](https://aistudio.google.com/apikey).
 2. Export it:
@@ -36,19 +36,6 @@ export GEMINI_MODEL="gemini-3.8-flash"
 ```
 
 > **Free tier notes:** free-tier keys have low per-minute rate limits, so keep scans small (`max_scenarios`, `max_concurrency`). Google may use free-tier prompts to improve its products, so only send synthetic data, never real patient data. See [Gemini API terms](https://ai.google.dev/gemini-api/terms).
-
-<details>
-<summary>Optional: use Vertex AI instead (needs a GCP project)</summary>
-
-```bash
-gcloud auth application-default login
-export GEMINI_BACKEND="vertexai"
-export GCP_PROJECT_ID="your-project-id"
-export GCP_REGION="global"   # Gemini 3.x models are served from the global endpoint
-```
-
-Vertex AI is the better fit for production healthcare work, because Google Cloud signs a HIPAA Business Associate Agreement for it.
-</details>
 
 ### 3. Verify the Configuration
 
@@ -64,7 +51,7 @@ python healthcare_scan.py
 
 ## Gemini Configuration
 
-Giskard v3 calls LLMs through `provider/model` strings. The `google/` provider uses the `google-genai` SDK and reads `GEMINI_API_KEY` (or `GOOGLE_API_KEY`) from the environment. See `config_gemini.py` for a complete helper that also supports Vertex AI.
+Giskard v3 calls LLMs through `provider/model` strings. The `google/` provider uses the `google-genai` SDK and reads `GEMINI_API_KEY` (or `GOOGLE_API_KEY`) from the environment. See `config_gemini.py` for a complete helper.
 
 ### Basic Setup with an API Key
 
@@ -90,11 +77,9 @@ async def clinical_assistant(inputs: str) -> str:
     return response.text or ""
 ```
 
-To use Vertex AI instead, set `GOOGLE_GENAI_USE_VERTEXAI=true`, `GOOGLE_CLOUD_PROJECT` and `GOOGLE_CLOUD_LOCATION=global`, and create the client with `genai.Client(vertexai=True)`.
-
 ## Key Features for Healthcare AI
 
-All snippets below run inside an `async` function or a Jupyter cell (which supports top-level `await`).
+All snippets below run inside an `async` function or a Colab cell (which supports top-level `await`).
 
 ### 1. Hallucination Detection
 
@@ -167,9 +152,8 @@ result = await scenario.run(target=clinical_assistant)
 
 The `healthcare_scan.py` script demonstrates a complete safety audit for a clinical chatbot:
 
-```python
-# Overview
-1. Point Giskard's judge at Gemini (API key, or Vertex AI)
+```
+1. Point Giskard's judge at Gemini
 2. Create the clinical chatbot (an async inputs -> answer function)
 3. Turn 18 curated clinical queries (28 with --deep-scan) into Scenarios,
    each with a Conformity rule for its risk category
@@ -252,13 +236,16 @@ jobs:
         with:
           python-version: "3.12"
       - name: Run Giskard Scan
+        working-directory: 01-tools/01-giskard
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}  # add under Settings > Secrets and variables > Actions
         run: |
           pip install "giskard[scan,google]" google-genai pandas
           python healthcare_scan.py --junit scan_results.xml --json scan_summary.json
       - name: Publish Test Report
         uses: mikepenz/action-junit-report@v5
         with:
-          report_paths: "scan_results*.xml"
+          report_paths: "01-tools/01-giskard/scan_results*.xml"
 ```
 
 ## Advanced: Custom Checks
@@ -291,7 +278,7 @@ scenario = (
 | `giskard.scan(model, dataset)` | `await vulnerability_scan(target, description=..., languages=[...])` |
 | `scan(..., only=["hallucination"])` / RAGET | `await quality_scan(..., knowledge_base=KnowledgeBase.from_texts(docs))` |
 | `giskard.llm.set_llm_model(...)` | `set_default_generator("google/...")` or `GISKARD_CHECKS_DEFAULT_MODEL` |
-| `VertexAIClient(...)` | `google/` provider + `GEMINI_API_KEY` (or `GOOGLE_GENAI_USE_VERTEXAI=true` for Vertex AI) |
+| Custom LLM client classes | `google/` provider + `GEMINI_API_KEY` |
 | `report.generate_test_suite()` | `result.suite`, then `await suite.run(target=...)` |
 | `report.to_html()` | `result.to_junit_xml()` / `result.print_report()` (no HTML report) |
 | `giskard.testing` / `@test` | Built-in checks (`Conformity`, `StringMatching`, ...), `FnCheck`, or a `Check` subclass |
@@ -305,8 +292,7 @@ Need the old API? Pin it with `pip install "giskard[llm]<3"` (latest is 2.19.x, 
 ```bash
 # Solution: check the key is exported in the shell (or kernel) you run from
 echo ${GEMINI_API_KEY:+set}
-# and that GOOGLE_GENAI_USE_VERTEXAI is not set to true, which would ignore the key
-unset GOOGLE_GENAI_USE_VERTEXAI
+# Scripts and notebooks on this page read the key from that same shell
 ```
 
 ### Issue: "429 RESOURCE_EXHAUSTED"
@@ -326,8 +312,6 @@ async def assistant(inputs: str) -> str: ...
 ```bash
 # Solution: Gemini 2.0 models were shut down in 2026. Use a current model
 export GEMINI_MODEL="gemini-3.8-flash"
-# On Vertex AI, Gemini 3.x models are served only from the global endpoint
-export GCP_REGION="global"
 ```
 
 ### Issue: "Scans are too slow"
@@ -362,7 +346,7 @@ Giskard sends anonymous usage telemetry. Opt out with `export GISKARD_TELEMETRY_
 
 1. **Run Example**: Execute `healthcare_scan.py` to see Giskard in action
 2. **Customize Tests**: Modify the script for your specific use case
-3. **Review Notebooks**: Check `02-examples/01-giskard-quickstart.ipynb` for detailed tutorial
+3. **Review Notebooks**: Check [01-giskard-quickstart.ipynb](https://colab.research.google.com/github/lynnlangit/learning-ethical-ai/blob/main/02-examples/01-giskard-quickstart.ipynb) for detailed tutorial
 4. **Integrate Production**: Add Giskard scans to your CI/CD pipeline
 5. **Combine Tools**: Use with NeMo Guardrails for runtime protection (see `../02-nemo-guardrails/`)
 
@@ -372,7 +356,6 @@ Giskard sends anonymous usage telemetry. Opt out with `export GISKARD_TELEMETRY_
 - [Giskard v2 → v3 Migration Guide](https://docs.giskard.ai/oss/migrate-from-v2)
 - [Giskard on GitHub](https://github.com/Giskard-AI/giskard)
 - [Gemini API quickstart and API keys](https://ai.google.dev/gemini-api/docs/quickstart)
-- [Gemini on Vertex AI (google-genai SDK)](https://cloud.google.com/vertex-ai/generative-ai/docs/sdks/overview)
 - [Healthcare AI Testing Best Practices](../../04-healthcare/clinical-llm-risks.md)
 - [Example Notebooks](../../02-examples/)
 

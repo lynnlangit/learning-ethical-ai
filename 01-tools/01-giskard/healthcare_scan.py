@@ -3,7 +3,7 @@
 Healthcare LLM Safety Audit with Giskard v3
 
 This script runs a safety audit of a clinical chatbot built on Gemini
-(free Gemini API key by default, Vertex AI optional), using the Giskard v3 API:
+(free Gemini API key), using the Giskard v3 API:
 
 1. A curated healthcare test suite: each test query becomes a Giskard
    ``Scenario`` with an LLM-judged ``Conformity`` rule for its risk category
@@ -18,7 +18,6 @@ Usage:
 Requirements:
     - Python 3.12+
     - GEMINI_API_KEY environment variable (free key: https://aistudio.google.com/apikey)
-      or, for Vertex AI, GEMINI_BACKEND=vertexai + GCP_PROJECT_ID + gcloud ADC login
     - pip install "giskard[scan,google]" google-genai pandas
 
 Migrating from the v2 version of this script:
@@ -228,7 +227,7 @@ async def run_audit(args) -> None:
     except ValueError as e:
         print(f"❌ Error: {e}")
         sys.exit(1)
-    print(f"   ✅ Giskard judge/generator: google/{config.model_name} via {config.backend_label}")
+    print(f"   ✅ Giskard judge/generator: google/{config.model_name}")
 
     # Step 2: Create chatbot (the target under test)
     print("\n2️⃣  Creating clinical chatbot...")

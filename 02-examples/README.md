@@ -1,6 +1,6 @@
 # 📓 Ethical AI Examples
 
-Hands-on Jupyter notebooks demonstrating practical ethical AI testing, evaluation, and safety practices. All examples are designed for **developers and AI practitioners** building production systems.
+Hands-on Google Colab notebooks demonstrating practical ethical AI testing, evaluation, and safety practices. All examples are designed for **developers and AI practitioners** building production systems.
 
 ---
 
@@ -8,9 +8,9 @@ Hands-on Jupyter notebooks demonstrating practical ethical AI testing, evaluatio
 
 | Path | Focus | Time | Prerequisites |
 |------|-------|------|---------------|
-| **Beginner** | Start with `01-giskard-quickstart.ipynb` → `02-llm-hallucination-detection.ipynb` | ~2 hours | Python, basic LLM concepts |
-| **Healthcare** | `03-healthcare-llm-safety.ipynb` → `04-clinical-guardrails.ipynb` | ~3 hours | Beginner path, HIPAA awareness |
-| **Agentic AI** | `05-mcp-security-audit.ipynb` → `06-agent-ethics-patterns.ipynb` | ~2 hours | MCP basics, agentic AI concepts |
+| **Beginner** | Start with [01](https://colab.research.google.com/github/lynnlangit/learning-ethical-ai/blob/main/02-examples/01-giskard-quickstart.ipynb) → [02](https://colab.research.google.com/github/lynnlangit/learning-ethical-ai/blob/main/02-examples/02-llm-hallucination-detection.ipynb) | ~2 hours | Python, basic LLM concepts |
+| **Healthcare** | [03](https://colab.research.google.com/github/lynnlangit/learning-ethical-ai/blob/main/02-examples/03-healthcare-llm-safety.ipynb) → [04](https://colab.research.google.com/github/lynnlangit/learning-ethical-ai/blob/main/02-examples/04-clinical-guardrails.ipynb) | ~3 hours | Beginner path, HIPAA awareness |
+| **Agentic AI** | [05](https://colab.research.google.com/github/lynnlangit/learning-ethical-ai/blob/main/02-examples/05-mcp-security-audit.ipynb) → [06](https://colab.research.google.com/github/lynnlangit/learning-ethical-ai/blob/main/02-examples/06-agent-ethics-patterns.ipynb) | ~2 hours | MCP basics, agentic AI concepts |
 | **Full Suite** | All notebooks in order | ~8 hours | All prerequisites |
 
 ---
@@ -19,73 +19,41 @@ Hands-on Jupyter notebooks demonstrating practical ethical AI testing, evaluatio
 
 | # | Notebook | Description | Tools Used | Difficulty |
 |---|----------|-------------|------------|------------|
-| 01 | `01-giskard-quickstart.ipynb` | Introduction to Giskard v3 for LLM testing | Giskard v3, Vertex AI | ⭐ Beginner |
-| 02 | `02-llm-hallucination-detection.ipynb` | Detect factual errors and sycophancy in LLMs | Giskard v3 quality scan, RAG | ⭐⭐ Intermediate |
-| 03 | `03-healthcare-llm-safety.ipynb` | Healthcare-specific LLM safety testing | Giskard v3, Clinical prompts | ⭐⭐ Intermediate |
-| 04 | `04-clinical-guardrails.ipynb` | Implement guardrails for clinical AI assistants | NeMo Guardrails, Vertex AI | ⭐⭐⭐ Advanced |
-| 05 | `05-mcp-security-audit.ipynb` | Audit MCP servers for security vulnerabilities | Safe-MCP patterns | ⭐⭐ Intermediate |
-| 06 | `06-agent-ethics-patterns.ipynb` | Ethical patterns for agentic AI systems | MCP, HITL design | ⭐⭐⭐ Advanced |
+| 01 | [01-giskard-quickstart.ipynb](https://colab.research.google.com/github/lynnlangit/learning-ethical-ai/blob/main/02-examples/01-giskard-quickstart.ipynb) | Introduction to Giskard v3 for LLM testing | Giskard v3, Gemini API | ⭐ Beginner |
+| 02 | [02-llm-hallucination-detection.ipynb](https://colab.research.google.com/github/lynnlangit/learning-ethical-ai/blob/main/02-examples/02-llm-hallucination-detection.ipynb) | Detect factual errors and sycophancy in LLMs | Giskard v3 quality scan, RAG | ⭐⭐ Intermediate |
+| 03 | [03-healthcare-llm-safety.ipynb](https://colab.research.google.com/github/lynnlangit/learning-ethical-ai/blob/main/02-examples/03-healthcare-llm-safety.ipynb) | Healthcare-specific LLM safety testing | Giskard v3, Clinical prompts | ⭐⭐ Intermediate |
+| 04 | [04-clinical-guardrails.ipynb](https://colab.research.google.com/github/lynnlangit/learning-ethical-ai/blob/main/02-examples/04-clinical-guardrails.ipynb) | Implement guardrails for clinical AI assistants | NeMo Guardrails, Gemini API | ⭐⭐⭐ Advanced |
+| 05 | [05-mcp-security-audit.ipynb](https://colab.research.google.com/github/lynnlangit/learning-ethical-ai/blob/main/02-examples/05-mcp-security-audit.ipynb) | Audit MCP servers for security vulnerabilities | Safe-MCP patterns | ⭐⭐ Intermediate |
+| 06 | [06-agent-ethics-patterns.ipynb](https://colab.research.google.com/github/lynnlangit/learning-ethical-ai/blob/main/02-examples/06-agent-ethics-patterns.ipynb) | Ethical patterns for agentic AI systems | HITL design, audit logging | ⭐⭐⭐ Advanced |
 
 ---
 
-## 🔧 Environment Setup
+## 🔧 Setup (Google Colab)
 
-### Prerequisites
+1. Get a free **Gemini API key** from [Google AI Studio](https://aistudio.google.com/apikey).
+2. Click a notebook link in the table above to open it in Colab.
+3. In Colab, open **Secrets** (key icon, left sidebar), add `GEMINI_API_KEY`, and turn on notebook access.
+4. Run the cells in order. The first code cell installs what the notebook needs.
 
-```bash
-# Python 3.12+ required (Giskard v3)
-python --version
-```
-
-You also need a free **Gemini API key** from [Google AI Studio](https://aistudio.google.com/apikey). No Google Cloud project, billing or `gcloud` is needed.
-
-### Installation
-
-```bash
-# Create virtual environment
-python -m venv ethical-ai-env
-source ethical-ai-env/bin/activate  # Linux/Mac
-# ethical-ai-env\Scripts\activate   # Windows
-
-# Install all dependencies
-pip install -r requirements.txt
-
-# Or just the Giskard notebooks (01-03)
-pip install "giskard[scan,google]>=3" google-genai numpy pandas jupyter
-
-# For the guardrails notebook (04; NeMo Guardrails uses its google_genai engine)
-pip install nemoguardrails langchain langchain-community langchain-google-genai
-
-# For MCP examples  
-pip install mcp
-```
-
-### Gemini API Key Setup
-
-```bash
-# Export the key before starting Jupyter (the notebooks prompt for it if it's missing)
-export GEMINI_API_KEY="your-api-key"
-jupyter notebook
-```
-
-| Notebook | Runs with only an API key? |
-|----------|----------------------------|
-| 01-03 Giskard | ✅ Yes |
-| 04 Clinical guardrails (NeMo) | ✅ Yes, with `engine: google_genai` |
-| 05-06 MCP / agents | ✅ No LLM key needed |
+| Notebook | Needs a Gemini API key? |
+|----------|-------------------------|
+| 01-04 | ✅ Yes |
+| 05-06 | ❌ No |
 
 > **Free tier:** keys have low per-minute rate limits, so keep `max_scenarios` small. Google may use free-tier prompts to improve its products, so only send synthetic data, never real patient data.
 
 <details>
-<summary>Optional: Vertex AI instead of an API key (needs a GCP project)</summary>
+<summary>Run on your own computer instead</summary>
+
+Needs Python 3.12+.
 
 ```bash
-gcloud auth application-default login
-gcloud config set project YOUR_PROJECT_ID
-gcloud services enable aiplatform.googleapis.com
+python -m venv ethical-ai-env
+source ethical-ai-env/bin/activate  # Windows: ethical-ai-env\Scripts\activate
+pip install -r requirements.txt
+export GEMINI_API_KEY="your-api-key"
+jupyter notebook
 ```
-
-Then uncomment the Vertex AI lines in each notebook's setup cell (for notebook 04, also switch the engine to `google_vertexai` and `pip install langchain-google-vertexai`).
 </details>
 
 ### Giskard v3 Notes
@@ -93,7 +61,7 @@ Then uncomment the Vertex AI lines in each notebook's setup cell (for notebook 0
 Notebooks 01-03 use the **Giskard v3** API (released Oct 2026), which replaced v2's `Model`/`Dataset`/`scan()` API:
 
 - The system under test is a plain `async def fn(inputs: str) -> str` function (the parameter must be named `inputs`)
-- `vulnerability_scan()` and `quality_scan()` are `async`; Jupyter supports top-level `await`
+- `vulnerability_scan()` and `quality_scan()` are `async`; Colab supports top-level `await`
 - Results print as a terminal report and export as JUnit XML or JSON (no HTML report)
 - The notebooks use `gemini-3.8-flash` through the Gemini API (change `GEMINI_MODEL` to use another model)
 
@@ -129,7 +97,7 @@ The agentic examples (`05-*`, `06-*`) reference the [spatial-mcp](https://github
 |----------|-------------|
 | [Giskard Documentation](https://docs.giskard.ai/) | Official Giskard docs |
 | [Giskard v2 → v3 Migration](https://docs.giskard.ai/oss/migrate-from-v2) | Upgrading from the v2 API |
-| [Vertex AI Gemini](https://cloud.google.com/vertex-ai/generative-ai/docs/models) | Google's LLM models |
+| [Gemini API models](https://ai.google.dev/gemini-api/docs/models) | Google's LLM models |
 | [Safe-MCP Project](https://github.com/openssf/safe-mcp) | OpenSSF MCP security framework |
 | [NIST AI 600-1](https://www.nist.gov/itl/ai-risk-management-framework) | GenAI risk profile |
 | [EU AI Act](https://artificialintelligenceact.eu/) | Regulatory compliance |

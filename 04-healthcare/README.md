@@ -4,9 +4,9 @@ For computational bioinformaticians and healthcare AI developers, ethical AI inv
 
 ## WHO Guidance on Large Multi-Modal Models (LMMs) for Health (2025)
 
-New standards for transparency and accountability when using Generative AI for disease detection and treatment.
+Six ethical principles, and recommendations for governments, developers and deployers of generative AI in health.
 
-- **Official**: [WHO Health AI Ethics Portal](https://www.who.int/news/item/18-01-2024-who-releases-guidance-on-ai-for-health)
+- **Official**: [WHO Health AI Ethics Portal](https://www.who.int/publications/i/item/9789240084759)
 - **Summary**: [who-lmm-guidelines.md](who-lmm-guidelines.md)
 
 ## Healthcare AI Resources
@@ -15,4 +15,4 @@ New standards for transparency and accountability when using Generative AI for d
 - **HIPAA Compliance**: [hipaa-ai-checklist.md](hipaa-ai-checklist.md)
 - **Genomics Ethics**: [genomics-ethics.md](genomics-ethics.md) - AI in genetic analysis
 - **Synthetic Data**: [synthetic-patient-data.md](synthetic-patient-data.md)
-- **NIH Guidelines**: [NIH AI Guidelines](https://pmc.ncbi.nlm.nih.gov/articles/PMC12772196/)
+- **NIH Policy**: [Artificial Intelligence at NIH](https://osp.od.nih.gov/policies/artificial-intelligence)

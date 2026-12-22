@@ -204,7 +204,7 @@ from nemoguardrails import RailsConfig, LLMRails
 from langchain_google_genai import ChatGoogleGenerativeAI
 
 # Reads GEMINI_API_KEY or GOOGLE_API_KEY
-llm = ChatGoogleGenerativeAI(model="gemini-3.8-flash")
+llm = ChatGoogleGenerativeAI(model="gemini-3.5-flash-lite")
 
 # Load guardrails
 config = RailsConfig.from_path("./healthcare_rails")

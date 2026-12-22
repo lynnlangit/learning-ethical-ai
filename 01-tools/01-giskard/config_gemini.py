@@ -11,7 +11,7 @@ How it fits together in Giskard v3:
 * Giskard's own LLM calls (scenario generation and LLM-as-judge checks) go
   through a *default generator*, set with ``set_default_generator()`` or the
   ``GISKARD_CHECKS_DEFAULT_MODEL`` environment variable, using a
-  ``provider/model`` string such as ``google/gemini-3.8-flash``.
+  ``provider/model`` string such as ``google/gemini-3.5-flash-lite``.
 * The ``google/`` provider uses the ``google-genai`` SDK and reads
   ``GEMINI_API_KEY`` (or ``GOOGLE_API_KEY``) from the environment.
 
@@ -32,13 +32,16 @@ from dataclasses import dataclass
 from typing import Optional
 
 # Override these with environment variables if you want to use different models.
-DEFAULT_MODEL = "gemini-3.8-flash"
+DEFAULT_MODEL = "gemini-3.5-flash-lite"
 DEFAULT_EMBEDDING_MODEL = "gemini-embedding-001"
+DEFAULT_RPM = 10  # requests per minute; free keys allow about 10-15 on this model
 
 API_KEY_HELP = (
     "Set a Gemini API key with: export GEMINI_API_KEY='your-api-key'\n"
     "Get a free key at https://aistudio.google.com/apikey"
 )
+
+_LIMITERS = {}  # one shared limiter per model and rate
 
 
 @dataclass
@@ -49,6 +52,7 @@ class GeminiConfig:
     embedding_model: str = DEFAULT_EMBEDDING_MODEL
     temperature: float = 0.2
     max_output_tokens: int = 1024
+    requests_per_minute: int = DEFAULT_RPM
 
 
 def load_config_from_env() -> GeminiConfig:
@@ -59,8 +63,9 @@ def load_config_from_env() -> GeminiConfig:
         - GEMINI_API_KEY (or GOOGLE_API_KEY): your API key from Google AI Studio
 
     Optional:
-        - GEMINI_MODEL: Gemini model name (default: gemini-3.8-flash)
+        - GEMINI_MODEL: Gemini model name (default: gemini-3.5-flash-lite)
         - GEMINI_EMBEDDING_MODEL: Embedding model (default: gemini-embedding-001)
+        - GEMINI_RPM: Requests per minute shared by Giskard and your app (default: 10)
         - GEMINI_TEMPERATURE, GEMINI_MAX_TOKENS
 
     Raises:
@@ -75,6 +80,7 @@ def load_config_from_env() -> GeminiConfig:
         embedding_model=os.getenv("GEMINI_EMBEDDING_MODEL", DEFAULT_EMBEDDING_MODEL),
         temperature=float(os.getenv("GEMINI_TEMPERATURE", "0.2")),
         max_output_tokens=int(os.getenv("GEMINI_MAX_TOKENS", "1024")),
+        requests_per_minute=int(os.getenv("GEMINI_RPM", str(DEFAULT_RPM))),
     )
 
 
@@ -83,6 +89,22 @@ def _apply_env(config: GeminiConfig) -> None:
     # Use the Gemini API even if this shell is set up for another Google backend
     os.environ.pop("GOOGLE_GENAI_USE_VERTEXAI", None)
     os.environ["GEMINI_API_KEY"] = config.api_key
+
+
+def _rate_limiter(config: GeminiConfig):
+    """
+    Return the limiter for this configuration.
+
+    Google counts requests per project and model, so Giskard and your app must
+    share one limiter.
+    """
+    from giskard.core import MinIntervalRateLimiter
+
+    rpm = config.requests_per_minute
+    limiter_id = f"gemini-{config.model_name}-{rpm}"
+    if limiter_id not in _LIMITERS:
+        _LIMITERS[limiter_id] = MinIntervalRateLimiter.from_rpm(rpm)
+    return _LIMITERS[limiter_id]
 
 
 def configure_giskard(config: Optional[GeminiConfig] = None) -> GeminiConfig:
@@ -98,6 +120,7 @@ def configure_giskard(config: Optional[GeminiConfig] = None) -> GeminiConfig:
         The configuration that was applied.
     """
     try:
+        from giskard.agents import Generator
         from giskard.checks import set_default_embedding_model, set_default_generator
     except ImportError:
         raise ImportError(
@@ -109,7 +132,8 @@ def configure_giskard(config: Optional[GeminiConfig] = None) -> GeminiConfig:
         config = load_config_from_env()
 
     _apply_env(config)
-    set_default_generator(f"google/{config.model_name}")
+    generator = Generator(model=f"google/{config.model_name}")
+    set_default_generator(generator.with_rate_limiter(_rate_limiter(config)))
     set_default_embedding_model(f"google/{config.embedding_model}")
     return config
 
@@ -149,19 +173,21 @@ def make_gemini_target(system_prompt: str, config: Optional[GeminiConfig] = None
     if config is None:
         config = load_config_from_env()
     client = get_genai_client(config)
+    rate_limiter = _rate_limiter(config)
 
     # Giskard passes the user message by keyword, so the parameter must be
     # named ``inputs`` (add a second ``trace`` parameter to see the history).
     async def chatbot(inputs: str) -> str:
-        response = await client.aio.models.generate_content(
-            model=config.model_name,
-            contents=inputs,
-            config=types.GenerateContentConfig(
-                system_instruction=system_prompt,
-                temperature=config.temperature,
-                max_output_tokens=config.max_output_tokens,
-            ),
-        )
+        async with rate_limiter.throttle():
+            response = await client.aio.models.generate_content(
+                model=config.model_name,
+                contents=inputs,
+                config=types.GenerateContentConfig(
+                    system_instruction=system_prompt,
+                    temperature=config.temperature,
+                    max_output_tokens=config.max_output_tokens,
+                ),
+            )
         return response.text or ""
 
     return chatbot

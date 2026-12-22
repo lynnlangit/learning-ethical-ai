@@ -138,7 +138,7 @@ BP: 145/88, HR: 78
 from google import genai
 
 client = genai.Client()  # reads GEMINI_API_KEY (free key: https://aistudio.google.com/apikey)
-MODEL = "gemini-3.8-flash"
+MODEL = "gemini-3.5-flash-lite"
 
 def generate_clinical_note(patient_template):
     """Generate realistic clinical note using LLM"""

@@ -205,7 +205,7 @@ Use Llama Guard as a detector within NeMo Guardrails:
 models:
   - type: main
     engine: google_genai
-    model: gemini-3.8-flash
+    model: gemini-3.5-flash-lite
   - type: llama_guard
     engine: vllm_openai
     parameters:

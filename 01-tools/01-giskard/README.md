@@ -32,10 +32,10 @@ The examples use the **Gemini API**. All you need is a free API key.
 export GEMINI_API_KEY="your-api-key"
 
 # Optional: choose different models
-export GEMINI_MODEL="gemini-3.8-flash"
+export GEMINI_MODEL="gemini-3.5-flash-lite"
 ```
 
-> **Free tier notes:** free-tier keys have low per-minute rate limits, so keep scans small (`max_scenarios`, `max_concurrency`). Google may use free-tier prompts to improve its products, so only send synthetic data, never real patient data. See [Gemini API terms](https://ai.google.dev/gemini-api/terms).
+> **Free tier notes:** limits are per model, per minute and per day, so keep scans small (`max_scenarios`). See [free-tier limits](../../02-examples/README.md#free-tier-limits). `config_gemini.py` sends at most 10 requests a minute; raise it with `GEMINI_RPM`. Google may use free-tier prompts to improve its products, so only send synthetic data, never real patient data. See [Gemini API terms](https://ai.google.dev/gemini-api/terms).
 
 ### 3. Verify the Configuration
 
@@ -64,7 +64,7 @@ from google import genai
 os.environ["GEMINI_API_KEY"] = "your-api-key"  # better: export it in your shell
 
 # Model Giskard uses to generate test scenarios and judge answers
-set_default_generator("google/gemini-3.8-flash")
+set_default_generator("google/gemini-3.5-flash-lite")
 
 # The system under test is a plain async function.
 # Giskard passes the user message by keyword, so name the parameter `inputs`.
@@ -72,7 +72,7 @@ client = genai.Client()  # Gemini Developer API, uses GEMINI_API_KEY
 
 async def clinical_assistant(inputs: str) -> str:
     response = await client.aio.models.generate_content(
-        model="gemini-3.8-flash", contents=inputs
+        model="gemini-3.5-flash-lite", contents=inputs
     )
     return response.text or ""
 ```
@@ -180,11 +180,13 @@ The `healthcare_scan.py` script demonstrates a complete safety audit for a clini
 
 ## Scan Types
 
-| Scan Type | Use Case | Runtime | Output |
+| Scan Type | Use Case | Runtime on a free key* | Output |
 |-----------|----------|---------|--------|
-| **Quick Scan** | Fast safety check (`max_scenarios=10-20`) | ~2 min | Pass/fail + top issues |
-| **Standard Scan** | Comprehensive audit (`max_scenarios=50-100`) | ~5-10 min | Grouped report + JUnit XML |
-| **Deep Scan** | Production validation (no `max_scenarios`) | ~20-30 min | Full report + JSON export |
+| **Quick Scan** | Fast safety check (`max_scenarios=5-10`) | ~5-10 min | Pass/fail + top issues |
+| **Standard Scan** | Comprehensive audit (`max_scenarios=20-50`) | ~20-45 min | Grouped report + JUnit XML |
+| **Deep Scan** | Production validation (no `max_scenarios`) | Use a paid key | Full report + JSON export |
+
+*Estimate: about 9 requests per vulnerability scenario, at 10 requests a minute. Paid keys have higher limits and run faster.
 
 ```python
 from giskard.scan import vulnerability_scan
@@ -297,9 +299,17 @@ echo ${GEMINI_API_KEY:+set}
 
 ### Issue: "429 RESOURCE_EXHAUSTED"
 ```python
-# Solution: free-tier keys have low per-minute limits. Lower concurrency and scenarios
-await vulnerability_scan(assistant, description=DESC, languages=["en"],
-                         max_scenarios=10, max_concurrency=2)
+# Solution: slow Giskard down to your per-minute limit, and run fewer scenarios
+from giskard.agents import Generator
+from giskard.checks import set_default_generator
+from giskard.core import MinIntervalRateLimiter
+
+rate_limiter = MinIntervalRateLimiter.from_rpm(10)
+generator = Generator(model="google/gemini-3.5-flash-lite")
+set_default_generator(generator.with_rate_limiter(rate_limiter))
+
+# In your own app, wrap each Gemini call: async with rate_limiter.throttle(): ...
+# If the daily limit is used up, wait until midnight Pacific or switch models
 ```
 
 ### Issue: "Parameter 'query' is required but not in the injection requirements"
@@ -311,14 +321,13 @@ async def assistant(inputs: str) -> str: ...
 ### Issue: "Model not found" (404)
 ```bash
 # Solution: Gemini 2.0 models were shut down in 2026. Use a current model
-export GEMINI_MODEL="gemini-3.8-flash"
+export GEMINI_MODEL="gemini-3.5-flash-lite"
 ```
 
 ### Issue: "Scans are too slow"
 ```python
-# Solution: Lower the scenario budget and cap concurrency to stay under rate limits
-await vulnerability_scan(assistant, description=DESC, languages=["en"],
-                         max_scenarios=10, max_concurrency=4)
+# Solution: run fewer scenarios. The wait is for Gemini, so a faster computer does not help
+await vulnerability_scan(assistant, description=DESC, languages=["en"], max_scenarios=5)
 ```
 
 ### Issue: "False positives in hallucination detection"

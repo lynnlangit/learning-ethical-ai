@@ -49,7 +49,22 @@ Every Gemini API key belongs to a Google Cloud project. AI Studio creates one fo
 
 The [free tier](https://ai.google.dev/gemini-api/docs/billing) needs no billing account. If AI Studio asks for a card or shows "Free tier unavailable", try a Google account that has never used Google Cloud.
 
-> **Free tier:** keys have low per-minute rate limits, so keep `max_scenarios` small. Google may use free-tier prompts to improve its products, so only send synthetic data, never real patient data.
+### Free-tier limits
+
+Limits are counted per project and per model. They reset at midnight Pacific time.
+
+| Model | Requests per minute | Requests per day |
+|-------|---------------------|------------------|
+| `gemini-3.5-flash-lite` (used here) | 10-15 | 500 |
+| `gemini-3.8-flash` | 5 | 20 |
+
+Google does not publish these numbers. They are [reported values](https://www.scriptbyai.com/gemini-api-free-tier-limits/) from Dec 2026, so check yours in [AI Studio](https://aistudio.google.com/rate-limit).
+
+- **Scans take minutes:** one scenario makes several requests, and notebooks 01-03 send at most 10 a minute.
+- **A faster Colab machine does not help:** the time is spent waiting for Gemini.
+- **To go faster:** use a paid key and raise `from_rpm(10)` in the setup cell.
+
+> **Free tier privacy:** Google may use free-tier prompts to improve its products, so only send synthetic data, never real patient data.
 
 <details>
 <summary>Run on your own computer instead</summary>
@@ -72,7 +87,7 @@ Notebooks 01-03 use the **Giskard v3** API (released Oct 2026), which replaced v
 - The system under test is a plain `async def fn(inputs: str) -> str` function (the parameter must be named `inputs`)
 - `vulnerability_scan()` and `quality_scan()` are `async`; Colab supports top-level `await`
 - Results print as a terminal report and export as JUnit XML or JSON (no HTML report)
-- The notebooks use `gemini-3.8-flash` through the Gemini API (change `GEMINI_MODEL` to use another model)
+- The notebooks use `gemini-3.5-flash-lite` through the Gemini API (change `GEMINI_MODEL` to use another model)
 
 See [01-tools/01-giskard/README.md](../01-tools/01-giskard/README.md#migrating-from-v2) for a v2 → v3 mapping. To run the old v2 notebooks, check out an earlier commit and `pip install "giskard[llm]<3"`.
 

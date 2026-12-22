@@ -55,7 +55,7 @@ Limits are counted per project and per model. They reset at midnight Pacific tim
 
 | Model | Requests per minute | Requests per day |
 |-------|---------------------|------------------|
-| `gemini-3.5-flash-lite` (used here) | 10-15 | 500 |
+| `gemini-3.5-flash-lite` (used here) | 15 | 500 |
 | `gemini-3.8-flash` | 5 | 20 |
 
 Google does not publish these numbers. They are [reported values](https://www.scriptbyai.com/gemini-api-free-tier-limits/) from Dec 2026, so check yours in [AI Studio](https://aistudio.google.com/rate-limit).

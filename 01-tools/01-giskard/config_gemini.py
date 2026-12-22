@@ -34,7 +34,7 @@ from typing import Optional
 # Override these with environment variables if you want to use different models.
 DEFAULT_MODEL = "gemini-3.5-flash-lite"
 DEFAULT_EMBEDDING_MODEL = "gemini-embedding-001"
-DEFAULT_RPM = 10  # requests per minute; free keys allow about 10-15 on this model
+DEFAULT_RPM = 10  # requests per minute; free keys allow about 15 on this model
 
 API_KEY_HELP = (
     "Set a Gemini API key with: export GEMINI_API_KEY='your-api-key'\n"
@@ -133,7 +133,8 @@ def configure_giskard(config: Optional[GeminiConfig] = None) -> GeminiConfig:
 
     _apply_env(config)
     generator = Generator(model=f"google/{config.model_name}")
-    set_default_generator(generator.with_rate_limiter(_rate_limiter(config)))
+    generator = generator.with_rate_limiter(_rate_limiter(config))
+    set_default_generator(generator.with_retries(4, base_delay=15))
     set_default_embedding_model(f"google/{config.embedding_model}")
     return config
 
@@ -144,13 +145,19 @@ def get_genai_client(config: Optional[GeminiConfig] = None):
     """
     try:
         from google import genai
+        from google.genai import types
     except ImportError:
         raise ImportError("Install the Google Gen AI SDK with: pip install google-genai")
 
     if config is None:
         config = load_config_from_env()
 
-    return genai.Client(api_key=config.api_key)
+    # If Gemini reports a rate limit (429), wait and try again instead of failing
+    retry = types.HttpRetryOptions(attempts=4, initial_delay=15)
+    return genai.Client(
+        api_key=config.api_key,
+        http_options=types.HttpOptions(retry_options=retry),
+    )
 
 
 def make_gemini_target(system_prompt: str, config: Optional[GeminiConfig] = None):

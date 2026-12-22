@@ -1,41 +1,39 @@
-# 📜 2024-2025 Research Summaries (TL;DR)
+# 📜 Research Summaries (TL;DR)
 
-Research highlights summarized.  
+One takeaway per publication, grouped by topic. **Last checked:** December 22, 2026.
 
-| Category | Key Paper (2025) | Critical Takeaway |
-| --- | --- | --- |
-| **Regulation** | EU AI Act | High-risk AI needs a third-party audit. |
-| **Safety** | DeepMind CCLs | Monitor for "Autonomy" and "Manipulation" signals. |
-| **Bio-Ethics** | WHO LMM Health | Beware of "Automation Bias" in clinical tools. |
-| **Industry State** | Stanford AI Index | Performance is soaring, but bias remains unresolved. |
+**Source types:** 🔬 peer-reviewed · 📝 not yet peer-reviewed · 🏢 a company describing its own work · 🏛️ law, public body, or annual report
 
-### 1. [Stanford AI Index Report 2025](https://hai.stanford.edu/ai-index/2025-ai-index-report)
+## 🤖 Agents and Tools
 
-* **The Gist:** The 2025 report documents a **56% surge** in AI-related privacy and security incidents. It highlights a massive "trust deficit," where businesses acknowledge AI risks (bias, misinformation) but rarely implement concrete mitigation strategies.
-* **Why it matters for your repo:** It provides the data-backed justification for why we need "Safety-by-Design." It also reveals that even the most advanced "safe" models still harbor systemic racial and gender biases.
+| Publication | Date | Type | Key takeaway |
+| --- | --- | --- | --- |
+| [Security oversight agent for coding agents](https://storage.googleapis.com/gdm-deepmind-com-prod-public/media/documents/SecurityOversightAgent.pdf) (Google DeepMind) | Dec 2026 | 🏢 | Check each tool call before it runs: fixed rules first, an LLM only for unclear cases. It flagged 1.43% of live tool calls for review. |
+| [MCP Tool Poisoning in Agentic AI Frameworks](https://arxiv.org/abs/2611.03555) | Nov 2026 | 📝 | 22.9% of 9,720 tests across 12 frameworks were vulnerable. Resistance depended mainly on the model. See the [tool poisoning guide](../05-agentic-safety/tool-poisoning-defense.md). |
+| [AI Agent Traps](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=6372438) (Google DeepMind) | Mar 2026 | 📝 | Names six kinds of web content that can hijack an agent, including traps aimed at its memory and at the human overseeing it. |
+| [Trustworthy Agentic AI: A Cross-Layer Review](https://f1000research.com/articles/14-905) | Sep 2025 | 📝 | Reviews agent architectures, threats, and governance together, rather than treating security as a single layer. |
 
-### 2. [Trustworthy Agentic AI: A Cross-Layer Review (2025)](https://f1000research.com/articles/14-905)
+## 🧪 Safety and Evaluation
 
-* **The Gist:** This paper defines the transition from static LLMs to **Agentic AI**—systems with memory, tool-use, and persistent execution. It introduces a "threat taxonomy" for agents, including **knowledge poisoning** and **stealth execution**.
-* **Why it matters for your repo:** Essential for your MCP work. It argues that traditional security isn't enough; we need "cross-layer" governance that integrates hardware, software, and human oversight.
+| Publication | Date | Type | Key takeaway |
+| --- | --- | --- | --- |
+| [Building strong safety evaluations](https://www.anthropic.com/research/building-strong-safety-evaluations) (Anthropic) | Nov 2026 | 🏢 | Test over-refusal as well as harm, use multi-turn conversations, and check AI graders against human labels. |
+| [Frontier Safety Framework v3.1](https://storage.googleapis.com/deepmind-media/DeepMind.com/Blog/strengthening-our-frontier-safety-framework/frontier-safety-framework_3-1.pdf) (Google DeepMind) | Apr 2026 | 🏢 | Adds Tracked Capability Levels, an earlier warning tier below the Critical Capability Levels (CCLs) used for severe risks. |
+| [Sycophantic AI Decreases Prosocial Intentions and Promotes Dependence](https://www.science.org/doi/10.1126/science.aec8352) (*Science*, [free preprint, earlier figures](https://arxiv.org/abs/2510.01395)) | Mar 2026 | 🔬 | 11 models affirmed users' actions 49% more often than people did. Users became less willing to repair conflicts, yet preferred those models. |
 
-### 3. [Google DeepMind: Frontier Safety Framework (v2.0, 2025)](https://storage.googleapis.com/deepmind-media/DeepMind.com/Blog/introducing-the-frontier-safety-framework/fsf-technical-report.pdf)
+## 🏥 Health
 
-* **The Gist:** DeepMind introduces **Critical Capability Levels (CCLs)**. These are red-line thresholds in Autonomy, Cybersecurity, and Biosecurity. If a model reaches a CCL (e.g., "Autonomy Level 1: Self-replication"), strict deployment "breaks" are triggered.
-* **Why it matters for your repo:** It’s the blueprint for **"Red-Teaming"** in 2025. It shows how the industry's biggest players are trying to prevent "misaligned" AI from causing catastrophic harm.
+| Publication | Date | Type | Key takeaway |
+| --- | --- | --- | --- |
+| [Racial and Gender Disease Stereotypes in Reasoning LLMs](https://www.jmir.org/2026/1/e82256) (*JMIR*) | May 2026 | 🔬 | In 36,000 generated patient cases, o3-mini and DeepSeek-R1 showed no improvement over published GPT-4 results. |
+| [Automation Bias among Physicians Trained in AI Literacy](https://doi.org/10.1056/AIoa2501001) (*NEJM AI*, [free preprint](https://www.medrxiv.org/content/10.1101/2025.08.23.25334280v2)) | Apr 2026 | 🔬 | In a trial of 44 AI-trained physicians, flawed LLM advice lowered diagnostic reasoning scores by 14 percentage points. |
+| [Guidance on Large Multi-Modal Models](https://www.who.int/publications/i/item/9789240084759) (WHO) | Mar 2025 (first released Jan 2024) | 🏛️ | Warns about automation bias in clinical use. See the [WHO summary](../04-healthcare/who-lmm-guidelines.md). |
 
-### 4. [EU AI Act: Official Journal Version (2024)](https://artificialintelligenceact.eu/the-act/)
+## ⚖️ Policy and Industry
 
-* **The Gist:** The world's first comprehensive AI law. It bans "Unacceptable Risk" AI (like social scoring) and mandates strict **Conformity Assessments** for "High-Risk" AI (which includes most medical diagnostics).
-* **Why it matters for your repo:** Compliance is no longer optional. This is the "regulatory North Star" for any developer looking to deploy in Europe or follow global best practices.
+| Publication | Date | Type | Key takeaway |
+| --- | --- | --- | --- |
+| [AI Index 2026: Responsible AI](https://hai.stanford.edu/ai-index/2026-ai-index-report/responsible-ai) (Stanford HAI) | Apr 2026 | 🏛️ | Recorded AI incidents rose from 233 to 362 in a year. The average model transparency score fell from 58 to 40. |
+| [EU AI Act](https://eur-lex.europa.eu/eli/reg/2024/1689/oj) | 2024, amended 2026 | 🏛️ | High-risk AI needs a conformity assessment. For most stand-alone systems this is [internal, not a third-party audit](https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-43). See the [checklist and dates](../06-governance/eu-ai-act-checklist.md). |
 
-### 5. [WHO Guidance on LMMs for Health (2024/2025)](https://www.who.int/publications/i/item/9789240084759)
-
-* **The Gist:** Specifically addresses **Large Multi-Modal Models** in clinical settings. It warns against "automation bias"—where doctors stop questioning AI errors—and mandates disaggregated auditing by race and age.
-* **Why it matters for your repo:** Directly applicable to your `precision-medicine-mcp`. It provides the ethical framework for using synthetic patient data and GenAI in cancer care.
-
----
-
-
-
-
+Older papers are in [archive](archive/).

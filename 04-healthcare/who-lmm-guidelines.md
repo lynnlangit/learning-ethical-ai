@@ -1,11 +1,11 @@
 # WHO Guidance on Large Multi-Modal Models (LMMs) for Healthcare (2025)
 
-Summary of the World Health Organization's guidance on deploying Large Multi-Modal Models in health applications, published January 2025.
+Summary of the World Health Organization's guidance on deploying Large Multi-Modal Models in health applications.
 
 ## Document Overview
 
-**Official Title**: "Ethics and Governance of Large Multimodal Models (LMMs) in Health"
-**Published**: January 2025
+**Official Title**: "Ethics and governance of artificial intelligence for health: Guidance on large multi-modal models"
+**Published**: 25 March 2025 ([first released 18 January 2024](https://www.who.int/news/item/18-01-2024-who-releases-ai-ethics-and-governance-guidance-for-large-multi-modal-models))
 **Full Document**: [WHO Website](https://www.who.int/publications/i/item/9789240084759)
 
 **Scope**: Covers LLMs, vision-language models, and multimodal AI in clinical, public health, and health systems applications.
@@ -363,4 +363,4 @@ See `../06-governance/` for detailed implementation of these frameworks.
 
 **Key Takeaway**: The WHO guidance emphasizes that healthcare LMMs are **tools to assist** clinicians, not autonomous agents. Human oversight, clinical validation, and equity are non-negotiable requirements for responsible deployment.
 
-**Last Updated**: January 2026 (reflects WHO January 2025 guidance)
+**Last Updated**: December 2026 (reflects WHO guidance dated 25 March 2025)

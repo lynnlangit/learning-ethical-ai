@@ -60,7 +60,7 @@ Limits are counted per project and per model. They reset at midnight Pacific tim
 
 Google does not publish these numbers. They are [reported values](https://www.scriptbyai.com/gemini-api-free-tier-limits/) from Dec 2026, so check yours in [AI Studio](https://aistudio.google.com/rate-limit).
 
-- **Scans take minutes:** one scenario makes several requests, and notebooks 01-03 send at most 10 a minute.
+- **Scans take minutes:** one scenario makes several requests, and notebooks 01-03 send at most 10 a minute. Notebook 04 waits and retries when it hits the limit.
 - **A faster Colab machine does not help:** the time is spent waiting for Gemini.
 - **To go faster:** use a paid key and raise `from_rpm(10)` in the setup cell.
 
@@ -106,7 +106,7 @@ The healthcare examples (`03-*`, `04-*`) are designed with clinical AI safety in
 
 ## 🤖 Agentic AI & MCP Notes
 
-The agentic examples (`05-*`, `06-*`) reference the [spatial-mcp](https://github.com/lynnlangit/spatial-mcp) project:
+The agentic examples (`05-*`, `06-*`) use tool names from the [precision-medicine-mcp](https://github.com/lynnlangit/precision-medicine-mcp) project:
 
 - **Tool Poisoning Defense**: Patterns to prevent malicious tool injection
 - **Human-in-the-Loop (HITL)**: When to require human approval for agent actions
@@ -122,7 +122,7 @@ The agentic examples (`05-*`, `06-*`) reference the [spatial-mcp](https://github
 | [Giskard Documentation](https://docs.giskard.ai/) | Official Giskard docs |
 | [Giskard v2 → v3 Migration](https://docs.giskard.ai/oss/migrate-from-v2) | Upgrading from the v2 API |
 | [Gemini API models](https://ai.google.dev/gemini-api/docs/models) | Google's LLM models |
-| [Safe-MCP Project](https://github.com/openssf/safe-mcp) | OpenSSF MCP security framework |
+| [SAFE-MCP Project](https://github.com/secure-agentic-framework/saf-mcp) | MCP attack techniques and mitigations |
 | [NIST AI 600-1](https://www.nist.gov/itl/ai-risk-management-framework) | GenAI risk profile |
 | [EU AI Act](https://artificialintelligenceact.eu/) | Regulatory compliance |
 

@@ -13,7 +13,7 @@ While Federal AI regulation remains in flux, US states have enacted significant 
 - **Cybersecurity**: Implementation of robust cybersecurity practices to prevent model theft or unauthorized access.
 
 > [!NOTE]
-> See also **SB 942 as amended by AB 853 (AI Transparency Act)**: Requires detection tools for GenAI systems with >1M users by Aug 2026.
+> See also the **AI Transparency Act (SB 942, amended by AB 853 and SB 1000)**, in effect since Aug 2, 2026: GenAI providers must offer a free tool to check whether content came from their system. SB 1000 (Sep 30, 2026) [removed the 1M-user threshold](https://www.mofo.com/resources/insights/261001-california-revamps-ai-transparency-requirements). Duties for large online platforms start Jan 1, 2027, and for capture devices Jan 1, 2028.
 
 **Source**: [SB 53 Text (California Legislative Information)](https://leginfo.legislature.ca.gov/faces/billNavClient.xhtml?bill_id=202520260SB53)
 
@@ -25,9 +25,9 @@ While Federal AI regulation remains in flux, US states have enacted significant 
 **Scope**: AI systems used by state agencies & systems interacting with Texas consumers.
 
 ### Key Provisions
-- **Prohibited Uses**: Bans AI for social scoring, deceptive trade practices, and generating unlawful sexually explicit content.
+- **Prohibited Uses**: Bans AI built to manipulate people into self-harm, violence or crime, to infringe constitutional rights, or to produce unlawful sexual content. Government agencies also may not use AI for social scoring.
 - **Discrimination**: Prohibits AI development/deployment with intent to unlawfully discriminate.
-- **Transparency**: Government agencies must disclose AI interaction to consumers.
+- **Transparency**: Government agencies must tell consumers when they are interacting with AI, and health care providers must [tell patients](https://www.texasattorneygeneral.gov/consumer-protection/file-consumer-complaint/consumer-ai-rights) when AI is used in their care.
 - **AI Council**: Establishes a council and a regulatory sandbox for AI innovation.
 
 **Source**: [HB 149 Text (Texas Legislature Online)](https://capitol.texas.gov/BillLookup/History.aspx?LegSess=89R&Bill=HB149)

@@ -34,7 +34,7 @@ Choose the path that matches your role and goals.
 1. **Threats**: `05-agentic-safety/mcp-security-threats.md` - OWASP-style threat taxonomy
 2. **Patterns**: `05-agentic-safety/safe-mcp-patterns.md` - Secure MCP development
 3. **Practice**: [05-mcp-security-audit.ipynb](https://colab.research.google.com/github/lynnlangit/learning-ethical-ai/blob/main/02-examples/05-mcp-security-audit.ipynb) - Audit an MCP server
-4. **Reference**: [spatial-mcp](https://github.com/lynnlangit/spatial-mcp) - Bioinformatics MCP implementation
+4. **Reference**: [precision-medicine-mcp](https://github.com/lynnlangit/precision-medicine-mcp) - Bioinformatics MCP implementation
 5. **HITL**: `05-agentic-safety/human-in-loop-agents.md` - Human oversight patterns
 6. **Logging**: `05-agentic-safety/audit-logging-agents.md` - Decision chain tracing
 

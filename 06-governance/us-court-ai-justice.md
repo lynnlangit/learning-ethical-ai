@@ -24,18 +24,18 @@ The **2023 report** focused on AI in the courts. The [2025 report](https://www.s
 
 ### 🐻 California: Rule of Court 10.430
 **Effective**: Sept 1, 2025
-**Mandate**: All courts (Superior, Appellate, Supreme) must adopt comprehensive AI policies by **Dec 15, 2025**.
+**Mandate**: Courts (Superior, Appellate, Supreme) that do not prohibit generative AI must adopt a policy on its use by **Dec 15, 2025**.
 
 **Core Requirements**:
-1.  **No Confidential Data**: Absolute ban on using public GenAI for confidential case files.
-2.  **Human Oversight**: Mandatory human review of all AI drafting.
-3.  **Transparency**: Courts must disclose when public content is 100% AI-generated.
+1.  **No Confidential Data**: No entering confidential, personal or other nonpublic information into public GenAI systems.
+2.  **Human Oversight**: Staff must take reasonable steps to verify and correct AI output.
+3.  **Transparency**: Courts must disclose when content given to the public is entirely AI-generated.
 
 ### 🗽 New York: Unified Court System Interim Policy
-**Status**: Active (2025 Report)
+**Status**: Active (issued Oct 2025)
 **Key Provisions**:
 - **"Human Judgment" Rule**: AI is an assistant, never a substitute for judicial discretion.
-- **Approved Tools Only**: Staff restricted to using specific, vetted AI tools (e.g., enterprise Copilot).
+- **Approved Tools Only**: Staff restricted to using specific, vetted AI tools (the list includes Microsoft Copilot and ChatGPT).
 - **Mandatory Training**: Required AI competence training for all judges and clerks.
 
 ### ☀️ Florida: Ethics Opinion 24-1

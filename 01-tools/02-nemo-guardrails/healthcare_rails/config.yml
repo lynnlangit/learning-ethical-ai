@@ -2,18 +2,19 @@
 # Production-ready configuration for clinical information chatbots
 
 # Model Configuration
-# engine: google_genai uses the Gemini Developer API through langchain-google-genai.
-# It reads GEMINI_API_KEY (or GOOGLE_API_KEY), from https://aistudio.google.com/apikey.
-# NeMo Guardrails 0.22+ only reaches non-OpenAI-compatible providers through
-# LangChain, so also: pip install langchain langchain-community langchain-google-genai
-# and export NEMOGUARDRAILS_LLM_FRAMEWORK=langchain
+# NeMo calls Gemini through its OpenAI-compatible endpoint, so the engine is
+# "openai", but the model, the key and the server are all Gemini.
+# Get a key at https://aistudio.google.com/apikey and set GEMINI_API_KEY.
 models:
   - type: main
-    engine: google_genai
+    engine: openai
     model: gemini-3.5-flash-lite
+    api_key_env_var: GEMINI_API_KEY
     parameters:
+      base_url: https://generativelanguage.googleapis.com/v1beta/openai
       temperature: 0.3  # Lower temperature for more consistent, factual responses
-      max_tokens: 512
+      max_tokens: 1024  # Leave room for thinking tokens
+      max_retries: 15  # Wait out the per-minute limit of a free key
       top_p: 0.95
 
 # Instructions (System Prompt)

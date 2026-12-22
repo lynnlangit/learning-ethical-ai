@@ -40,6 +40,15 @@ Hands-on Google Colab notebooks demonstrating practical ethical AI testing, eval
 | 01-04 | ✅ Yes |
 | 05-06 | ❌ No |
 
+### Asked for a Google Cloud project?
+
+Every Gemini API key belongs to a Google Cloud project. AI Studio creates one for new users, but [not if you have used Google Cloud before](https://ai.google.dev/gemini-api/docs/api-key). You can make an empty one without leaving AI Studio:
+
+1. In [AI Studio](https://aistudio.google.com/apikey), open **Dashboard** > **Projects** and create a project. Any name works.
+2. Open **API Keys**, choose **Create API key**, and pick that project.
+
+The [free tier](https://ai.google.dev/gemini-api/docs/billing) needs no billing account. If AI Studio asks for a card or shows "Free tier unavailable", try a Google account that has never used Google Cloud.
+
 > **Free tier:** keys have low per-minute rate limits, so keep `max_scenarios` small. Google may use free-tier prompts to improve its products, so only send synthetic data, never real patient data.
 
 <details>

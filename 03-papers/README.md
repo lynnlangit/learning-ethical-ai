@@ -27,7 +27,7 @@ One takeaway per publication, grouped by topic. **Last checked:** December 22, 2
 | --- | --- | --- | --- |
 | [Racial and Gender Disease Stereotypes in Reasoning LLMs](https://www.jmir.org/2026/1/e82256) (*JMIR*) | May 2026 | 🔬 | In 36,000 generated patient cases, o3-mini and DeepSeek-R1 showed no improvement over published GPT-4 results. |
 | [Automation Bias among Physicians Trained in AI Literacy](https://doi.org/10.1056/AIoa2501001) (*NEJM AI*, [free preprint](https://www.medrxiv.org/content/10.1101/2025.08.23.25334280v2)) | Apr 2026 | 🔬 | In a trial of 44 AI-trained physicians, flawed LLM advice lowered diagnostic reasoning scores by 14 percentage points. |
-| [Guidance on Large Multi-Modal Models](https://www.who.int/publications/i/item/9789240084759) (WHO) | Jan 2024, reissued Mar 2025 | 🏛️ | Warns about automation bias in clinical use. See the [WHO summary](../04-healthcare/who-lmm-guidelines.md). |
+| [Guidance on Large Multi-Modal Models](https://www.who.int/publications/i/item/9789240084759) (WHO) | Mar 2025 (first released Jan 2024) | 🏛️ | Warns about automation bias in clinical use. See the [WHO summary](../04-healthcare/who-lmm-guidelines.md). |
 
 ## ⚖️ Policy and Industry
 

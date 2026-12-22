@@ -260,8 +260,8 @@ Model cards help satisfy transparency requirements for high-risk AI systems. Sto
 card_data = ModelCardData(
     license="apache-2.0",
     eu_ai_act_compliance={
-        "risk_level": "High-risk (Annex III, healthcare category)",
-        "conformity_assessment": "Third-party audited (Notified Body)",
+        "risk_level": "High-risk (Annex III, point 5(d): emergency patient triage)",
+        "conformity_assessment": "Internal control (Annex VI)",  # medical devices follow MDR/IVDR instead
         "ce_marking": "Applied for",
         "documentation_link": "https://compliance.hospital.org/eu-ai-act/clinical-assist",
     },

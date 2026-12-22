@@ -87,7 +87,11 @@ The Digital Omnibus on AI, [Regulation (EU) 2026/1744](https://eur-lex.europa.eu
 - [ ] Resilience to errors and anomalies
 
 #### 8. Conformity Assessment
-- [ ] Third-party audit (Notified Body) completed
+- [ ] Correct assessment route identified ([Article 43](https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-43)):
+  - **Annex III, points 2-8** (e.g. emergency triage): internal control, no notified body
+  - **Annex III, point 1** (biometrics): internal control only if harmonised standards or common specifications are fully applied; otherwise a notified body
+  - **Annex I products** (e.g. medical devices): the route set by that product's own law (MDR/IVDR), which may require a notified body
+- [ ] Assessment completed
 - [ ] CE marking obtained
 - [ ] EU Declaration of Conformity signed
 - [ ] Registered in EU AI database
@@ -148,7 +152,7 @@ Applies since **2 February 2025** (the last two items since **2 December 2026**)
 3. Create Model Card (see `../01-tools/03-model-cards/`)
 4. Implement human oversight (see `../05-agentic-safety/human-in-loop-agents.md`)
 5. Enable audit logging (see `../05-agentic-safety/audit-logging-agents.md`)
-6. Schedule third-party audit
+6. Plan the conformity assessment (see section 8 for whether a notified body is needed)
 
 ## Resources
 - [EU AI Act Full Text (EUR-Lex)](https://eur-lex.europa.eu/eli/reg/2024/1689/oj)

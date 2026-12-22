@@ -10,7 +10,7 @@ With the rise of the **Model Context Protocol (MCP)** and multi-agent systems, "
 - **Security Audit**: [../02-examples/05-mcp-security-audit.ipynb](../02-examples/05-mcp-security-audit.ipynb)
 
 ## 🎮 Interactive Learning
-- **[MCP Threat Simulator](../07-visualizations/mcp-threat-sim.html)**: Try this interactive app to visualize "Tool Poisoning" and how guardrails block attacks.
+- **[MCP Threat Simulator](https://lynnlangit.github.io/learning-ethical-ai/07-visualizations/mcp-threat-sim.html)**: Step through five attacks, including tool poisoning, rug pulls, and tool shadowing, and see which defenses stop each one.
 
 ## Human-in-the-Loop Best Practices
 

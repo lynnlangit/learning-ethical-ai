@@ -9,7 +9,7 @@ One takeaway per publication, grouped by topic. **Last checked:** December 22, 2
 | Publication | Date | Type | Key takeaway |
 | --- | --- | --- | --- |
 | [Security oversight agent for coding agents](https://storage.googleapis.com/gdm-deepmind-com-prod-public/media/documents/SecurityOversightAgent.pdf) (Google DeepMind) | Dec 2026 | 🏢 | Check each tool call before it runs: fixed rules first, an LLM only for unclear cases. It flagged 1.43% of live tool calls for review. |
-| [MCP Tool Poisoning in Agentic AI Frameworks](https://arxiv.org/abs/2611.03555) | Nov 2026 | 📝 | 22.9% of 9,720 tests across 12 frameworks were vulnerable. Resistance depended mainly on the model. See the [tool poisoning guide](../05-agentic-safety/tool-poisoning-defense.md). |
+| [MCP Tool Poisoning in Agentic AI Frameworks](https://arxiv.org/abs/2611.03555) | Nov 2026 | 📝 | Attacks succeeded in 22.9% of the 9,215 tests that could be scored, across 12 frameworks. Resistance depended mainly on the model. See the [tool poisoning guide](../05-agentic-safety/tool-poisoning-defense.md). |
 | [AI Agent Traps](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=6372438) (Google DeepMind) | Mar 2026 | 📝 | Names six kinds of web content that can hijack an agent, including traps aimed at its memory and at the human overseeing it. |
 | [Trustworthy Agentic AI: A Cross-Layer Review](https://f1000research.com/articles/14-905) | Sep 2025 | 📝 | Reviews agent architectures, threats, and governance together, rather than treating security as a single layer. |
 

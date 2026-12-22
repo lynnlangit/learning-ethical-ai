@@ -19,7 +19,7 @@ Study resources and working examples for developers building safe, responsible A
 | [04-healthcare](04-healthcare/README.md) | Clinical LLM risks, HIPAA, genomics, WHO guidance, synthetic data |
 | [05-agentic-safety](05-agentic-safety/README.md) | MCP threats, Safe-MCP patterns, human-in-the-loop, tool poisoning, audit logging |
 | [06-governance](06-governance/README.md) | EU AI Act, NIST AI 600-1, US courts and state laws, risk tiering |
-| [07-visualizations](07-visualizations/README.md) | Interactive MCP threat simulation |
+| [07-visualizations](07-visualizations/README.md) | Interactive MCP threat simulator: five attacks, six defenses |
 | [08-mcp-server](08-mcp-server/README.md) | MCP server that lets AI assistants search this repo |
 | [09-agriculture](09-agriculture/README.md) | Farm data ethics, using Precision Farm MCP: ag data principles, farm LLM risks, privacy, synthetic farms |
 

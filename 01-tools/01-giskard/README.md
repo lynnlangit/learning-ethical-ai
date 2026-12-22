@@ -25,7 +25,7 @@ pip install "giskard[scan,google]" google-genai pandas
 
 The examples use the **Gemini API**. All you need is a free API key.
 
-1. Create a key in [Google AI Studio](https://aistudio.google.com/apikey).
+1. Create a key in [Google AI Studio](https://aistudio.google.com/apikey). Asked for a Google Cloud project? [See this fix](../../02-examples/README.md#asked-for-a-google-cloud-project).
 2. Export it:
 
 ```bash

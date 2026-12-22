@@ -27,7 +27,7 @@ Study resources and working examples for developers building safe, responsible A
 
 The notebooks run in your browser with Google Colab. There is nothing to install.
 
-1. Get a free Gemini API key from [Google AI Studio](https://aistudio.google.com/apikey).
+1. Get a free Gemini API key from [Google AI Studio](https://aistudio.google.com/apikey). Asked for a Google Cloud project? [See this fix](02-examples/README.md#asked-for-a-google-cloud-project).
 2. Open the [first notebook in Colab](https://colab.research.google.com/github/lynnlangit/learning-ethical-ai/blob/main/02-examples/01-giskard-quickstart.ipynb).
 3. Save the key in Colab's **Secrets** (key icon, left sidebar) as `GEMINI_API_KEY`, then run the cells.
 

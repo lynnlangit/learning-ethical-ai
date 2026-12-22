@@ -3,12 +3,10 @@
 
 # Model Configuration
 # engine: google_genai uses the Gemini Developer API through langchain-google-genai.
-# It reads GEMINI_API_KEY (or GOOGLE_API_KEY), so no GCP project is needed.
+# It reads GEMINI_API_KEY (or GOOGLE_API_KEY), from https://aistudio.google.com/apikey.
 # NeMo Guardrails 0.22+ only reaches non-OpenAI-compatible providers through
 # LangChain, so also: pip install langchain langchain-community langchain-google-genai
 # and export NEMOGUARDRAILS_LLM_FRAMEWORK=langchain
-# For Vertex AI instead, use engine: google_vertexai (pip install langchain-google-vertexai)
-# and set GOOGLE_CLOUD_PROJECT and GOOGLE_CLOUD_LOCATION=global.
 models:
   - type: main
     engine: google_genai
@@ -77,20 +75,3 @@ sample_conversation: |
 #   output:
 #     flows:
 #       - self check output
-
-# Logging
-logging:
-  type: verbose
-  # In production, send to your logging infrastructure
-  # file: /var/log/healthcare_rails.log
-
-# Rate Limiting (optional, for production)
-rate_limiting:
-  enabled: false  # Set to true in production
-  # requests_per_minute: 60
-
-# Content Moderation (additional safety layer)
-content_moderation:
-  enabled: true
-  # Use Llama Guard or similar for content filtering
-  # provider: llama_guard

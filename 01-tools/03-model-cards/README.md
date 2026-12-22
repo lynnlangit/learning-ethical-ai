@@ -180,21 +180,23 @@ print("✅ Model card generated: healthcare_model_card.md")
 Automatically populate model card metrics from Giskard scans:
 
 ```python
-from giskard import scan
+# Giskard v3: run in a notebook cell, which supports top-level await
+from giskard.scan import vulnerability_scan
 from huggingface_hub import ModelCard, ModelCardData
 
-# Run Giskard scan
-scan_report = scan(model, dataset)
-
-# Extract metrics (adapt to the fields your scan report exposes)
-hallucination_rate = scan_report.get_metric("hallucination_rate")
-bias_score = scan_report.get_metric("bias_score")
+result = await vulnerability_scan(
+    clinical_assistant,  # async def clinical_assistant(inputs: str) -> str
+    description="Clinical information assistant for patients",
+    languages=["en"],
+    max_scenarios=20,
+)
 
 testing_metrics = f"""
-| Metric | Value | Description |
-|--------|-------|-------------|
-| Hallucination Rate | {hallucination_rate:.1%} | From Giskard automated testing |
-| Bias Score | {bias_score:.2f} | Fairness across demographics (0=biased, 1=fair) |
+| Metric | Value |
+|--------|-------|
+| Vulnerability scan pass rate | {result.pass_rate:.1%} |
+| Scenarios passed | {result.passed_count} |
+| Scenarios failed | {result.failed_count} |
 """
 
 card = ModelCard.from_template(

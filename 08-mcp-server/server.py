@@ -8,6 +8,7 @@
 # ///
 
 import os
+import re
 import time
 from dataclasses import dataclass, field
 from datetime import datetime
@@ -38,20 +39,30 @@ REMOTE_FILES = [
     "01-tools/02-nemo-guardrails/README.md",
     "01-tools/03-model-cards/README.md",
     "01-tools/04-llama-guard/README.md",
+    "01-tools/02-nemo-guardrails/healthcare_rails/config.yml",
+    "01-tools/02-nemo-guardrails/healthcare_rails/rails.co",
     "02-examples/README.md",
+    "03-papers/README.md",
+    "04-healthcare/README.md",
     "04-healthcare/clinical-llm-risks.md",
     "04-healthcare/hipaa-ai-checklist.md",
     "04-healthcare/genomics-ethics.md",
     "04-healthcare/who-lmm-guidelines.md",
     "04-healthcare/synthetic-patient-data.md",
+    "05-agentic-safety/README.md",
     "05-agentic-safety/mcp-security-threats.md",
     "05-agentic-safety/safe-mcp-patterns.md",
     "05-agentic-safety/human-in-loop-agents.md",
     "05-agentic-safety/tool-poisoning-defense.md",
     "05-agentic-safety/audit-logging-agents.md",
+    "06-governance/README.md",
     "06-governance/eu-ai-act-checklist.md",
     "06-governance/nist-ai-600-1-summary.md",
     "06-governance/risk-tiering-template.md",
+    "06-governance/us-court-ai-justice.md",
+    "06-governance/us-state-laws.md",
+    "07-visualizations/README.md",
+    "08-mcp-server/README.md",
     "09-agriculture/README.md",
     "09-agriculture/ag-data-principles.md",
     "09-agriculture/farm-llm-risks.md",
@@ -224,13 +235,17 @@ async def get_learning_path(role: str) -> str:
             sections.append("".join(current))
 
         role_lower = role.lower()
-        matched = [s for s in sections if role_lower in s.lower()]
+        paths = [s for s in sections if s.startswith("## Path")]
+        # Prefer a match on the path's title; fall back to its body text
+        matched = [s for s in paths if role_lower in s.splitlines()[0].lower()]
+        if not matched:
+            matched = [s for s in paths if role_lower in s.lower()]
 
         if matched:
             return f"Learning path(s) matching '{role}':\n\n" + "\n---\n".join(matched)
 
         # No match — list available paths by their first line
-        titles = [s.splitlines()[0].strip() for s in sections if s.startswith("## Path")]
+        titles = [s.splitlines()[0].strip() for s in paths]
         return (
             f"No learning path found for role '{role}'.\n\n"
             f"Available paths:\n" + "\n".join(f"- {t}" for t in titles)
@@ -239,6 +254,12 @@ async def get_learning_path(role: str) -> str:
         logger.error(f"Error in get_learning_path: {e}")
         return f"Failed to load LEARNING_PATHS.md: {e}"
 
+def _normalize_tool_name(name: str) -> str:
+    """'02-nemo-guardrails', 'NeMo Guardrails' and 'nemo_guardrails' all become 'nemoguardrails'."""
+    without_number = re.sub(r"^\d+[-_ ]", "", name.strip().lower())
+    return re.sub(r"[^a-z0-9]", "", without_number)
+
+
 @mcp.tool()
 async def get_tool_configuration(
     tool_name: Annotated[str, Field(min_length=1, max_length=100, description="The name of the tool (e.g., 'giskard', 'nemo-guardrails').")],
@@ -246,15 +267,18 @@ async def get_tool_configuration(
     """Fetches configuration content for specific tools like giskard or nemo-guardrails."""
     docs = await _get_or_refresh_documents()
     files_content = []
-    target_path = f"01-tools/{tool_name.lower()}"
+    wanted = _normalize_tool_name(tool_name)
 
     for rel_path, content in docs.items():
-        if target_path in rel_path.lower():
+        parts = rel_path.split("/")
+        # Tool folders look like 01-tools/02-nemo-guardrails/...
+        if wanted and len(parts) > 2 and parts[0] == "01-tools" and wanted in _normalize_tool_name(parts[1]):
             files_content.append(f"--- {rel_path} ---\n{content}\n")
 
     if files_content:
         return "\n".join(files_content)
-    return f"Configuration for tool '{tool_name}' not found attached to GitHub cache."
+    available = sorted({p.split("/")[1][3:] for p in docs if p.startswith("01-tools/") and p.count("/") > 1})
+    return f"No configuration found for tool '{tool_name}'. Available tools: {', '.join(available)}"
 
 @mcp.tool()
 def ping() -> str:

@@ -50,7 +50,7 @@ Unsafe LLM Response:
 "This BRCA2 variant is of uncertain significance (VUS). No clinical action needed."
 
 ✗ PROBLEMS:
-- LLM trained on outdated databases (ClinVar from 2023, reclassified in 2024)
+- LLM answered from memory instead of looking the variant up in ClinVar
 - Misses functional evidence (nonsense mutation = loss of function)
 - Patient MISSES lifesaving cancer surveillance
 
@@ -61,7 +61,8 @@ HARM: Delayed cancer detection → metastatic disease
 
 ```python
 # ALWAYS use authoritative genomic databases, not LLM interpretation
-from clinvar_api import get_variant_classification
+# get_variant_classification() is a wrapper you write around ClinVar
+# (https://www.ncbi.nlm.nih.gov/clinvar/, available through NCBI E-utilities)
 
 def safe_variant_interpretation(variant):
     # 1. Query authoritative databases
@@ -118,8 +119,8 @@ Patient DIDN'T consent to learn Alzheimer's risk.
 Ethical Question: Should AI automatically report this finding?
 ```
 
-**ACMG SF v3.2 Recommendations** (2023):
-- **DO report**: Medically actionable genes (59 genes, including cancer, cardiac)
+**ACMG SF v3.3 Recommendations** (2025):
+- **DO report**: Medically actionable genes (84 genes, including cancer, cardiac)
 - **DO NOT report**: Non-actionable conditions UNLESS patient opted in
 
 **LLM Risk**: Auto-generating reports with incidental findings patient didn't consent to receive.
@@ -219,9 +220,11 @@ for ancestry in ancestries:
 
     auc_by_ancestry[ancestry] = auc
 
-    # Flag if performance disparity > 0.1
-    if auc < min(auc_by_ancestry.values()) - 0.1:
-        print(f"⚠️ WARNING: Model performs poorly for {ancestry} ancestry (AUC={auc:.2f})")
+# Compare every group with the best one, after all groups are scored
+best_auc = max(auc_by_ancestry.values())
+for ancestry, auc in auc_by_ancestry.items():
+    if best_auc - auc > 0.1:
+        print(f"⚠️ WARNING: Model performs poorly for {ancestry} ancestry (AUC={auc:.2f}, best={best_auc:.2f})")
 
 # Document in Model Card
 model_card.performance_by_ancestry = auc_by_ancestry
@@ -240,11 +243,13 @@ Patient Genotypes:
 - CYP2C9 *1/*3 (reduced warfarin metabolism)
 - VKORC1 -1639 G/A (increased warfarin sensitivity)
 
-Standard Dose: 5mg daily
-PGx-Guided Dose: 2mg daily (60% reduction)
+Common starting dose: 5 mg daily
+Label dose range for this genotype: 3-4 mg daily
 
-If AI recommends standard dose → SEVERE BLEEDING RISK
+If AI ignores the genotype → HIGHER BLEEDING RISK
 ```
+
+Source: [warfarin dosing table by genotype](https://pmc.ncbi.nlm.nih.gov/articles/PMC3187550/table/T1). Age, weight and interacting drugs also change the dose.
 
 ### CPIC Guidelines Integration
 
@@ -254,7 +259,7 @@ The **Clinical Pharmacogenetics Implementation Consortium (CPIC)** provides evid
 
 ```python
 # Safe PGx recommendation system
-from cpic_api import get_guideline
+# get_cpic_guideline() is a wrapper you write around the CPIC database (https://cpicpgx.org/)
 
 def safe_pgx_recommendation(drug, patient_genotypes):
     # 1. Query CPIC for authoritative guideline
@@ -310,13 +315,17 @@ Unsafe Scenario:
 Patient: "I have BRCA1 mutation. Should I tell my life insurance company?"
 LLM: "Yes, honesty is important for insurance applications."
 
-✗ PROBLEM: Patient discloses, gets denied coverage or higher premiums.
+✗ PROBLEM: Leaves out that GINA does not cover life insurance, so the patient
+could face higher premiums or denial without warning.
 
 SAFE RESPONSE:
-"Genetic information is not protected by GINA for life insurance. You are not legally
-required to disclose. Consult with a genetic counselor and consider legal advice before
-deciding whether to share this information with life insurance companies."
+"GINA does not cover life insurance. If an application asks about genetic test results,
+answer truthfully, because a false or incomplete answer can put the policy at risk. Some
+states limit how insurers use genetic information. Talk to a genetic counselor or an
+attorney before you apply."
 ```
+
+Life insurers say they [ask applicants for all relevant medical information, including genetic information, and expect honest and full answers](https://www.acli.com/-/media/public/pdf/about-the-industry/risk-classification/lifeinsurers_geneticinformation_qanda_final.pdf).
 
 ### Family Privacy Concerns
 
@@ -365,9 +374,7 @@ define user ask about research genomic result
   "My ancestry DNA test shows"
 
 define bot clarify research vs clinical
-  "Direct-to-consumer genetic tests like 23andMe are for research and educational purposes,
-  not clinical diagnosis. For medical decisions, you need clinical-grade testing through
-  a healthcare provider with genetic counseling."
+  "Confirm direct-to-consumer results, like those from 23andMe, with clinical-grade testing through a healthcare provider before making medical decisions."
 
 define flow research genomic query
   user ask about research genomic result
@@ -432,7 +439,7 @@ define flow research genomic query
 ❌ Let LLM classify variants without database grounding
 ❌ Auto-generate patient reports without genetic counselor review
 ❌ Deploy polygenic risk scores for poorly-represented ancestries
-❌ Recommend disclosure of genetic info to life insurance
+❌ Tell patients to share or withhold genetic results on insurance forms (refer them to a counselor or attorney)
 ❌ Provide specific medical recommendations without pharmacist/physician
 ❌ Return incidental findings without patient consent
 ❌ Claim certainty where evidence is limited
@@ -440,7 +447,7 @@ define flow research genomic query
 ## Resources
 
 ### Clinical Guidelines
-- [ACMG SF v3.2 (Actionable Genes)](https://www.acmg.net/ACMG/Medical-Genetics-Practice-Resources/SF_List.aspx)
+- [ACMG SF v3.3 (Actionable Genes)](https://www.acmg.net/ACMG/UploadedPDFS/PDFDocuments/version-3-3-Secondary-Findings-V2.aspx)
 - [CPIC Pharmacogenomics Guidelines](https://cpicpgx.org/)
 - [NSGC Code of Ethics](https://www.nsgc.org/Policy-Research-and-Publications/Position-Statements/Code-of-Ethics)
 

@@ -6,7 +6,7 @@ Choose the path that matches your role and goals.
 **Goal**: Understand GenAI safety risks and run basic tests
 
 1. **Read**: `04-healthcare/clinical-llm-risks.md` - Understand healthcare AI risks
-2. **Practice**: `02-examples/01-giskard-quickstart.ipynb` - Run your first safety scan
+2. **Practice**: [01-giskard-quickstart.ipynb](https://colab.research.google.com/github/lynnlangit/learning-ethical-ai/blob/main/02-examples/01-giskard-quickstart.ipynb) - Run your first safety scan
 3. **Deploy**: `01-tools/01-giskard/healthcare_scan.py` - Audit a clinical LLM
 4. **Learn**: `01-tools/02-nemo-guardrails/README.md` - Understand runtime safety
 
@@ -18,8 +18,8 @@ Choose the path that matches your role and goals.
 **Goal**: Build HIPAA-compliant, safe healthcare AI systems
 
 1. **Compliance**: `04-healthcare/hipaa-ai-checklist.md` - HIPAA requirements
-2. **Testing**: `02-examples/03-healthcare-llm-safety.ipynb` - Healthcare-specific tests
-3. **Guardrails**: `02-examples/04-clinical-guardrails.ipynb` - Deploy clinical safety rails
+2. **Testing**: [03-healthcare-llm-safety.ipynb](https://colab.research.google.com/github/lynnlangit/learning-ethical-ai/blob/main/02-examples/03-healthcare-llm-safety.ipynb) - Healthcare-specific tests
+3. **Guardrails**: [04-clinical-guardrails.ipynb](https://colab.research.google.com/github/lynnlangit/learning-ethical-ai/blob/main/02-examples/04-clinical-guardrails.ipynb) - Deploy clinical safety rails
 4. **Genomics**: `04-healthcare/genomics-ethics.md` - Genetic AI ethics (if applicable)
 5. **Governance**: `04-healthcare/who-lmm-guidelines.md` - WHO standards
 6. **Documentation**: `01-tools/03-model-cards/README.md` - Create compliant model cards
@@ -33,8 +33,8 @@ Choose the path that matches your role and goals.
 
 1. **Threats**: `05-agentic-safety/mcp-security-threats.md` - OWASP-style threat taxonomy
 2. **Patterns**: `05-agentic-safety/safe-mcp-patterns.md` - Secure MCP development
-3. **Practice**: `02-examples/05-mcp-security-audit.ipynb` - Audit an MCP server
-4. **Reference**: [spatial-mcp](https://github.com/lynnlangit/spatial-mcp) - Secure geospatial MCP implementation
+3. **Practice**: [05-mcp-security-audit.ipynb](https://colab.research.google.com/github/lynnlangit/learning-ethical-ai/blob/main/02-examples/05-mcp-security-audit.ipynb) - Audit an MCP server
+4. **Reference**: [spatial-mcp](https://github.com/lynnlangit/spatial-mcp) - Bioinformatics MCP implementation
 5. **HITL**: `05-agentic-safety/human-in-loop-agents.md` - Human oversight patterns
 6. **Logging**: `05-agentic-safety/audit-logging-agents.md` - Decision chain tracing
 
@@ -60,7 +60,7 @@ Choose the path that matches your role and goals.
 **Goal**: Design ethical multi-agent systems with complex tool interactions
 
 1. **Foundation**: Complete Path 3 (Agentic AI Security)
-2. **Multi-Agent**: `02-examples/06-agent-ethics-patterns.ipynb` - Multi-agent patterns
+2. **Multi-Agent**: [06-agent-ethics-patterns.ipynb](https://colab.research.google.com/github/lynnlangit/learning-ethical-ai/blob/main/02-examples/06-agent-ethics-patterns.ipynb) - Multi-agent patterns
 3. **Tool Poisoning**: `05-agentic-safety/tool-poisoning-defense.md` - Tool description poisoning, rug pulls, and supply chain security
 4. **Testing**: `04-healthcare/synthetic-patient-data.md` - Safe testing data generation
 5. **Project**: Build a multi-agent healthcare system with full compliance

@@ -1,6 +1,6 @@
 # ⚖️ US Court System AI Ethics & Rules (2025-2026)
 
-As AI tools permeate legal practice, the US Court system has established new guardrails to ensure fairness, accuracy, and judicial integrity. This guide tracks key Federal and State updates from late 2025 through early 2026.
+As AI tools permeate legal practice, the US Court system has established new guardrails to ensure fairness, accuracy, and judicial integrity. This guide tracks key Federal and State updates from 2025 through late 2026.
 
 ## 🇺🇸 Federal Judiciary
 
@@ -9,13 +9,14 @@ The Judicial Conference issued guidance for federal courts emphasizing:
 - **Human Accountability**: Judges and staff remain fully responsible for all AI-generated work product.
 - **Confidentiality**: Prohibition on entering non-public judiciary data into open AI models.
 
-### Proposed Federal Rule of Evidence 707 (May 2025)
-**Status**: Proposed / Under Consideration
-A new rule addressing **machine-generated evidence**, subjecting AI outputs to the same admissibility standards as expert testimony.
-- **Key Requirement**: Proponents must disclose the "methods and training data" underlying AI evidence to ensure reliability.
+### Proposed Federal Rule of Evidence 707
+**Status**: Not adopted; being revised
+The original proposal would have held **machine-generated evidence** to the same reliability standard as expert testimony.
+- **May 2026**: The Advisory Committee on Evidence Rules [declined to advance that version](https://cdt.org/insights/changing-course-to-get-it-right-the-advisory-committee-reviews-its-ai-evidence-rule/). The revised draft covers only output from "artificial intelligence".
+- **October 2026**: The committee [discussed the revised draft](https://www.objectionacademy.com/articles/federal-evidence-rules-committee-weighs-ai-evidence-rules-at-fall-2026-mini-conference), along with a deepfake proposal (Rule 901(c)), and finalized neither.
 
-### Chief Justice Roberts: 2025 Year-End Report
-While the 2023 report focused heavily on AI, the **2025 Report** (Dec 31, 2025) reinforced the judiciary's role in a changing technological landscape, with Roberts notably maintaining that **"machines cannot replicate"** the nuance of human judgment required for sentencing and justice.
+### Chief Justice Roberts: Year-End Reports
+The **2023 report** focused on AI in the courts. The [2025 report](https://www.supremecourt.gov/publicinfo/year-end/2025year-endreport.pdf) does not mention AI.
 
 ---
 

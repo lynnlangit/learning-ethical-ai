@@ -1,4 +1,4 @@
-# 🇺🇸 US State AI Laws (2025–2026)
+# 🇺🇸 US State AI Laws (2025–2027)
 
 While Federal AI regulation remains in flux, US states have enacted significant legislation targeting "frontier" models, healthcare AI, and consumer transparency.
 
@@ -13,9 +13,9 @@ While Federal AI regulation remains in flux, US states have enacted significant 
 - **Cybersecurity**: Implementation of robust cybersecurity practices to prevent model theft or unauthorized access.
 
 > [!NOTE]
-> See also **AB 853 (AI Transparency Act)**: Requires detection tools for GenAI systems with >1M users by Aug 2026.
+> See also **SB 942 as amended by AB 853 (AI Transparency Act)**: Requires detection tools for GenAI systems with >1M users by Aug 2026.
 
-**Source**: [SB 53 Text (California Legislative Information)](https://leginfo.legislature.ca.gov/faces/billNavClient.xhtml?bill_id=202320240SB53)
+**Source**: [SB 53 Text (California Legislative Information)](https://leginfo.legislature.ca.gov/faces/billNavClient.xhtml?bill_id=202520260SB53)
 
 ---
 
@@ -36,17 +36,33 @@ While Federal AI regulation remains in flux, US states have enacted significant 
 
 ## 🌾 Illinois: Human Rights Act Amendments
 
-**Status**: Enacted 2025  
+**Status**: Signed Aug 9, 2024 (HB 3773) | **Effective**: Jan 1, 2026  
 **Scope**: AI in employment and hiring decisions.
 
 ### Key Updates
 - **Algorithmic Bias**: Explicitly treats algorithmic discrimination in hiring/promotion as a civil rights violation.
-- **Notification**: Employers must notify applicants if AI is used to screen or rank warnings.
+- **Notification**: Employers must notify applicants and employees when AI is used in decisions such as hiring, promotion or discharge.
+
+**Source**: [DLA Piper summary of HB 3773](https://www.dlapiper.com/en/insights/publications/2024/08/illinois-becomes-second-state-to-enact-ai-law-for-employers)
+
+---
+
+## 🏔️ Colorado: Automated Decision-Making Law (SB 26-189)
+
+**Status**: Signed May 14, 2026 (replaces the 2024 Colorado AI Act) | **Effective**: Jan 1, 2027  
+**Scope**: Automated tools that materially influence decisions in employment, education, housing, lending, insurance, health care or essential government services.
+
+### Key Obligations
+- **Notice**: Deployers tell consumers before the tool is used.
+- **Adverse Outcomes**: Deployers explain the tool's role and offer meaningful human review.
+- **Documentation**: Developers give deployers intended uses, limitations, risks and training data information.
+
+**Source**: [DLA Piper summary of SB 26-189](https://www.dlapiper.com/en-us/insights/publications/2026/05/colorado-pulls-back-on-ai-regulation)
 
 ---
 
 ## 🗺️ Compliance Strategy for 2026
 
-1.  **Transparency First**: Default to disclosing AI usage to users (CA & TX requirement).
+1.  **Transparency First**: Default to disclosing AI usage to users (CA, CO & TX requirement).
 2.  **Safety Documentation**: If building foundation models, prepare public safety frameworks (CA requirement).
-3.  **No "Black Box" Hiring**: Audit employment algorithms for bias (IL requirement).
+3.  **No "Black Box" Hiring**: Audit employment algorithms for bias (IL and CO liability).

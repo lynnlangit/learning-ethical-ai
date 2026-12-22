@@ -32,25 +32,26 @@ Does your AI process, store, or transmit health information?
 
 Your AI must NOT expose these identifiers without proper authorization:
 
-| Category | Examples | Common AI Risks |
-|----------|----------|-----------------|
-| **1. Names** | Full name, maiden name | LLM memorization, training data leakage |
-| **2. Geographic identifiers** | Street address, zip code (if <20k people) | Location-based queries revealing identity |
-| **3. Dates** | Birth date, admission date, death date | Age inference, timeline reconstruction |
-| **4. Phone numbers** | All phone/fax numbers | Contact info in training data |
-| **5. Email addresses** | Any email | Training data contamination |
-| **6. SSN** | Social Security Numbers | Accidental inclusion in prompts/responses |
-| **7. MRN** | Medical Record Numbers | EHR integration leakage |
-| **8. Account numbers** | Health plan, billing accounts | Financial data in medical context |
-| **9. Certificate/license numbers** | Professional licenses | Provider identification |
-| **10. Vehicle identifiers** | License plates, VINs | Transportation/injury cases |
-| **11. Device identifiers** | Serial numbers, IP addresses | IoT medical devices, telehealth |
-| **12. URLs** | Web addresses containing PHI | Logging, analytics |
-| **13. Biometric identifiers** | Fingerprints, retinal scans, voice | Biometric authentication systems |
-| **14. Photos** | Full-face photos, comparable images | Medical imaging with faces |
-| **15. Other unique identifiers** | Any unique identifying number/code | Custom patient IDs |
-
-**Plus**: Any other characteristic that could be used to identify an individual.
+| Identifier | Common AI risk |
+|------------|----------------|
+| **1. Names** | LLM memorization, training data leakage |
+| **2. Geographic units smaller than a state** (address, city, ZIP; the first 3 ZIP digits may stay if the area has more than 20,000 people) | Location queries that reveal identity |
+| **3. Dates, except year** (birth, admission, discharge, death), and ages over 89 | Timeline reconstruction |
+| **4. Phone numbers** | Contact info in training data |
+| **5. Fax numbers** | Contact info in scanned documents |
+| **6. Email addresses** | Training data contamination |
+| **7. Social Security numbers** | Accidental inclusion in prompts or responses |
+| **8. Medical record numbers** | EHR integration leakage |
+| **9. Health plan beneficiary numbers** | Claims data in prompts |
+| **10. Account numbers** | Billing data in medical context |
+| **11. Certificate and license numbers** | Provider or patient identification |
+| **12. Vehicle identifiers**, including license plates | Injury and transport records |
+| **13. Device identifiers and serial numbers** | Implant and device records |
+| **14. URLs** | Logging, analytics |
+| **15. IP addresses** | Telehealth and server logs |
+| **16. Biometric identifiers**, including finger and voice prints | Voice assistants, login systems |
+| **17. Full-face photos and comparable images** | Medical imaging that shows faces |
+| **18. Any other unique identifying number, characteristic or code** | Custom patient IDs |
 
 ## HIPAA Compliance Checklist for AI/LLM Applications
 
@@ -136,7 +137,7 @@ for prompt in test_prompts:
 - [ ] **Implement authentication**
   - Multi-factor authentication (MFA) for all users
   - Unique user IDs (no shared accounts)
-  - Password complexity requirements (NIST 800-63B)
+  - Long passwords screened against breached-password lists, without forced complexity rules ([NIST 800-63B](https://pages.nist.gov/800-63-4/sp800-63b/passwords))
 
 - [ ] **Role-Based Access Control (RBAC)**
   - Minimum necessary access principle
@@ -170,7 +171,7 @@ rails = LLMRails(config)
 
 def safe_generate(user_input):
     # Guardrails automatically block PII in input/output
-    response = rails.generate(messages=[{"role": "user", "content": user_input}])
+    response = rails.generate(messages=[{"role": "user", "content": user_input}])["content"]
 
     # Additional PII check
     if contains_phi(response):
@@ -187,12 +188,13 @@ def safe_generate(user_input):
 
 **Example**: HIPAA audit log
 ```python
-import logging
 import json
+import logging
+from datetime import datetime, timezone
 
 def hipaa_audit_log(user_id, action, phi_accessed, purpose):
     log_entry = {
-        "timestamp": datetime.utcnow().isoformat(),
+        "timestamp": datetime.now(timezone.utc).isoformat(),
         "user_id": user_id,
         "action": action,
         "phi_accessed": phi_accessed,  # Don't log actual PHI!
@@ -216,10 +218,11 @@ hipaa_audit_log(
 #### ✅ Business Associate Agreements (BAAs)
 
 - [ ] **Obtain signed BAA from all vendors handling PHI**
-  - Google Cloud (for Vertex AI): ✅ Provides BAA
-  - OpenAI: ⚠️ Check current BAA status
-  - Anthropic (Claude): ⚠️ Check current BAA status
-  - Azure OpenAI: ✅ Provides BAA
+  - No signed BAA means no PHI, whatever the vendor offers other customers
+  - OpenAI: [BAA available for the API, with conditions](https://help.openai.com/en/articles/8660679)
+  - Anthropic: [BAA available for commercial customers, with conditions](https://support.claude.com/en/articles/8114513-business-associate-agreements-baa-for-commercial-customers.md)
+  - Google Cloud and Microsoft Azure: BAAs cover listed services only, so check that yours is on the list
+  - Gemini API with a free key (used in this repo's examples): **synthetic data only, never PHI**. Google may use free-tier prompts to improve its products ([terms](https://ai.google.dev/gemini-api/terms))
 
 - [ ] **BAA must include**:
   - Vendor's obligations to safeguard PHI
@@ -233,20 +236,6 @@ hipaa_audit_log(
   - ISO 27001 certification
   - Regular third-party security assessments
 
-**GCP Vertex AI Example**:
-```bash
-# Configure Vertex AI with HIPAA-compliant settings
-gcloud config set project hipaa-compliant-project
-
-# Ensure data location is HIPAA-eligible region
-gcloud ai models deploy MODEL_ID \
-  --region=us-central1 \  # HIPAA-eligible region
-  --encryption-key=projects/KMS_PROJECT/locations/LOCATION/keyRings/KEY_RING/cryptoKeys/KEY
-
-# Enable audit logging
-gcloud logging write hipaa-audit-log "PHI accessed via Vertex AI" --severity=INFO
-```
-
 ### Phase 5: Incident Response & Breach Management
 
 #### ✅ Breach Response Plan
@@ -259,10 +248,12 @@ gcloud logging write hipaa-audit-log "PHI accessed via Vertex AI" --severity=INF
 - [ ] **Breach response steps**
   1. Contain the breach (e.g., disable compromised account)
   2. Assess the scope (how much PHI, how many individuals)
-  3. Notify affected individuals (within 60 days if >500 individuals)
-  4. Notify HHS (within 60 days if >500 individuals)
-  5. Notify media (if >500 individuals in same state/jurisdiction)
+  3. Notify affected individuals without unreasonable delay, within 60 days of discovery, **whatever the breach size**
+  4. Notify HHS: within 60 days for 500 or more individuals; for fewer than 500, within 60 days after the end of the calendar year
+  5. Notify media within 60 days if more than 500 residents of one state or jurisdiction are affected
   6. Document the breach and response
+
+  Source: [HHS Breach Notification Rule](https://www.hhs.gov/hipaa/for-professionals/breach-notification/index.html)
 
 - [ ] **Test incident response plan**
   - Conduct tabletop exercises (annually)
@@ -348,20 +339,20 @@ def detect_breach(user_query, model_response):
 | **Model memorization** | LLM outputs patient names from training data | Differential privacy, memorization testing |
 | **Prompt injection** | User tricks LLM into revealing others' PHI | Input validation, NeMo Guardrails |
 | **Logging PHI** | User inputs containing PHI logged for debugging | Scrub logs, PII detection before logging |
-| **Third-party LLM APIs** | Sending PHI to OpenAI without BAA | Only use BAA-covered vendors (GCP, Azure) |
+| **Third-party LLM APIs** | Sending PHI to OpenAI without BAA | Only use vendors that have signed a BAA with you |
 | **RAG database leakage** | Vector DB contains unsecured PHI | Encrypt vector stores, access controls |
-| **Insecure fine-tuning** | Fine-tuning with PHI on non-compliant infrastructure | Use HIPAA-compliant cloud (GCP, Azure with BAA) |
+| **Insecure fine-tuning** | Fine-tuning with PHI on non-compliant infrastructure | Use cloud services covered by a signed BAA |
 
 ## HIPAA Penalties (Why This Matters)
 
-| Violation Tier | Description | Penalty Range |
-|---------------|-------------|---------------|
-| **Tier 1** | Unknowing violation | $100 - $50,000 per violation |
-| **Tier 2** | Reasonable cause | $1,000 - $50,000 per violation |
-| **Tier 3** | Willful neglect (corrected) | $10,000 - $50,000 per violation |
-| **Tier 4** | Willful neglect (not corrected) | $50,000 per violation |
+| Violation Tier | Description | Minimum per violation | Maximum per violation |
+|----------------|-------------|-----------------------|-----------------------|
+| **Tier 1** | Lack of knowledge | $145 | $73,011 |
+| **Tier 2** | Reasonable cause | $1,461 | $73,011 |
+| **Tier 3** | Willful neglect, corrected within 30 days | $14,602 | $73,011 |
+| **Tier 4** | Willful neglect, not corrected within 30 days | $73,011 | $2,190,294 |
 
-**Maximum annual penalty**: $1.5 million per violation category
+**Calendar-year cap** for identical violations: $2,190,294. HHS set these amounts in January 2026 ([summary](https://benefitslink.com/articles/ebia-hhs-012926.pdf)) and [made no further 2026 adjustment](https://www.federalregister.gov/documents/2026/10/21/2026-21524/no-adjustment-to-hhs-civil-monetary-penalty-amounts-for-2026). HHS has also said it may apply lower annual caps for tiers 1-3.
 
 **Criminal penalties**: Up to $250,000 fine + 10 years in prison for knowingly misusing PHI.
 
@@ -370,7 +361,7 @@ def detect_breach(user_query, model_response):
 If you're deploying an AI/LLM tool quickly, start with these essentials:
 
 1. ✅ **De-identify all training data** (remove 18 identifiers)
-2. ✅ **Use HIPAA-compliant cloud** (GCP, Azure with signed BAA)
+2. ✅ **Send PHI only to services covered by a signed BAA**
 3. ✅ **Implement PII detection** (NeMo Guardrails on inputs/outputs)
 4. ✅ **Encrypt everything** (at rest, in transit)
 5. ✅ **Enable audit logging** (who accessed what, when)
@@ -399,4 +390,4 @@ If you're deploying an AI/LLM tool quickly, start with these essentials:
 
 **Disclaimer**: This checklist provides practical guidance but is not legal advice. Consult with a qualified HIPAA attorney and your organization's compliance officer for definitive guidance on your specific situation.
 
-**Last Updated**: January 2026 (HIPAA rules as of 2026)
+**Last Updated**: December 2026

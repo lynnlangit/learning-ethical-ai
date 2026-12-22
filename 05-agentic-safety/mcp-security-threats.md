@@ -9,7 +9,7 @@ The **Model Context Protocol (MCP)** is an open protocol developed by Anthropic 
 - **Tools**: Functions the AI can invoke (search, calculations, data manipulation)
 - **Prompts**: Pre-configured instructions for specific tasks
 
-**Reference Implementation**: See [spatial-mcp](https://github.com/lynnlangit/spatial-mcp) for geospatial data MCP server example.
+**Reference Implementation**: See [spatial-mcp](https://github.com/lynnlangit/spatial-mcp) for a bioinformatics MCP server example.
 
 ## MCP Security Threat Model
 
@@ -32,7 +32,7 @@ The **Model Context Protocol (MCP)** is an open protocol developed by Anthropic 
 └──────────────────────────────────────────────────────────┘
 ```
 
-## MCP Security Top 12 (2026)
+## Top 11 MCP Security Threats (2026)
 
 ### MCP-01: Malicious Prompt Injection → Tool Abuse
 
@@ -462,7 +462,7 @@ async def delete_patient_record(patient_id, user_context):
         action="delete_patient_record",
         user=user_context.user_id,
         patient=patient_id,
-        timestamp=datetime.utcnow()
+        timestamp=datetime.now(timezone.utc)
     )
 
     database.delete(patient_id)
@@ -475,7 +475,7 @@ async def delete_patient_record(patient_id, user_context):
 - **Granular permissions**: Role-based access control (RBAC)
 - **Audit logging**: Record all privileged operations
 
-See `../02-examples/05-mcp-security-audit.ipynb` for full authentication example.
+See [05-mcp-security-audit.ipynb](https://colab.research.google.com/github/lynnlangit/learning-ethical-ai/blob/main/02-examples/05-mcp-security-audit.ipynb) for full authentication example.
 
 ### MCP-08: Insufficient Logging & Monitoring
 
@@ -498,7 +498,7 @@ def log_mcp_tool_call(
     success: bool
 ):
     log_entry = {
-        "timestamp": datetime.utcnow().isoformat(),
+        "timestamp": datetime.now(timezone.utc).isoformat(),
         "event_type": "mcp_tool_call",
         "tool": tool_name,
         "user": user_id,
@@ -619,21 +619,20 @@ def read_file(filename: str):
 **Mitigation**:
 ```python
 # ✅ GOOD: Path validation and sandboxing
-import os
 from pathlib import Path
 
 ALLOWED_DIRECTORY = "/var/app/user_files"
 
 @mcp.tool("read_file")
 def read_file(filename: str):
-    # Resolve to absolute path
-    requested_path = Path(filename).resolve()
-
-    # Check if within allowed directory
+    # Resolve relative to the allowed directory (this also follows symlinks)
     allowed_path = Path(ALLOWED_DIRECTORY).resolve()
+    requested_path = (allowed_path / filename).resolve()
 
-    if not str(requested_path).startswith(str(allowed_path)):
-        raise SecurityError(
+    # Compare path parts, not strings: startswith() would also accept
+    # a sibling folder such as /var/app/user_files_secret
+    if not requested_path.is_relative_to(allowed_path):
+        raise PermissionError(
             f"Path traversal detected: {filename} is outside allowed directory"
         )
 
@@ -690,7 +689,7 @@ Before deploying an MCP server in production:
 
 ### MCP Security
 - [Safe-MCP Principles (OpenSSF)](./safe-mcp-patterns.md)
-- [MCP Security Audit Example](../02-examples/05-mcp-security-audit.ipynb)
+- [MCP Security Audit Example](https://colab.research.google.com/github/lynnlangit/learning-ethical-ai/blob/main/02-examples/05-mcp-security-audit.ipynb)
 - [spatial-mcp Reference Implementation](https://github.com/lynnlangit/spatial-mcp)
 
 ### Agentic AI Security

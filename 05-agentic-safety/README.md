@@ -4,10 +4,10 @@ With the rise of the **Model Context Protocol (MCP)** and multi-agent systems, "
 
 ## MCP Security Resources
 
-- **Threat Taxonomy**: [mcp-security-threats.md](mcp-security-threats.md) - OWASP-style threat model (Top 12)
+- **Threat Taxonomy**: [mcp-security-threats.md](mcp-security-threats.md) - OWASP-style threat model (11 threats)
 - **Secure Patterns**: [safe-mcp-patterns.md](safe-mcp-patterns.md) - OpenSSF guidelines
-- **Reference Implementation**: [spatial-mcp](https://github.com/lynnlangit/spatial-mcp) - Secure geospatial MCP server
-- **Security Audit**: [../02-examples/05-mcp-security-audit.ipynb](../02-examples/05-mcp-security-audit.ipynb)
+- **Reference Implementation**: [spatial-mcp](https://github.com/lynnlangit/spatial-mcp) - Bioinformatics MCP servers
+- **Security Audit**: [05-mcp-security-audit.ipynb](https://colab.research.google.com/github/lynnlangit/learning-ethical-ai/blob/main/02-examples/05-mcp-security-audit.ipynb)
 
 ## 🎮 Interactive Learning
 - **[MCP Threat Simulator](https://lynnlangit.github.io/learning-ethical-ai/07-visualizations/mcp-threat-sim.html)**: Step through five attacks, including tool poisoning, rug pulls, and tool shadowing, and see which defenses stop each one.

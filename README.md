@@ -4,7 +4,7 @@
 
 [![Last Updated](https://img.shields.io/badge/Last%20Updated-December%202026-blue)](https://github.com/lynnlangit/learning-ethical-ai)
 [![Python](https://img.shields.io/badge/Python-3.12+-green)](https://www.python.org/)
-[![License](https://img.shields.io/badge/License-MIT-yellow)](LICENSE)
+[![License](https://img.shields.io/badge/License-Apache_2.0-blue)](LICENSE)
 [![Gemini API](https://img.shields.io/badge/LLM-Gemini%20API-orange)](https://ai.google.dev/gemini-api/docs)
 
 Study resources and working examples for developers building safe, responsible AI in the **generative and agentic era**, with a focus on healthcare. New here? Pick a role-based path in **[LEARNING_PATHS.md](LEARNING_PATHS.md)**.
@@ -14,7 +14,7 @@ Study resources and working examples for developers building safe, responsible A
 | Folder | What you'll find |
 |--------|------------------|
 | [01-tools](01-tools/README.md) | Giskard, NeMo Guardrails, Model Cards, Llama Guard: setup and comparison |
-| [02-examples](02-examples/README.md) | Six Jupyter notebooks, from a first safety scan to agent ethics patterns |
+| [02-examples](02-examples/README.md) | Six Colab notebooks, from a first safety scan to agent ethics patterns |
 | [03-papers](03-papers/README.md) | Curated research papers |
 | [04-healthcare](04-healthcare/README.md) | Clinical LLM risks, HIPAA, genomics, WHO guidance, synthetic data |
 | [05-agentic-safety](05-agentic-safety/README.md) | MCP threats, Safe-MCP patterns, human-in-the-loop, tool poisoning, audit logging |
@@ -25,19 +25,13 @@ Study resources and working examples for developers building safe, responsible A
 
 ## 🚀 Quick Start
 
-```bash
-git clone https://github.com/lynnlangit/learning-ethical-ai.git
-cd learning-ethical-ai/02-examples
-pip install -r requirements.txt
+The notebooks run in your browser with Google Colab. There is nothing to install.
 
-# The examples call Gemini with a free API key (no GCP project needed)
-# Get one at https://aistudio.google.com/apikey
-export GEMINI_API_KEY="your-api-key"
+1. Get a free Gemini API key from [Google AI Studio](https://aistudio.google.com/apikey).
+2. Open the [first notebook in Colab](https://colab.research.google.com/github/lynnlangit/learning-ethical-ai/blob/main/02-examples/01-giskard-quickstart.ipynb).
+3. Save the key in Colab's **Secrets** (key icon, left sidebar) as `GEMINI_API_KEY`, then run the cells.
 
-jupyter notebook   # start with 01-giskard-quickstart.ipynb
-```
-
-Have a Google Cloud project? Vertex AI still works as an option. See [01-tools](01-tools/README.md#quick-start-guide).
+All six notebooks, and how to run them on your own computer, are in [02-examples](02-examples/README.md).
 
 ## ✅ Ethics-by-Design Checklist
 
@@ -61,6 +55,6 @@ Add this repo as a GitHub source in [NotebookLM](https://notebooklm.google.com/)
 
 ## 🤝 Contributing and License
 
-Contributions are welcome; see [CONTRIBUTING.md](CONTRIBUTING.md). MIT licensed; see [LICENSE](LICENSE).
+Contributions are welcome; see [CONTRIBUTING.md](CONTRIBUTING.md). Licensed under Apache 2.0; see [LICENSE](LICENSE).
 
 **Author:** [Lynn Langit](https://github.com/lynnlangit), healthcare AI ethics, cloud architecture and precision medicine.

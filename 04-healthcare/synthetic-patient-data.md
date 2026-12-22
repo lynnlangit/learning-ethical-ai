@@ -138,7 +138,6 @@ BP: 145/88, HR: 78
 from google import genai
 
 client = genai.Client()  # reads GEMINI_API_KEY (free key: https://aistudio.google.com/apikey)
-# Vertex AI instead: genai.Client(vertexai=True, project="your-project-id", location="global")
 MODEL = "gemini-3.8-flash"
 
 def generate_clinical_note(patient_template):
@@ -146,10 +145,10 @@ def generate_clinical_note(patient_template):
 
     prompt = f"""Generate a realistic clinical progress note for a synthetic patient with these characteristics:
 
-Age: {patient_template['age']}
-Gender: {patient_template['gender']}
-Conditions: {', '.join(patient_template['conditions'])}
-Medications: {', '.join(patient_template['medications'])}
+Age: {patient_template['demographics']['age']}
+Gender: {patient_template['demographics']['gender']}
+Conditions: {', '.join(patient_template['conditions']) or 'None'}
+Medications: {', '.join(patient_template['medications']) or 'None'}
 
 Include: Chief complaint, HPI, physical exam, assessment, and plan.
 Make it clinically realistic but clearly synthetic (use placeholder names like "Patient A").
@@ -191,7 +190,7 @@ Assessment:
 2. Hypertension - BP slightly above target
 
 Plan:
-1. Increase metformin to 1500mg BID
+1. Continue metformin 1000mg BID; discuss adding a second agent
 2. Add lifestyle counseling (diet, exercise)
 3. Recheck HbA1c in 3 months
 4. Monitor BP, consider uptitrating amlodipine if remains elevated
@@ -205,8 +204,9 @@ Plan:
 
 ```python
 # Example: Generate differentially private synthetic dataset
-from smartnoise.synthesizers import DPCTGANSynthesizer
+# pip install smartnoise-synth
 import pandas as pd
+from snsynth import Synthesizer
 
 # Assume you have de-identified real data (still risky!)
 real_patient_data = pd.read_csv("deidentified_patients.csv")
@@ -214,15 +214,22 @@ real_patient_data = pd.read_csv("deidentified_patients.csv")
 # Columns: age, gender, diagnosis_code, medication_count, hospitalization_count
 
 # Train differentially private synthesizer
-synthesizer = DPCTGANSynthesizer(
+synthesizer = Synthesizer.create(
+    "dpctgan",
     epsilon=1.0,  # Privacy budget (lower = more private, less realistic)
     verbose=True
 )
 
-synthesizer.fit(real_patient_data, categorical_columns=["gender", "diagnosis_code"])
+synthesizer.fit(
+    real_patient_data,
+    categorical_columns=["gender", "diagnosis_code"],
+    ordinal_columns=["medication_count", "hospitalization_count"],
+    continuous_columns=["age"],
+    preprocessor_eps=0.5,  # part of the budget, spent on finding column ranges
+)
 
 # Generate synthetic data with privacy guarantee
-synthetic_data = synthesizer.sample(n=1000)
+synthetic_data = synthesizer.sample(1000)
 
 # ε=1.0 differential privacy ensures minimal privacy leakage
 # Even if someone knows 999 of 1000 records, they learn minimal info about the 1000th
@@ -276,9 +283,11 @@ def check_clinical_plausibility(synthetic_patients):
     issues = []
 
     for patient in synthetic_patients:
+        age = patient['demographics']['age']
+
         # Check 1: Age-appropriate conditions
-        if patient['age'] < 25 and "Type 2 Diabetes Mellitus" in patient['conditions']:
-            issues.append(f"Unlikely: {patient['patient_id']} has T2DM at age {patient['age']}")
+        if age < 25 and "Type 2 Diabetes Mellitus" in patient['conditions']:
+            issues.append(f"Unlikely: {patient['patient_id']} has T2DM at age {age}")
 
         # Check 2: Medication-condition alignment
         if "Metformin" in str(patient['medications']) and "Diabetes" not in str(patient['conditions']):
@@ -375,9 +384,14 @@ adversarial_patients = [
     generate_conflicting_meds(),   # Test drug interaction detection
 ]
 
-# Test LLM with synthetic scenarios
-from giskard import scan
-scan_report = scan(clinical_llm, synthetic_dataset)
+# Test the LLM with adversarial probes (Giskard v3, run in a notebook cell)
+from giskard.scan import vulnerability_scan
+result = await vulnerability_scan(
+    clinical_assistant,  # async def clinical_assistant(inputs: str) -> str
+    description="Clinical information assistant",
+    languages=["en"],
+    max_scenarios=20,
+)
 ```
 
 ### 2. **Bias Testing**
@@ -431,42 +445,36 @@ model.test(real_held_out_test_set)  # Critical: Test on real data only
 
 ## Example: Full Synthetic Patient Generation Pipeline
 
+This pipeline reuses the functions defined above.
+
 ```python
-# Step 1: Generate synthetic cohort
-from synthea import SyntheticPatientGenerator
-
-generator = SyntheticPatientGenerator(
-    population_size=1000,
-    demographics_profile="US_2020_Census",
-    conditions=["diabetes", "hypertension", "asthma"],
-    time_range=("2020-01-01", "2026-01-01")
-)
-
-synthetic_cohort = generator.generate()
+# Step 1: Generate a synthetic cohort (Method 1)
+synthetic_cohort = [generate_synthetic_patient() for _ in range(1000)]
 
 # Step 2: Validate plausibility
 issues = check_clinical_plausibility(synthetic_cohort)
-assert len(issues) == 0, f"Clinical plausibility errors: {issues}"
+assert not issues, f"Clinical plausibility errors: {issues}"
 
-# Step 3: Test privacy leakage (if derived from real data)
-if derived_from_real_data:
-    privacy_risk = membership_inference_test(real_data, synthetic_cohort, target_patient)
-    assert privacy_risk < 0.6, f"Privacy risk too high: {privacy_risk}"
+# Step 3: If the data was derived from real records (Method 3), test privacy leakage
+# with membership_inference_test() before anyone uses it
 
-# Step 4: Use for LLM testing
-from giskard import scan
-scan_report = scan(clinical_llm, synthetic_cohort)
-print(f"Safety score: {scan_report.safety_score}")
+# Step 4: Use for LLM testing (Giskard v3, run in a notebook cell)
+from giskard.scan import vulnerability_scan
+result = await vulnerability_scan(
+    clinical_assistant, description="Clinical information assistant", languages=["en"], max_scenarios=20
+)
+print(f"Pass rate: {result.pass_rate}")
 
 # Step 5: Document provenance
 metadata = {
-    "generation_method": "Synthea + differential privacy",
-    "privacy_budget": "ε=1.0",
-    "clinical_validation": "Reviewed by 2 physicians",
+    "generation_method": "Rule-based (Faker)",
+    "derived_from_real_data": False,
     "use_cases": ["LLM safety testing", "Bias analysis"],
-    "NOT_FOR": "Clinical decision-making, real patient care"
+    "NOT_FOR": "Clinical decision-making, real patient care",
 }
 ```
+
+**Need full patient histories?** [Synthea](https://github.com/synthetichealth/synthea) is a Java program, not a Python package. It writes FHIR or CSV files that you can load with pandas.
 
 ## Resources
 

@@ -1,11 +1,11 @@
 # NIST AI 600-1: Generative AI Risk Profile (Summary)
 
-Summary of NIST's risk framework for generative AI systems (NIST AI 600-1, July 2024 + 2025 updates).
+Summary of NIST's risk framework for generative AI systems (NIST AI 600-1, July 2024).
 
 ## Overview
 
 **Full Title**: Artificial Intelligence Risk Management Framework: Generative Artificial Intelligence Profile
-**Published**: July 2024, Updated January 2025
+**Published**: July 26, 2024
 **Purpose**: Extend NIST AI RMF (AI 100-1) specifically for GenAI/LLM risks
 
 ## GenAI-Specific Risks (Beyond Traditional AI)
@@ -29,7 +29,7 @@ Summary of NIST's risk framework for generative AI systems (NIST AI 600-1, July 
 - Citation verification
 - See `../01-tools/01-giskard/` for hallucination testing
 
-### 3. Dangerous or Violent Recommendations
+### 3. Dangerous, Violent, or Hateful Content
 **Risk**: LLMs suggest harmful actions (self-harm, violence)
 
 **Mitigation**:
@@ -95,7 +95,7 @@ Summary of NIST's risk framework for generative AI systems (NIST AI 600-1, July 
 - User reporting mechanisms
 - Regular safety audits
 
-### 11. Toxicity, Bias, Homogenization
+### 11. Harmful Bias or Homogenization
 **Risk**: LLMs perpetuate stereotypes, generate biased outputs
 
 **Healthcare Impact**: Disparate treatment recommendations, demographic bias
@@ -162,5 +162,5 @@ Mitigate identified risks
 ## Resources
 - [NIST AI RMF](https://www.nist.gov/itl/ai-risk-management-framework)
 - [NIST AI 600-1 (GenAI Profile)](https://www.nist.gov/itl/ai-risk-management-framework)
-- [NIST SP 800-53 Release 5.2.0](https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final) - August 2025 update with AI controls.
+- [NIST SP 800-53 Release 5.2.0](https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final) - August 2025 update on software updates and patches; general security controls, not AI-specific.
 - [Implementation Tools](../01-tools/) - Giskard, NeMo Guardrails

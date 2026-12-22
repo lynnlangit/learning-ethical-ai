@@ -59,7 +59,7 @@ class AgentDecisionTracer:
             "inputs": inputs,
             "outputs": outputs,
             "reasoning": reasoning,
-            "timestamp": datetime.utcnow()
+            "timestamp": datetime.now(timezone.utc)
         }
         self.decision_chain.append(step)
 
@@ -131,7 +131,7 @@ class HIPAACompliantLogger:
 
         log_entry = {
             "event_type": "phi_access",
-            "timestamp": datetime.utcnow().isoformat(),
+            "timestamp": datetime.now(timezone.utc).isoformat(),
             "user_id": user_id,
             "action": action,
             "patient_identifier": self.hash_identifier(patient_id),  # Don't log actual ID

@@ -63,7 +63,7 @@ The Digital Omnibus on AI, [Regulation (EU) 2026/1744](https://eur-lex.europa.eu
 - [ ] Performance metrics (overall + subgroups)
 
 #### 4. Record-Keeping
-- [ ] Automatic logging of AI decisions (6+ years retention)
+- [ ] Automatic logging of AI decisions (keep logs [at least 6 months](https://artificialintelligenceact.eu/article/19/); other laws may require longer)
 - [ ] Audit trail of training data versions
 - [ ] Model version control
 - [ ] Update history documented
@@ -112,7 +112,8 @@ Applies since **2 February 2025** (the last two items since **2 December 2026**)
 **DO NOT** deploy AI that:
 - ❌ Manipulates behavior causing psychological/physical harm
 - ❌ Exploits vulnerable groups (children, disabled)
-- ❌ Social scoring by public authorities
+- ❌ Social scoring that leads to unjustified or unrelated detrimental treatment, by public or private actors
+- ❌ Infers emotions at work or in education (except for medical or safety reasons)
 - ❌ Real-time biometric identification in public spaces (with exceptions)
 - ❌ Generates non-consensual intimate or sexually explicit imagery of identifiable people (Art. 5(1)(ba), from 2 Dec 2026)
 - ❌ Generates child sexual abuse material (Art. 5(1)(bb), from 2 Dec 2026)
@@ -122,7 +123,7 @@ Applies since **2 February 2025** (the last two items since **2 December 2026**)
 **Your AI is LIMITED-RISK if it**:
 - Chatbots / AI assistants (general health info)
 - Content generation (health education materials)
-- Emotion recognition
+- Emotion recognition where it is allowed (also check the high-risk list in Annex III)
 
 **Required Actions**:
 - [ ] Disclose to users they're interacting with AI
@@ -140,7 +141,7 @@ Applies since **2 February 2025** (the last two items since **2 December 2026**)
 |-----------|--------------|
 | Prohibited AI practices | €35M or 7% global annual turnover |
 | Non-compliance (high-risk) | €15M or 3% global annual turnover |
-| Incorrect information to authorities | €7.5M or 1.5% global annual turnover |
+| Incorrect information to authorities | €7.5M or 1% global annual turnover |
 
 ## Quick Start: Minimum Viable Compliance
 

@@ -55,20 +55,20 @@ REMOTE_FILES = [
     "05-agentic-safety/human-in-loop-agents.md",
     "05-agentic-safety/tool-poisoning-defense.md",
     "05-agentic-safety/audit-logging-agents.md",
+    "05-agentic-safety/mcp-threat-simulator.md",
     "06-governance/README.md",
     "06-governance/eu-ai-act-checklist.md",
     "06-governance/nist-ai-600-1-summary.md",
     "06-governance/risk-tiering-template.md",
     "06-governance/us-court-ai-justice.md",
     "06-governance/us-state-laws.md",
-    "07-visualizations/README.md",
-    "08-mcp-server/README.md",
-    "09-agriculture/README.md",
-    "09-agriculture/ag-data-principles.md",
-    "09-agriculture/farm-llm-risks.md",
-    "09-agriculture/farm-data-privacy-checklist.md",
-    "09-agriculture/field-records-ethics.md",
-    "09-agriculture/synthetic-farm-data.md"
+    "07-agriculture/README.md",
+    "07-agriculture/ag-data-principles.md",
+    "07-agriculture/farm-llm-risks.md",
+    "07-agriculture/farm-data-privacy-checklist.md",
+    "07-agriculture/field-records-ethics.md",
+    "07-agriculture/synthetic-farm-data.md",
+    "08-mcp-server/README.md"
 ]
 
 CACHE_TTL = 300  # 5 minutes

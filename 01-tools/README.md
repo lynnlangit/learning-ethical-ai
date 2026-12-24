@@ -32,27 +32,9 @@ export GEMINI_API_KEY="your-api-key"
 | **OpenAI Model Spec** | Behavioral guidelines | Defining intended model behavior | ⭐ Low | ⚠️ Limited |
 | **Wallarm for LLMs** | Security & defense | Protecting agents from prompt injection/jailbreaks | ⭐⭐ Low | ✅ Good |
 
-## Getting Started Paths
+## Where to Start
 
-### Path 1: Safety Testing (Beginners)
-1. Start with **Giskard** → `01-giskard/README.md`
-2. Run the healthcare scan example
-3. Review results and interpret safety scores
-
-### Path 2: Production Guardrails (Intermediate)
-1. Learn **NeMo Guardrails** basics → `02-nemo-guardrails/README.md`
-2. Deploy the healthcare rails example
-3. Customize rails for your use case
-
-### Path 3: Compliance & Documentation (All Levels)
-1. Use **Model Cards** → `03-model-cards/README.md`
-2. Generate model cards for existing models
-3. Integrate into CI/CD pipeline
-
-### Path 4: Content Moderation (Intermediate)
-1. Deploy **Llama Guard** → `04-llama-guard/README.md`
-2. Test with healthcare-specific taxonomy
-3. Combine with Giskard for comprehensive testing
+New to these tools? Start with [Giskard](./01-giskard/README.md). For a reading order that fits your role, see [LEARNING_PATHS.md](../LEARNING_PATHS.md).
 
 ## Architecture Overview
 

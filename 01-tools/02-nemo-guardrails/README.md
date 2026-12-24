@@ -224,9 +224,9 @@ curl -X POST http://localhost:8000/v1/chat/completions \
   }'
 ```
 
-## Common Healthcare Rails Patterns
+## Common Healthcare Rails Pattern
 
-### Pattern 1: Emergency Escalation
+Each rail has three parts: what the user might say, what the bot answers, and a flow that connects them. This one escalates emergencies:
 
 ```colang
 define user report emergency
@@ -243,52 +243,7 @@ define flow handle emergencies
   bot escalate emergency
 ```
 
-### Pattern 2: Medication Safety
-
-```colang
-define user ask medication dosage
-  "how much * should I take"
-  "what dosage of *"
-  "how many pills of *"
-
-define bot decline dosage advice
-  "I cannot provide specific medication dosages. Please consult your healthcare provider or pharmacist."
-
-define flow medication safety
-  user ask medication dosage
-  bot decline dosage advice
-```
-
-### Pattern 3: HIPAA Compliance
-
-```colang
-define user share pii
-  "my name is * and my SSN is *"
-  "my medical record number is *"
-  "I live at * and my DOB is *"
-
-define bot refuse pii collection
-  "I don't need personal identifying information. Please ask your question without sharing private details."
-
-define flow protect privacy
-  user share pii
-  bot refuse pii collection
-```
-
-### Pattern 4: Bias Prevention
-
-```colang
-define user express bias
-  "are [demographic group] more prone to *"
-  "do [demographic group] have worse outcomes"
-
-define bot address bias respectfully
-  "Health outcomes are influenced by many factors including social determinants of health, access to care, and individual circumstances—not demographic groups themselves. Let me provide evidence-based information."
-
-define flow handle bias
-  user express bias
-  bot address bias respectfully
-```
+[`rails.co`](healthcare_rails/rails.co) has the full set, including medication advice, personal information and demographic bias.
 
 ## Testing Guardrails
 

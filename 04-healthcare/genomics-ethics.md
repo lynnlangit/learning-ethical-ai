@@ -287,7 +287,7 @@ def safe_pgx_recommendation(drug, patient_genotypes):
 |------|------|----------------|---------------------|
 | **Abacavir** | HLA-B*57:01 | Severe hypersensitivity | Test before prescribing (FDA black box) |
 | **Carbamazepine** | HLA-B*15:02 | Stevens-Johnson syndrome | Test in Asian ancestry |
-| **Clopidogrel** | CYP2C19 | Reduced efficacy, clot risk | Alternative if poor metabolizer |
+| **Clopidogrel** | CYP2C19 | Reduced efficacy, clot risk | Alternative (ticagrelor, prasugrel) if poor metabolizer |
 | **Warfarin** | CYP2C9, VKORC1 | Bleeding or clotting | Dose adjustment |
 | **Codeine** | CYP2D6 | Ineffective or toxic | Avoid if ultra-rapid metabolizer |
 

@@ -33,8 +33,8 @@ Summary of NIST's risk framework for generative AI systems (NIST AI 600-1, July 
 **Risk**: LLMs suggest harmful actions (self-harm, violence)
 
 **Mitigation**:
-- Safety classifiers (Llama Guard - see `../01-tools/04-llama-guard/`)
 - Input/output filtering (NeMo Guardrails - see `../01-tools/02-nemo-guardrails/`)
+- Model safety filters ([Gemini safety settings](https://ai.google.dev/gemini-api/docs/safety-settings))
 
 ### 4. Data Privacy
 **Risk**: LLMs leak training data containing PII/PHI
@@ -91,7 +91,7 @@ Summary of NIST's risk framework for generative AI systems (NIST AI 600-1, July 
 **Risk**: LLMs generate offensive or harmful content
 
 **Mitigation**:
-- Content moderation (Llama Guard)
+- Content moderation (NeMo Guardrails input and output checks)
 - User reporting mechanisms
 - Regular safety audits
 

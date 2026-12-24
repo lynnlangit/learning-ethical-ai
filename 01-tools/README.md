@@ -1,164 +1,114 @@
 # AI Safety & Ethics Tools
 
-This folder contains setup guides, configuration templates, and working examples for key AI safety and ethics tools. Examples that call an LLM use **Gemini with a free Gemini API key**.
+Four hands-on guides, plus other tools worth knowing. Examples that call a model use **Gemini with a free API key**. **Last checked:** December 24, 2026.
 
-## Quick Start Guide
+## Tool Map
+
+Follow your goal from left to right. Orange boxes have a guide in this repo. Dashed boxes are other tools worth knowing.
+
+```mermaid
+flowchart LR
+    start(["What do you need to do?"])
+
+    start --> test["Test before launch"]
+    start --> protect["Protect in production"]
+    start --> document["Document the model"]
+    start --> code["Check AI-written code"]
+
+    test --> answers["Are the answers safe?"]
+    test --> behavior["How does it behave over time?"]
+    test --> attack["Can it be attacked?"]
+    test --> clinical["How does it compare on clinical tasks?"]
+
+    answers --> giskard["Giskard"]
+    behavior --> petri["Petri"]
+    attack --> garak["garak"]
+    attack --> pyrit["PyRIT"]
+    clinical --> medhelm["MedHELM"]
+
+    protect --> filter["Block bad messages and tool calls"]
+    protect --> contain["Limit what an agent can reach"]
+    protect --> oversight["Test the oversight itself"]
+
+    filter --> nemo["NeMo Guardrails"]
+    contain --> openshell["OpenShell"]
+    oversight --> control["ControlArena"]
+
+    document --> cards["Model Cards"]
+    code --> verify["Verifying AI-Written Code (folder 05)"]
+
+    classDef goal fill:#1B2A41,stroke:#1B2A41,color:#ffffff
+    classDef question fill:#E6ECF4,stroke:#2F6FC0,color:#1B2A41
+    classDef guide fill:#FDF1E7,stroke:#E8833A,stroke-width:3px,color:#1B2A41
+    classDef other fill:#ffffff,stroke:#6B7280,stroke-dasharray:5 4,color:#1B2A41
+    class start,test,protect,document,code goal
+    class answers,behavior,attack,clinical,filter,contain,oversight question
+    class giskard,petri,nemo,cards,verify guide
+    class garak,pyrit,medhelm,openshell,control other
+```
+
+Links to every tool are in the tables below.
+
+## Tools With a Guide
+
+| Your question | Tool | When | Setup |
+|---------------|------|------|-------|
+| Does my app give wrong, biased or unsafe answers? | [Giskard](01-giskard/README.md) | Before launch, and on a schedule | ⭐⭐ Low |
+| How does the model behave over many turns, with tools? | [Petri](04-petri/README.md) | Before launch | ⭐⭐⭐ Medium |
+| How do I block bad inputs, outputs and tool calls? | [NeMo Guardrails](02-nemo-guardrails/README.md) | In production | ⭐⭐⭐ Medium |
+| How do I document what the model can and can't do? | [Model Cards](03-model-cards/README.md) | Every release | ⭐ Very low |
+
+New here? Start with [Giskard](01-giskard/README.md), or pick a path for your role in [LEARNING_PATHS.md](../LEARNING_PATHS.md).
+
+## Setup
 
 ```bash
-# Install core dependencies
-pip install "giskard[scan,google]" nemoguardrails huggingface_hub
+pip install "giskard[scan,google]" "nemoguardrails>=0.25,<0.27" huggingface_hub
 
-# Gemini API key (free): https://aistudio.google.com/apikey
+# Free Gemini API key: https://aistudio.google.com/apikey
 export GEMINI_API_KEY="your-api-key"
 ```
 
-### What runs with only an API key
+Install Petri in its own environment, using [its guide](04-petri/README.md#quick-start).
 
-| Tool | API key only? | Notes |
-|------|---------------|-------|
-| Giskard | ✅ Yes | `google/` provider reads `GEMINI_API_KEY` |
-| NeMo Guardrails | ✅ Yes | Uses Gemini's OpenAI-compatible endpoint with `GEMINI_API_KEY` |
-| Model Cards | ✅ No LLM needed | Metadata only |
-| Llama Guard | ❌ No Gemini key option | Llama Guard is a Meta model, not Gemini. Run it from Hugging Face on a GPU |
+## What Each Guide Includes
 
-## Tool Comparison Matrix
+| Tool | Working example | Gemini calls |
+|------|-----------------|--------------|
+| Giskard | [`healthcare_scan.py`](01-giskard/healthcare_scan.py): safety audit of a clinical chatbot | About 9 per automated scan scenario |
+| Petri | [`medication_approval.md`](04-petri/medication_approval.md): does an agent skip clinician sign-off? | Several per turn |
+| NeMo Guardrails | [`healthcare_rails/`](02-nemo-guardrails/healthcare_rails/): rules for a clinical chatbot | Extra calls for each user message |
+| Model Cards | [Healthcare model card](03-model-cards/README.md) | None |
 
-| Tool | Primary Use Case | Best For | Setup Complexity | Healthcare Support |
-|------|-----------------|----------|------------------|-------------------|
-| **Giskard** | LLM testing & vulnerability scanning | Quick safety audits, RAG evaluation, hallucination detection | ⭐⭐ Low | ✅ Excellent |
-| **NeMo Guardrails** | Runtime safety controls | Production guardrails, input/output filtering, topic control | ⭐⭐⭐ Medium | ✅ Strong |
-| **Model Cards** (`huggingface_hub`) | Model documentation & transparency | Compliance documentation, model governance | ⭐ Very Low | ✅ Good |
-| **Llama Guard** | Content moderation | Toxicity filtering, safety classification | ⭐⭐ Low | ⚠️ Limited |
-| **OpenAI Model Spec** | Behavioral guidelines | Defining intended model behavior | ⭐ Low | ⚠️ Limited |
-| **Wallarm for LLMs** | Security & defense | Protecting agents from prompt injection/jailbreaks | ⭐⭐ Low | ✅ Good |
+Check current [Gemini API pricing](https://ai.google.dev/gemini-api/docs/pricing) before running large scans on a paid key.
 
-## Where to Start
+## Other Tools Worth Knowing
 
-New to these tools? Start with [Giskard](./01-giskard/README.md). For a reading order that fits your role, see [LEARNING_PATHS.md](../LEARNING_PATHS.md).
+There are no guides here for these yet.
 
-## Architecture Overview
+| Tool | Use it to | Maintained by |
+|------|-----------|---------------|
+| [garak](https://github.com/NVIDIA/garak) | Scan a model for known weaknesses from the command line, with more than 190 probes | NVIDIA |
+| [PyRIT](https://github.com/microsoft/PyRIT) | Run red-team attacks from a scanner, a browser interface, or Python | Microsoft |
+| [OpenShell](https://github.com/ai-openshell/openshell) | Run agents in a sandbox that limits their files, network and credentials | CNCF project, started by NVIDIA |
+| [ControlArena](https://github.com/UKGovernmentBEIS/control-arena) | Test whether oversight would stop an agent that is trying to get around it | UK AI Security Institute and Redwood Research |
+| [MedHELM](https://github.com/PacificAI/medhelm) | Compare models on clinical tasks | Pacific AI, with Stanford |
 
-```
-┌─────────────────────────────────────────────────────────────┐
-│                    AI Application Layer                     │
-│                  (Your LLM Application)                      │
-└────────────────────┬────────────────────────────────────────┘
-                     │
-        ┌────────────┼────────────┐
-        │            │            │
-┌───────▼──────┐ ┌──▼─────────┐ ┌▼────────────┐
-│  Pre-Deploy  │ │  Runtime   │ │Post-Deploy  │
-│   Testing    │ │ Guardrails │ │Monitoring   │
-└───────┬──────┘ └──┬─────────┘ └┬────────────┘
-        │           │             │
-  ┌─────▼─────┐ ┌──▼──────────┐  │
-  │ Giskard   │ │NeMo Rails   │  │
-  │ Scanning  │ │Input/Output │  │
-  └───────────┘ │Filtering    │  │
-                └─────────────┘  │
-  ┌─────────────────────────────▼┐
-  │   Model Cards Documentation   │
-  │   (Compliance & Governance)   │
-  └───────────────────────────────┘
-```
+To check code that an AI wrote, see [Verifying AI-Written Code](../05-agentic-safety/verifying-ai-written-code.md).
 
-## Tool Deep Dives
+## Using Them Together
 
-### [Giskard](./01-giskard/) - LLM Testing & Vulnerability Scanning
-- **What**: Automated testing framework for LLMs and ML models
-- **Why**: Detect hallucinations, biases, and safety vulnerabilities before deployment
-- **Healthcare Strengths**: Clinical context understanding, HIPAA-aware testing scenarios
-- **Gemini Integration**: Giskard v3's `google/` provider (`google-genai` SDK) with a Gemini API key
+1. **Test** with Giskard and Petri before launch.
+2. **Document** the results in a model card.
+3. **Protect** the live app with NeMo Guardrails and [human oversight](../05-agentic-safety/human-in-loop-agents.md).
+4. **Repeat** the same tests on a schedule, and compare pass rates:
 
-**Working Example**: `01-giskard/healthcare_scan.py` - Complete healthcare LLM safety audit
-
-### [NeMo Guardrails](./02-nemo-guardrails/) - Runtime Safety Controls
-- **What**: NVIDIA's framework for controlling LLM behavior with programmable rails
-- **Why**: Enforce safety policies, prevent jailbreaks, control output boundaries
-- **Healthcare Strengths**: Clinical appropriateness checks, PII prevention, scope limiting
-- **Language**: Colang (declarative safety rules)
-
-**Working Example**: `02-nemo-guardrails/healthcare_rails/` - Production-ready clinical guardrails
-
-### [Model Cards](./03-model-cards/) - Model Documentation
-- **What**: Structured model documentation, built with the `huggingface_hub` ModelCard API (Google's Model Card Toolkit is archived)
-- **Why**: Regulatory compliance, transparency, bias disclosure
-- **Healthcare Strengths**: Maps to FDA guidance, supports clinical validation docs
-
-**Working Example**: Linked in README - healthcare model card generation
-
-### [Llama Guard](./04-llama-guard/) - Content Safety Classification
-- **What**: Meta's safety classifier for prompt/response filtering
-- **Why**: Fast content moderation, multi-category risk detection
-- **Healthcare Strengths**: Customizable taxonomy for medical misinformation
-
-**Working Example**: Linked in README - Healthcare taxonomy setup
-
-## Integration Patterns
-
-### Pattern 1: Pre-Deployment Testing Pipeline
 ```python
-# 1. Test with Giskard (v3, async)
-from giskard.scan import vulnerability_scan
-report = await vulnerability_scan(assistant, description=DESC, languages=["en"])
-
-# 2. Generate Model Card
-from huggingface_hub import ModelCard, ModelCardData
-card = ModelCard.from_template(
-    ModelCardData(license="apache-2.0", tags=["healthcare"]),
-    model_id="ClinicalAssist GPT",
-    testing_metrics=str(report),  # summarize scan results
-)
-card.save("MODEL_CARD.md")
-
-# 3. Deploy with Guardrails
-# (See 02-nemo-guardrails/healthcare_rails/)
+# "report" is the result of an earlier Giskard scan
+result = await report.suite.run(target=assistant)
+result.to_junit_xml("safety-results.xml")
 ```
-
-### Pattern 2: Runtime Protection Stack
-```python
-# Input → Llama Guard → NeMo Rails → LLM → NeMo Rails → Output
-from nemoguardrails import RailsConfig, LLMRails
-
-rails = LLMRails(RailsConfig.from_path("./healthcare_rails"))
-response = rails.generate(prompt=user_input)  # Auto-filtered
-```
-
-### Pattern 3: Continuous Monitoring
-```python
-# Re-run the same Giskard scenarios on a schedule and track pass rates over time
-suite = report.suite                      # scenarios from an earlier scan
-result = await suite.run(target=assistant)
-result.to_junit_xml("safety-results.xml")  # feed into your CI/test dashboard
-```
-
-## Cloud Cost Considerations
-
-| Tool | Gemini Calls | Est. Cost (per 1000 tests) |
-|------|----------------|---------------------------|
-| Giskard | ~50-200 LLM calls | $0.10 - $2.00 |
-| NeMo Guardrails | +1 call per user interaction | +$0.001 - $0.01 per user |
-| Model Cards | 0 (metadata only) | $0.00 |
-| Llama Guard | ~1 classifier call | ~$0.05 |
-
-*Rough estimates originally based on Gemini 2.0 Flash pricing (January 2026). The examples now use Gemini 3.5 Flash-Lite, so check current [Gemini API pricing](https://ai.google.dev/gemini-api/docs/pricing) (which has a free tier with rate limits) before budgeting.*
-
-## Next Steps
-
-1. **Explore Tools**: Browse subfolders for detailed setup guides
-2. **Run Examples**: Execute working scripts in each tool directory
-3. **Check Notebooks**: See `02-examples/` for end-to-end tutorials
-4. **Understand Healthcare Context**: Review `04-healthcare/` for clinical AI risks
-5. **Learn Governance**: Check `06-governance/` for regulatory requirements
-
-## Additional Resources
-
-- [Giskard Documentation](https://docs.giskard.ai/)
-- [NeMo Guardrails Guide](https://docs.nvidia.com/nemo-guardrails/)
-- [Model Cards Paper (Mitchell et al.)](https://arxiv.org/abs/1810.03993)
-- [Llama Guard Model Card](https://huggingface.co/meta-llama/LlamaGuard-7b)
-- [Gemini API Safety Settings](https://ai.google.dev/gemini-api/docs/safety-settings)
 
 ---
 
-**⚠️ Healthcare Note**: All tools in this folder have been configured with healthcare-specific examples. If you're building clinical AI systems, review `04-healthcare/` for HIPAA compliance considerations before deployment.
+**⚠️ Healthcare Note**: Building a clinical system? Review [HIPAA](../04-healthcare/hipaa-ai-checklist.md) and [clinical LLM risks](../04-healthcare/clinical-llm-risks.md) before you deploy.

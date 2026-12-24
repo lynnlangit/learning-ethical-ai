@@ -38,6 +38,8 @@ Choose the path that matches your role and goals.
 4. **Reference**: [precision-medicine-mcp](https://github.com/lynnlangit/precision-medicine-mcp) - Bioinformatics MCP implementation
 5. **HITL**: `05-agentic-safety/human-in-loop-agents.md` - Human oversight patterns
 6. **Logging**: `05-agentic-safety/audit-logging-agents.md` - Decision chain tracing
+7. **Behavior**: `01-tools/04-petri/README.md` - Audit how a model acts under pressure
+8. **Code**: `05-agentic-safety/verifying-ai-written-code.md` - Test and prove AI-written code
 
 **Time**: 10-14 hours | **Prerequisites**: Security fundamentals, agentic AI familiarity
 

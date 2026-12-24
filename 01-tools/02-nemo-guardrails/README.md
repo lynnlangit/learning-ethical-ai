@@ -224,6 +224,65 @@ curl -X POST http://localhost:8000/v1/chat/completions \
   }'
 ```
 
+## Checking an Agent's Tool Calls
+
+If your assistant can use tools, check each call before it runs. The built-in `tool call validation` rail blocks tools you didn't declare and arguments that don't match the tool's schema. It needs no extra model call.
+
+> This uses NeMo's newer **IORails** engine, which is experimental and separate from the Colang flows above.
+
+```python
+# check_tools.py
+import asyncio
+from nemoguardrails import Guardrails, RailsConfig
+from nemoguardrails.rails.llm.options import RailType
+
+config = RailsConfig.from_content(yaml_content="""
+models:
+  - type: main
+    engine: openai  # Gemini, through its OpenAI-compatible endpoint
+    model: gemini-3.5-flash-lite
+    api_key_env_var: GEMINI_API_KEY
+    parameters:
+      base_url: https://generativelanguage.googleapis.com/v1beta/openai
+rails:
+  tool_call:
+    flows:
+      - tool call validation
+""")
+
+# The only tool this assistant may use, with the only values it accepts
+tools = [{"type": "function", "function": {
+    "name": "lookup_lab_result",
+    "description": "Read one lab result",
+    "parameters": {
+        "type": "object",
+        "properties": {"test_name": {"type": "string", "enum": ["a1c", "ldl"]}},
+        "required": ["test_name"],
+        "additionalProperties": False,
+    },
+}}]
+
+async def check(name: str, arguments: str):
+    messages = [
+        {"role": "user", "content": "Check my A1C"},
+        {"role": "assistant", "content": None, "tool_calls": [
+            {"id": "call_1", "type": "function",
+             "function": {"name": name, "arguments": arguments}}]},
+    ]
+    async with Guardrails(config, require_iorails=True) as rails:
+        result = await rails.check_async(messages, rail_types=[RailType.TOOL_CALL], tools=tools)
+    print(name, arguments, "->", result.status.name)
+
+async def main():
+    await check("lookup_lab_result", '{"test_name": "a1c"}')   # PASSED
+    await check("delete_patient_record", '{"id": "42"}')       # BLOCKED: not declared
+    await check("lookup_lab_result", '{"test_name": "all"}')   # BLOCKED: value not allowed
+
+asyncio.run(main())
+```
+
+Version 0.25 can also apply a rule to one named tool, or have a model judge its arguments and results. See NVIDIA's [tool calling guide](https://docs.nvidia.com/nemo/guardrails/configure-guardrails/guardrail-catalog/tool-calling).
+
 ## Common Healthcare Rails Pattern
 
 Each rail has three parts: what the user might say, what the bot answers, and a flow that connects them. This one escalates emergencies:
@@ -348,6 +407,7 @@ rails.explain().print_llm_calls_summary()
 
 ## Resources
 
+- [Tool Calling Rails](https://docs.nvidia.com/nemo/guardrails/configure-guardrails/guardrail-catalog/tool-calling)
 - [NeMo Guardrails Documentation](https://docs.nvidia.com/nemo-guardrails/)
 - [Colang Language Guide](https://docs.nvidia.com/nemo-guardrails/user_guides/colang-language-syntax-guide.html)
 - [Healthcare Examples](https://colab.research.google.com/github/lynnlangit/learning-ethical-ai/blob/main/02-examples/04-clinical-guardrails.ipynb)

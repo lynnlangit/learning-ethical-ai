@@ -19,6 +19,18 @@ A specialized extension of the NIST Risk Management Framework (RMF). It covers 1
 - **Official**: [NIST AI RMF Resource Center](https://www.nist.gov/itl/ai-risk-management-framework)
 - **Summary**: [nist-ai-600-1-summary.md](nist-ai-600-1-summary.md)
 
+## 🔐 Who Gets the Strongest Security AI?
+
+Some cybersecurity models can find software flaws for defenders or attackers, so their makers limit access. [Gemini Titanium](https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-titanium-frontier-cyber-defense/) (Google, Dec 2026) is open only to vetted partners, such as critical infrastructure operators and allied governments.
+
+| Question | The trade-off |
+|----------|---------------|
+| **Safety** | Limits may slow attackers, but are [unlikely to stop them](https://labs.cloudsecurityalliance.org/research/csa-research-note-gated-cyber-models-titanium-concentration/) |
+| **Fairness** | Regional hospitals and small software teams may be left without access |
+| **Accountability** | Most performance claims come from the vendors and haven't been independently checked |
+
+**Ask your security vendor:** which restricted models do you use, and how will you share what they find about our systems?
+
 ## ⚖️ US Court System & State Laws
 
 - **Courts**: [us-court-ai-justice.md](us-court-ai-justice.md) - Federal, CA, NY, FL rules.

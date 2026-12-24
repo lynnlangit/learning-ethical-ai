@@ -158,7 +158,7 @@ bias_recommendations = """
 
 card = ModelCard.from_template(
     card_data,
-    model_id="ClinicalAssist GPT",
+    model_id="ClinicalAssist",
     model_summary="General clinical information for patients (non-diagnostic).",
     model_description=model_description,
     developers="Healthcare AI Lab",
@@ -201,7 +201,7 @@ testing_metrics = f"""
 
 card = ModelCard.from_template(
     ModelCardData(license="apache-2.0", tags=["healthcare"]),
-    model_id="ClinicalAssist GPT",
+    model_id="ClinicalAssist",
     testing_metrics=testing_metrics,
 )
 card.save("MODEL_CARD.md")
@@ -383,9 +383,10 @@ with open("model_card.html", "w") as f:
 
 ## Example: Real-World Model Cards
 
-- [Gemini Model Card](https://ai.google.dev/gemini-api/docs/model-card)
-- [GPT-4 System Card](https://openai.com/research/gpt-4-system-card)
-- [Llama Guard Model Card](https://huggingface.co/meta-llama/LlamaGuard-7b)
+| Card | What to learn from it |
+|------|-----------------------|
+| [MedGemma 2](https://developers.google.com/health-ai-developer-foundations/medgemma/model-card) (Google, Dec 2026) | How a healthcare model states its limits: outputs need validation and clinical review, and bias must be checked on local data |
+| [Gemini 3.5 Flash-Lite](https://deepmind.google/models/model-cards/gemini-3-5-flash-lite/) (Google DeepMind) | The card for the model this repo's examples use |
 
 ## Next Steps
 

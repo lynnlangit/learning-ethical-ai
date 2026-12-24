@@ -126,7 +126,7 @@ See [CONTRIBUTING.md](../CONTRIBUTING.md) for guidelines on adding new examples.
 **Good example contributions include:**
 - New vulnerability detection patterns
 - Domain-specific testing scenarios (finance, legal, etc.)
-- Integration with additional tools (PyRIT, Llama Guard, etc.)
+- Integration with additional tools (PyRIT, Petri, etc.)
 - Multi-language support examples
 
 ---

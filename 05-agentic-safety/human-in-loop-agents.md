@@ -113,6 +113,7 @@ def log_with_human_context(action: dict, human_reviewer: str, decision: str, not
 ```
 
 ## Resources
+- [METR's control assessment](https://metr.org/blog/2026-12-22-anthropic-control-assessment/) - Why approval gates need to run before an action, not after
 - [MCP Security Threats](./mcp-security-threats.md)
 - [Safe MCP Patterns](./safe-mcp-patterns.md)
 - [WHO LMM Guidelines](../04-healthcare/who-lmm-guidelines.md) - Human oversight requirements

@@ -6,7 +6,7 @@ Giskard is an open-source testing framework for AI models that helps detect vuln
 
 ## Why Giskard?
 
-- **No Azure Required**: Unlike PyRIT, works with any LLM provider, including Gemini with a free API key
+- **Any Provider**: Works with any LLM provider, including Gemini with a free API key
 - **Healthcare-Friendly**: LLM-judged checks for hallucination, sycophancy, unauthorized advice and bias
 - **Developer-Focused**: Simple Python API, integrates with CI/CD pipelines (JUnit XML)
 - **Comprehensive Testing**: Covers RAG systems, chatbots, and multi-turn agents
@@ -344,10 +344,10 @@ Giskard sends anonymous usage telemetry. Opt out with `export GISKARD_TELEMETRY_
 
 | Feature | Giskard | PyRIT |
 |---------|---------|-------|
-| **Cloud Support** | Any (GCP, AWS, Azure, local) | Azure-first |
-| **Setup Complexity** | ⭐⭐ Low | ⭐⭐⭐⭐ High |
-| **Healthcare Focus** | Strong | Limited |
-| **RAG Testing** | ✅ Native (`quality_scan`) | ⚠️ Custom required |
+| **Best For** | Testing your app's answers, including RAG | Red-team attacks, including adaptive multi-turn ones |
+| **Model Support** | Many providers, including Gemini | Many providers, including Gemini |
+| **How You Run It** | Python, CI/CD reports | Command-line scanner, browser interface, Python |
+| **Healthcare Example Here** | ✅ `healthcare_scan.py` | ❌ None |
 | **Open Source** | ✅ Apache 2.0 / MIT | ✅ MIT |
 | **Maintained By** | Giskard AI | Microsoft |
 

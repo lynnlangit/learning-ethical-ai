@@ -18,3 +18,4 @@ With the rise of the **Model Context Protocol (MCP)** and multi-agent systems, "
 - **OECD AI Principles**: [Transparency and explainability](https://oecd.ai/en/dashboards/ai-principles/P7)
 - **Tool Poisoning**: [tool-poisoning-defense.md](tool-poisoning-defense.md)
 - **Audit Logging**: [audit-logging-agents.md](audit-logging-agents.md)
+- **Verifying AI-Written Code**: [verifying-ai-written-code.md](verifying-ai-written-code.md) - Tests, proofs and oversight

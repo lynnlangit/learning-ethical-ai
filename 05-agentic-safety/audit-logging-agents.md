@@ -218,6 +218,7 @@ def detect_anomalies(audit_logs: list[dict]):
 ```
 
 ## Resources
+- [METR's control assessment](https://metr.org/blog/2026-12-22-anthropic-control-assessment/) - Test cases where log review missed realistic attacks
 - [HIPAA Audit Log Requirements](../04-healthcare/hipaa-ai-checklist.md)
 - [MCP Security Threats](./mcp-security-threats.md) - MCP-08: Insufficient Logging
 - [Clinical LLM Risks](../04-healthcare/clinical-llm-risks.md) - Regulatory liability

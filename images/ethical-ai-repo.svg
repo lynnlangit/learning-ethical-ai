@@ -30,7 +30,7 @@
 <path d="M40,148 a18,18 0 0 1 18,-18 h444 a18,18 0 0 1 18,18 v34 h-480 z" fill="#E8833A"/>
 <text x="64" y="167" font-size="25" font-weight="700" fill="#fff">01  Tools</text>
 <text x="64" y="220" font-size="23" fill="#1B2A41">Giskard · NeMo Guardrails</text>
-<text x="64" y="254" font-size="23" fill="#1B2A41">Llama Guard · Model Cards</text>
+<text x="64" y="254" font-size="23" fill="#1B2A41">Petri · Model Cards</text>
 <g filter="url(#sh)"><rect x="40" y="305" width="480" height="150" rx="18" fill="#FCF6E0" stroke="#D4A017" stroke-width="3"/></g>
 <path d="M40,323 a18,18 0 0 1 18,-18 h444 a18,18 0 0 1 18,18 v34 h-480 z" fill="#D4A017"/>
 <text x="64" y="342" font-size="25" font-weight="700" fill="#fff">02  Examples</text>

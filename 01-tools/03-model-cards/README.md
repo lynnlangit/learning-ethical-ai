@@ -385,7 +385,6 @@ with open("model_card.html", "w") as f:
 
 - [Gemini Model Card](https://ai.google.dev/gemini-api/docs/model-card)
 - [GPT-4 System Card](https://openai.com/research/gpt-4-system-card)
-- [Llama Guard Model Card](https://huggingface.co/meta-llama/LlamaGuard-7b)
 
 ## Next Steps
 

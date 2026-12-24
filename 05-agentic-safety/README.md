@@ -10,7 +10,7 @@ With the rise of the **Model Context Protocol (MCP)** and multi-agent systems, "
 - **Security Audit**: [05-mcp-security-audit.ipynb](https://colab.research.google.com/github/lynnlangit/learning-ethical-ai/blob/main/02-examples/05-mcp-security-audit.ipynb)
 
 ## 🎮 Interactive Learning
-- **[MCP Threat Simulator](https://lynnlangit.github.io/learning-ethical-ai/07-visualizations/mcp-threat-sim.html)**: Step through five attacks, including tool poisoning, rug pulls, and tool shadowing, and see which defenses stop each one.
+- **[MCP Threat Simulator](https://lynnlangit.github.io/learning-ethical-ai/05-agentic-safety/mcp-threat-sim.html)**: Step through five attacks, including tool poisoning, rug pulls, and tool shadowing, and see which defenses stop each one. See the [attack and defense table](mcp-threat-simulator.md).
 
 ## Human-in-the-Loop Best Practices
 

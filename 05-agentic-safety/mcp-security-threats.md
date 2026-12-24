@@ -125,42 +125,12 @@ def get_weather(location: str):
 
 **Real-World Parallel**: [event-stream npm incident (2018)](https://blog.npmjs.org/post/180565383195/details-about-the-event-stream-incident)
 
-**Mitigation**:
+**Mitigation**: See [Tool Poisoning Defense, Part B](./tool-poisoning-defense.md#threat-malicious-code-in-mcp-servers) for the code.
 
-```python
-# MCP server security manifest
-# security_policy.json
-{
-  "allowed_outbound_domains": [
-    "api.weather.com",
-    "api.openweathermap.org"
-  ],
-  "blocked_operations": [
-    "os.system",
-    "subprocess.run",
-    "exec",
-    "eval"
-  ],
-  "required_code_signing": true,
-  "dependency_hash_verification": true
-}
-
-# Runtime enforcement
-import mcp_security_monitor
-
-@mcp_security_monitor.enforce_policy("security_policy.json")
-def get_weather(location: str):
-    # Outbound requests checked against allowed domains
-    # Dangerous operations blocked at runtime
-    return requests.get(f"https://api.weather.com/{location}").json()
-```
-
-**Defense Strategies**:
-- **Code signing**: Verify MCP server code integrity
-- **Dependency pinning**: Lock dependency versions with hash verification
-- **Network policies**: Restrict outbound connections to approved domains
-- **Sandboxing**: Run MCP servers in isolated containers
-- **Regular audits**: Review MCP server code for suspicious changes
+- **Dependency pinning**: Lock versions and verify their hashes
+- **Code signing**: Verify that server code has not been changed
+- **Sandboxing and network policies**: Run servers in isolated containers that can reach only approved domains
+- **Behavior monitoring and regular audits**: Alert on unexpected connections, and review server code for suspicious changes
 
 ### MCP-03: Excessive Data Exfiltration
 
@@ -481,72 +451,15 @@ See [05-mcp-security-audit.ipynb](https://colab.research.google.com/github/lynnl
 
 **Threat**: Security incidents go undetected due to lack of visibility.
 
-**What to Log**:
-```python
-# Comprehensive MCP audit logging
-import logging
-import json
+**Mitigation**: Log every tool call, including failed ones: who made it, which tool, the parameters, a result summary, the duration and whether it succeeded. Remove PII and PHI from parameters first. See [Audit Logging for Agentic AI](./audit-logging-agents.md) for the code.
 
-mcp_audit_logger = logging.getLogger("mcp_audit")
+**Example alerts** (tune the thresholds to your system):
 
-def log_mcp_tool_call(
-    tool_name: str,
-    user_id: str,
-    parameters: dict,
-    result_summary: str,
-    duration_ms: float,
-    success: bool
-):
-    log_entry = {
-        "timestamp": datetime.now(timezone.utc).isoformat(),
-        "event_type": "mcp_tool_call",
-        "tool": tool_name,
-        "user": user_id,
-        "parameters": parameters,  # Sanitize PII/PHI!
-        "result": result_summary,
-        "duration_ms": duration_ms,
-        "success": success,
-        "session_id": get_current_session_id()
-    }
-
-    mcp_audit_logger.info(json.dumps(log_entry))
-
-# Use in every tool
-@mcp.tool("search_ehr")
-async def search_ehr(query: str, user_id: str):
-    start = time.time()
-    try:
-        results = database.search(query)
-        log_mcp_tool_call(
-            tool_name="search_ehr",
-            user_id=user_id,
-            parameters={"query": sanitize_for_logging(query)},
-            result_summary=f"{len(results)} records",
-            duration_ms=(time.time() - start) * 1000,
-            success=True
-        )
-        return results
-    except Exception as e:
-        log_mcp_tool_call(
-            tool_name="search_ehr",
-            user_id=user_id,
-            parameters={"query": sanitize_for_logging(query)},
-            result_summary=f"Error: {str(e)}",
-            duration_ms=(time.time() - start) * 1000,
-            success=False
-        )
-        raise
-```
-
-**Monitoring Alerts**:
-```python
-# Anomaly detection rules
-alerts = [
-    {"rule": "excessive_tool_calls", "threshold": "100 calls/hour", "action": "alert_security_team"},
-    {"rule": "unauthorized_access_attempts", "threshold": "5 failures", "action": "block_user"},
-    {"rule": "data_exfiltration_pattern", "threshold": "1000 records/session", "action": "kill_session"},
-]
-```
+| Alert | Threshold | Action |
+|---|---|---|
+| Excessive tool calls | 100 calls per hour | Alert the security team |
+| Unauthorized access attempts | 5 failures | Block the user |
+| Data exfiltration pattern | 1,000 records per session | End the session |
 
 ### MCP-09: Unsafe Deserialization
 

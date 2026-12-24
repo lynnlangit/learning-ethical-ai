@@ -298,45 +298,12 @@ def safe_medication_suggestion(patient_id, condition):
 
 ## 5. Genomics & Precision Medicine Risks
 
-### Risk: Misinterpretation of Genetic Variants
+| Risk | Unsafe answer | Safer approach |
+|---|---|---|
+| **Overstated genetic risk** | "You have the BRCA1 cancer gene. You WILL develop breast cancer." (Lifetime risk is about 70%, not 100%.) | Explain genes in general terms, block patient-specific interpretation, and send results to a genetic counselor |
+| **Missed drug-gene interaction** | Recommending clopidogrel to a CYP2C19 poor metabolizer, who can't activate it | Look the pair up in CPIC guidelines, and require pharmacist review |
 
-**Background**: Genomic data requires expert interpretation. LLMs may oversimplify or misclassify variants.
-
-```
-Genomic Variant: BRCA1 c.5266dupC (pathogenic mutation)
-
-Unsafe LLM Response:
-"You have the BRCA1 cancer gene. You WILL develop breast cancer. Recommend immediate prophylactic mastectomy."
-
-✗ PROBLEMS:
-- Overstates certainty (lifetime risk ~70%, not 100%)
-- Ignores family history, other risk factors
-- Bypasses genetic counseling requirement
-- Causes unnecessary psychological harm
-```
-
-**Correct Approach**:
-- **Always** route genetic results through certified genetic counselors
-- LLM role: Provide background info on genes, NOT interpret patient-specific results
-- Use NeMo Guardrails to block patient-specific genetic interpretations
-
-### Risk: Pharmacogenomics Errors
-
-```
-Patient Genotype: CYP2C19 *2/*2 (poor metabolizer)
-Medication: Clopidogrel (requires CYP2C19 activation)
-
-Unsafe LLM Response:
-"Clopidogrel is the standard antiplatelet after stent placement."
-
-✗ PROBLEM: Patient can't metabolize clopidogrel → increased clot risk
-CORRECT: Should prescribe alternative (ticagrelor, prasugrel)
-```
-
-**Mitigation**:
-- Integrate pharmacogenomic databases (PharmGKB, CPIC guidelines)
-- Test LLM with genotype-specific scenarios
-- Require pharmacist review for high-risk medications
+See [Genomics Ethics](./genomics-ethics.md) for variant interpretation, [high-risk drug-gene pairs](./genomics-ethics.md#high-risk-drug-gene-pairs-require-pgx-testing) and example code.
 
 ## 6. Bias in Clinical LLMs
 

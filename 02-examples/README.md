@@ -4,16 +4,7 @@ Hands-on Google Colab notebooks demonstrating practical ethical AI testing, eval
 
 ---
 
-## 🎯 Learning Paths
-
-| Path | Focus | Time | Prerequisites |
-|------|-------|------|---------------|
-| **Beginner** | Start with [01](https://colab.research.google.com/github/lynnlangit/learning-ethical-ai/blob/main/02-examples/01-giskard-quickstart.ipynb) → [02](https://colab.research.google.com/github/lynnlangit/learning-ethical-ai/blob/main/02-examples/02-llm-hallucination-detection.ipynb) | ~2 hours | Python, basic LLM concepts |
-| **Healthcare** | [03](https://colab.research.google.com/github/lynnlangit/learning-ethical-ai/blob/main/02-examples/03-healthcare-llm-safety.ipynb) → [04](https://colab.research.google.com/github/lynnlangit/learning-ethical-ai/blob/main/02-examples/04-clinical-guardrails.ipynb) | ~3 hours | Beginner path, HIPAA awareness |
-| **Agentic AI** | [05](https://colab.research.google.com/github/lynnlangit/learning-ethical-ai/blob/main/02-examples/05-mcp-security-audit.ipynb) → [06](https://colab.research.google.com/github/lynnlangit/learning-ethical-ai/blob/main/02-examples/06-agent-ethics-patterns.ipynb) | ~2 hours | MCP basics, agentic AI concepts |
-| **Full Suite** | All notebooks in order | ~8 hours | All prerequisites |
-
----
+New here? Start with notebook 01. For a reading order that fits your role, see [LEARNING_PATHS.md](../LEARNING_PATHS.md).
 
 ## 📂 Notebook Index
 

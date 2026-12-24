@@ -7,8 +7,9 @@ Choose the path that matches your role and goals.
 
 1. **Read**: `04-healthcare/clinical-llm-risks.md` - Understand healthcare AI risks
 2. **Practice**: [01-giskard-quickstart.ipynb](https://colab.research.google.com/github/lynnlangit/learning-ethical-ai/blob/main/02-examples/01-giskard-quickstart.ipynb) - Run your first safety scan
-3. **Deploy**: `01-tools/01-giskard/healthcare_scan.py` - Audit a clinical LLM
-4. **Learn**: `01-tools/02-nemo-guardrails/README.md` - Understand runtime safety
+3. **Practice**: [02-llm-hallucination-detection.ipynb](https://colab.research.google.com/github/lynnlangit/learning-ethical-ai/blob/main/02-examples/02-llm-hallucination-detection.ipynb) - Detect factual errors and sycophancy
+4. **Deploy**: `01-tools/01-giskard/healthcare_scan.py` - Audit a clinical LLM
+5. **Learn**: `01-tools/02-nemo-guardrails/README.md` - Understand runtime safety
 
 **Time**: 4-6 hours | **Prerequisites**: Basic Python, cloud familiarity
 
@@ -72,11 +73,11 @@ Choose the path that matches your role and goals.
 ## Path 6: Agricultural AI Developer (Farm Data Focus)
 **Goal**: Build farm AI that answers from a grower's own records without guessing
 
-1. **Principles**: `09-agriculture/ag-data-principles.md` - Who owns farm data
-2. **Risks**: `09-agriculture/farm-llm-risks.md` - Wrong numbers, invented causes, prompt injection
-3. **Privacy**: `09-agriculture/farm-data-privacy-checklist.md` - Local-first checklist
-4. **Records**: `09-agriculture/field-records-ethics.md` - Human confirmation at ingest
-5. **Testing**: `09-agriculture/synthetic-farm-data.md` - Synthetic farms with an answer key
+1. **Principles**: `07-agriculture/ag-data-principles.md` - Who owns farm data
+2. **Risks**: `07-agriculture/farm-llm-risks.md` - Wrong numbers, invented causes, prompt injection
+3. **Privacy**: `07-agriculture/farm-data-privacy-checklist.md` - Local-first checklist
+4. **Records**: `07-agriculture/field-records-ethics.md` - Human confirmation at ingest
+5. **Testing**: `07-agriculture/synthetic-farm-data.md` - Synthetic farms with an answer key
 6. **Reference**: [precision-farm-mcp](https://github.com/lynnlangit/precision-farm-mcp) - The working example
 
 **Time**: 6-8 hours | **Prerequisites**: Python, basic farm records familiarity

@@ -17,11 +17,10 @@ Study resources and working examples for developers building safe, responsible A
 | [02-examples](02-examples/README.md) | Six Colab notebooks, from a first safety scan to agent ethics patterns |
 | [03-papers](03-papers/README.md) | Curated research papers |
 | [04-healthcare](04-healthcare/README.md) | Clinical LLM risks, HIPAA, genomics, WHO guidance, synthetic data |
-| [05-agentic-safety](05-agentic-safety/README.md) | MCP threats, Safe-MCP patterns, human-in-the-loop, tool poisoning, audit logging |
+| [05-agentic-safety](05-agentic-safety/README.md) | MCP threats, Safe-MCP patterns, human-in-the-loop, tool poisoning, audit logging, interactive [threat simulator](05-agentic-safety/mcp-threat-simulator.md) |
 | [06-governance](06-governance/README.md) | EU AI Act, NIST AI 600-1, US courts and state laws, risk tiering |
-| [07-visualizations](07-visualizations/README.md) | Interactive MCP threat simulator: five attacks, six defenses |
+| [07-agriculture](07-agriculture/README.md) | Farm data ethics, using Precision Farm MCP: ag data principles, farm LLM risks, privacy, synthetic farms |
 | [08-mcp-server](08-mcp-server/README.md) | MCP server that lets AI assistants search this repo |
-| [09-agriculture](09-agriculture/README.md) | Farm data ethics, using Precision Farm MCP: ag data principles, farm LLM risks, privacy, synthetic farms |
 
 ## 🚀 Quick Start
 
@@ -43,7 +42,7 @@ All six notebooks, and how to run them on your own computer, are in [02-examples
 | Check EU AI Act duties (if deploying in the EU) | [eu-ai-act-checklist.md](06-governance/eu-ai-act-checklist.md) |
 | Check court AI rules (legal tech) | [us-court-ai-justice.md](06-governance/us-court-ai-justice.md) |
 | Check HIPAA (clinical use) | [hipaa-ai-checklist.md](04-healthcare/hipaa-ai-checklist.md) |
-| Check farm data privacy (agtech) | [farm-data-privacy-checklist.md](09-agriculture/farm-data-privacy-checklist.md) |
+| Check farm data privacy (agtech) | [farm-data-privacy-checklist.md](07-agriculture/farm-data-privacy-checklist.md) |
 | Audit MCP / agent security | [mcp-security-threats.md](05-agentic-safety/mcp-security-threats.md) |
 | Add human oversight for high-risk actions | [human-in-loop-agents.md](05-agentic-safety/human-in-loop-agents.md) |
 | Write a model card | [03-model-cards](01-tools/03-model-cards/) |

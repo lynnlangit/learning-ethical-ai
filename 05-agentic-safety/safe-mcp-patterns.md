@@ -212,50 +212,9 @@ monitor.suspicious_patterns = [
 
 ### Pattern 4: Human-in-the-Loop (HITL) for High-Risk Actions
 
-```python
-# See human-in-loop-agents.md for full implementation
+Keep a list of high-risk tools, such as `delete_patient_record`, `export_large_dataset`, `modify_treatment_plan` and `prescribe_medication`. Block each call to them until a person approves it, and treat a timeout as a denial.
 
-class HITLGate:
-    """Require human approval for high-risk MCP tool calls"""
-
-    HIGH_RISK_TOOLS = [
-        "delete_patient_record",
-        "export_large_dataset",
-        "modify_treatment_plan",
-        "prescribe_medication"
-    ]
-
-    @staticmethod
-    async def require_approval(tool_name: str, parameters: dict) -> bool:
-        if tool_name not in HITLGate.HIGH_RISK_TOOLS:
-            return True  # Low-risk, auto-approve
-
-        # Send approval request to human
-        approval_request = {
-            "tool": tool_name,
-            "parameters": parameters,
-            "requester": get_current_user(),
-            "timestamp": datetime.now(timezone.utc).isoformat()
-        }
-
-        approval_id = await send_approval_request(approval_request)
-
-        # Wait for human decision (with timeout)
-        decision = await wait_for_approval(approval_id, timeout_seconds=300)
-
-        return decision == "approved"
-
-@mcp.tool("delete_patient_record")
-async def delete_patient_record(patient_id: str):
-    # Require human approval before execution
-    approved = await HITLGate.require_approval("delete_patient_record", {"patient_id": patient_id})
-
-    if not approved:
-        raise OperationDeniedError("Human reviewer denied deletion request")
-
-    database.delete(patient_id)
-    return {"status": "deleted"}
-```
+See [Human-in-the-Loop Patterns](./human-in-loop-agents.md#hitl-pattern-1-approval-gates) for the approval gate code.
 
 ### Pattern 5: Sandboxed Execution
 

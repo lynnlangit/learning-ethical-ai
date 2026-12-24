@@ -28,7 +28,7 @@ Farm data codes of practice: who owns the data, who it is shared with, and (sinc
 
 ## Healthcare vs. Agriculture
 
-| Concern | [04-healthcare](../04-healthcare/README.md) | 09-agriculture |
+| Concern | [04-healthcare](../04-healthcare/README.md) | 07-agriculture |
 |---------|---------------------------------------------|----------------|
 | Who is harmed by a wrong answer | Patient | Grower (money, land, rent decisions) |
 | Main privacy rule | HIPAA (federal law) | Contracts and voluntary codes; the EU Data Act for connected machines |

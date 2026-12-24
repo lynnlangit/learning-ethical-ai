@@ -4,7 +4,7 @@ By 2026, AI ethics has transitioned from voluntary principles to enforceable law
 
 ## 🗺️ Map of AI Laws: US and Europe
 
-Follow your region from left to right. Solid boxes are laws or orders in effect now. Orange boxes are passed, with a start date still ahead. Dashed boxes are not in force. Select a box to open its source or guide.
+Follow your region from left to right. White boxes with a solid border are in effect now. Orange boxes have passed but start later. Dashed boxes are not in force. Select a box to open its source or guide.
 
 ```mermaid
 flowchart LR

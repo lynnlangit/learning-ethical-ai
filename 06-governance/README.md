@@ -1,6 +1,6 @@
-# 🏛️ Global Governance & Compliance (2026 Update)
+# 🏛️ Global Governance & Compliance (2027 Update)
 
-By 2026, AI ethics has transitioned from voluntary principles to enforceable law. **Last checked:** December 24, 2026.
+By 2026, AI ethics has transitioned from voluntary principles to enforceable law. **Last checked:** January 1, 2027.
 
 ## 🗺️ Map of AI Laws: US and Europe
 
@@ -31,14 +31,13 @@ flowchart LR
     states --> work["Hiring and other big decisions"]
     states --> general["Broad rules"]
 
-    frontier --> f1["California SB 53"]
-    frontier --> f2["New York RAISE Act, Illinois SB 315"]
+    frontier --> f1["California SB 53, New York RAISE Act, Illinois SB 315"]
     health --> h1["Therapy: Illinois, Maine, Tennessee"]
     health --> h2["Care and coverage: California, Colorado, Georgia"]
-    chat --> c1["California SB 243"]
-    chat --> c2["California SB 1119, Colorado, Connecticut, Washington"]
-    work --> w1["Illinois HB 3773"]
-    work --> w2["California SB 947, Colorado SB 26-189, Connecticut"]
+    chat --> c1["California SB 243, Colorado, Connecticut, Washington"]
+    chat --> c2["California SB 1119"]
+    work --> w1["Illinois HB 3773, Colorado SB 26-189"]
+    work --> w2["California SB 947, Connecticut"]
     general --> g1["Texas HB 149, California SB 942"]
 
     courts --> ct1["Federal, California, New York, Florida"]
@@ -54,7 +53,6 @@ flowchart LR
     click eo href "https://github.com/lynnlangit/learning-ethical-ai/blob/main/06-governance/README.md#us-federal"
     click bills href "https://github.com/lynnlangit/learning-ethical-ai/blob/main/06-governance/README.md#not-yet-law"
     click f1 href "https://github.com/lynnlangit/learning-ethical-ai/blob/main/06-governance/us-state-laws.md"
-    click f2 href "https://github.com/lynnlangit/learning-ethical-ai/blob/main/06-governance/us-state-laws.md"
     click h1 href "https://github.com/lynnlangit/learning-ethical-ai/blob/main/06-governance/us-state-laws.md"
     click h2 href "https://github.com/lynnlangit/learning-ethical-ai/blob/main/06-governance/us-state-laws.md"
     click c1 href "https://github.com/lynnlangit/learning-ethical-ai/blob/main/06-governance/us-state-laws.md"
@@ -77,8 +75,8 @@ flowchart LR
     classDef pending fill:#ffffff,stroke:#6B7280,stroke-dasharray:5 4,color:#1B2A41
     class start,us,eur region
     class fed,states,courts,eu,nat,treaty,frontier,health,chat,work,general group
-    class tida,eo,f1,h1,c1,w1,g1,ct1,aia,pld,it,uk live
-    class f2,h2,c2,w2,aih soon
+    class tida,eo,f1,h1,h2,c1,w1,g1,ct1,aia,pld,it,uk live
+    class c2,w2,aih soon
     class bills,coe pending
 ```
 
@@ -86,7 +84,7 @@ flowchart LR
 
 ### US Federal
 
-There is no broad federal AI law. [No act of Congress generally overrides state AI laws](https://www.recordinglaw.com/us-laws/ai-laws/state-ai-law-preemption/) (status as of November 4, 2026).
+There is no broad federal AI law. [No act of Congress generally overrides state AI laws](https://www.recordinglaw.com/us-laws/ai-laws/state-ai-law-preemption/) (tracker updated December 2026).
 
 | Law or order | Date | What it does |
 |--------------|------|--------------|
@@ -112,13 +110,13 @@ There is no broad federal AI law. [No act of Congress generally overrides state 
 
 ## Not Yet Law
 
-These have no legal force today. Bills that don't pass before this Congress ends in early January 2027 must be introduced again.
+None of these is in force. The three bills had not become law as of January 1, 2027. The Senate [finished its work for 2026 in December](https://rollcall.com/2026/12/20/senate-closes-books-on-2026-defense-authorization-left-on-cutting-room-floor), and any bill that isn't law when this Congress ends on January 3, 2027 must be introduced again.
 
 | Proposal | Status | What it would do |
 |----------|--------|------------------|
-| [KIDS Act](https://www.congress.gov/bill/119th-congress/house-bill/7757) (H.R. 7757) | Passed the House; in a Senate committee since July 13, 2026 | Online safety rules for minors, including AI chatbot disclosures |
-| [CHATBOT Act](https://www.congress.gov/bill/119th-congress/senate-bill/4407) (S. 4407) | Awaiting a Senate vote since Dec 3, 2026 | Parental controls and [consent for teen chatbot accounts](https://www.ecomm-alliance.org/blog/two-chatbot-bills-head-to-the-senate-floor/) |
-| [FRONTIER Act](https://www.congress.gov/bill/119th-congress/house-bill/9925) (H.R. 9925) | In House committees since July 23, 2026 | Would [limit new state rules](https://www.recordinglaw.com/us-laws/ai-laws/state-ai-law-preemption/) for developers of the most powerful models |
+| [KIDS Act](https://www.congress.gov/bill/119th-congress/house-bill/7757) (H.R. 7757) | Passed the House in June 2026; not voted on by the Senate | Online safety rules for minors, including AI chatbot disclosures |
+| [CHATBOT Act](https://www.congress.gov/bill/119th-congress/senate-bill/4407) (S. 4407) | Sent to the full Senate Dec 3, 2026; not voted on | Parental controls and [consent for teen chatbot accounts](https://www.ecomm-alliance.org/blog/two-chatbot-bills-head-to-the-senate-floor/) |
+| [FRONTIER Act](https://www.congress.gov/bill/119th-congress/house-bill/9925) (H.R. 9925) | Introduced July 23, 2026; stayed in House committees | Would [limit new state rules](https://www.recordinglaw.com/us-laws/ai-laws/state-ai-law-preemption/) for developers of the most powerful models |
 | [Council of Europe AI Convention](https://www.coe.int/en/web/conventions/full-list?module=signatures-by-treaty&treatynum=225) | Not in force: 3 of the 5 ratifications it needs (EU, Bosnia and Herzegovina, Albania) as of Dec 24, 2026 | First binding international treaty on AI and human rights |
 
 ## EU AI Act (Phased Through August 2028)

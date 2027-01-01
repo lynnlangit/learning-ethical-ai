@@ -2,7 +2,7 @@
 
 ![Ethical AI Repository](images/ethical-ai-repo.svg)
 
-[![Last Updated](https://img.shields.io/badge/Last%20Updated-December%202026-blue)](https://github.com/lynnlangit/learning-ethical-ai)
+[![Last Updated](https://img.shields.io/badge/Last%20Updated-January%202027-blue)](https://github.com/lynnlangit/learning-ethical-ai)
 [![Python](https://img.shields.io/badge/Python-3.12+-green)](https://www.python.org/)
 [![License](https://img.shields.io/badge/License-Apache_2.0-blue)](LICENSE)
 [![Gemini API](https://img.shields.io/badge/LLM-Gemini%20API-orange)](https://ai.google.dev/gemini-api/docs)
